@@ -35,7 +35,7 @@
     var sha = (typeof APP_COMMIT !== 'undefined' && APP_COMMIT) ? APP_COMMIT : '';
     var ver = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : '';
     if (sha) {
-      return extLank('https://github.com/gitjoda71/7s-rapport/tree/' + sha, sha.slice(0, 7));
+      return extLank('https://github.com/HvSS-Innovation/7s-rapport/tree/' + sha, sha.slice(0, 7));
     }
     return ver ? '<code style="color:#4caf50">' + ver + '</code>' : '';
   }
@@ -85,7 +85,7 @@
           'Ingen data skickas eller lagras utanf\u00f6r din telefon/dator.<br><br>' +
           '<b style="color:#c8e6c9">S\u00e4kerhet</b><br>' +
           'Installation sker p\u00e5 egen risk. All k\u00e4llkod \u00e4r \u00f6ppen och kan granskas: ' +
-          extLank('https://github.com/gitjoda71/7s-rapport', 'github.com/gitjoda71/7s-rapport') + '<br><br>' +
+          extLank('https://github.com/HvSS-Innovation/7s-rapport', 'github.com/HvSS-Innovation/7s-rapport') + '<br><br>' +
           '<b style="color:#c8e6c9">Hur vet jag att sidan verkligen kommer fr\u00e5n GitHub?</b><br>' +
           '<b style="color:#e05050">Det kan du inte veta.</b> ' +
           extLank('https://7srapport.com/#egenKopia', 'K\u00f6r din egen granskade kopia') + ' f\u00f6r att vara s\u00e4ker.<br><br>' +

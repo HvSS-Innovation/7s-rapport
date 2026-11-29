@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let verHtml;
     if (APP_COMMIT) {
         const short = APP_COMMIT.slice(0, 7);
-        verHtml = APP_VERSION + ' &middot; <a href="https://github.com/gitjoda71/7s-rapport/tree/' + APP_COMMIT + '" target="_blank" rel="noopener" style="color:#4a7c4a;text-decoration:underline" title="Verifiera kallkoden pa GitHub" aria-label="Verifiera kallkod pa GitHub for version ' + short + '">' + short + '</a>';
+        verHtml = APP_VERSION + ' &middot; <a href="https://github.com/HvSS-Innovation/7s-rapport/tree/' + APP_COMMIT + '" target="_blank" rel="noopener" style="color:#4a7c4a;text-decoration:underline" title="Verifiera kallkoden pa GitHub" aria-label="Verifiera kallkod pa GitHub for version ' + short + '">' + short + '</a>';
     } else {
         verHtml = APP_VERSION;
     }

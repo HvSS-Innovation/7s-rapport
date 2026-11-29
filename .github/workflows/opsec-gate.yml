@@ -72,3 +72,20 @@ jobs:
       # detectKind(). Deterministiskt, inte timing-beroende.
       - name: Kör race-testet (atomisk aktivering)
         run: node test/opsec/run-race.js
+
+  tak-export:
+    name: TAK-export (datapaket + CoT)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Installera Playwright + Chromium
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      # Laddar ner datapaketet ur de fem CoT-sidorna och kontrollerar det mot
+      # vad ATAK läser: manifestets plats, CoT-typ, tider (zon avräknad),
+      # <archive/>. Kör också audit/tnr-fuzz.html, som tidigare bara fanns
+      # som en sida ingen maskin läste.
+      - name: Kör TAK-exporttestet
+        run: node test/tak/run.js

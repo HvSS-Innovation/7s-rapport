@@ -3,6 +3,24 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.37 — 2026-11-29 — TAK-exporten: datapaketet blir det ATAK väntar sig
+
+Genomgång av nedladdningen till TAK mot ATAK:s egen källkod (ATAK-CIV: `MissionPackageExtractor`, `MarkerImporter`, `CotMarkerRefresher`). Felen fanns i alla fem sidor som exporterar CoT: 7S, A–H, SCRIM, WHAT och WEFT.
+
+- **Manifestet låg på fel plats.** ATAK läser manifestet enbart från `MANIFEST/manifest.xml`; sidorna lade det i zip-roten. Paketets namn och uid föll då bort och manifestet följde med som en lös fil. Enligt källkoden faller ATAK tillbaka på att tolka filen som en vanlig zip och läser `.cot`-filen ändå, men den vägen är inte verifierad i WinTAK eller iTAK. Manifestet ligger nu rätt och pekar ut händelsens uid.
+- **Tiden låg 1–2 timmar fel.** TNR är lokal tid ("Nu"-knappen, zonbokstaven A/B), men `parseTnrStrict` läste siffrorna som UTC och hoppade över bokstaven. CoT-tiden hamnade en timme framåt på vintertid och två på sommartid. Zonen räknas nu av: bokstaven om den finns, annars enhetens tidszon. `audit/tnr-fuzz.html` hade kodifierat felet som förväntat (`301200B…` → 12:00Z) och är rättad.
+- **Stämpeln tolkas efter en strikt grammatik:** `DDHHMM [zon] [MÅN [ÅÅÅÅ]]`, mellanslag tillåtna. Månaden prövas före zonen, så `151200NOV2026` är november utan zon och inte zon N. Okänd månad (`MAJ`), skräp på slutet och klockslag som inte finns (timmen som hoppas över vid sommartid) är ogiltiga; tidigare föll de tyst tillbaka på innevarande månad eller gav årtal 202. Ogiltig Stund ger som förut "nu" i CoT.
+- **Zonbokstaven skrivs ur enhetens verkliga offset** (`tnrZonBokstav` i `opsec.js`) i de fem CoT-sidorna. Förut blev den B vid minst två timmars offset och annars A: rätt i Sverige, fel i Finland på sommaren (C) och i London (Z). I Sverige är utskriften oförändrad.
+- **Händelsen bar en redan passerad utgångstid** om observationen var äldre än en halvtimme: `time = start = Stund`, `stale = Stund + 30 min`. Nu är `time` när filen skapades, `start` observationstiden och `stale` 24 timmar efter skapandet (`COT_STALE_TIMMAR` i `opsec.js`, en regel för alla fem sidor via `cotTider()`), och händelsen bär `<archive/>`. Vad det ändrar i praktiken: ATAK arkiverar själv allt som importeras ur ett datapaket, så där märks ingen skillnad. Skillnaden gäller "Kopiera CoT XML", en markör som skickas vidare genom en TAK-server och andra klienter — utan `<archive/>` rensar ATAK en sådan markör fem minuter efter att den gått ut.
+- **Drönare fick fel ikon.** CoT-typer skrivs med ett tecken per led. `a-h-A-MFQ` gav fel 2525-kod; rätt är `a-h-A-M-F-Q`. WEFT skiljer nu på fastvingad (`…-M-F-Q`) och rotorburen (`…-M-H-Q`) efter vald drönartyp, och 7S gör samma skillnad på orden "multikopter" och "quadro".
+- **Okänd höjd skrevs som 0 meter.** `hae="0" le="0"` är ett påstående om höjd och felmarginal; CoT:s värde för okänt är `9999999.0`.
+- **Knappen hette "Ladda ner .cot-fil"** men laddar ner ett zip-paket. Den heter nu "Ladda ner TAK-datapaket (.zip)", och publiceringsdialogen säger detsamma.
+- **Repo-länkarna pekar på `HvSS-Innovation/7s-rapport`** i sidfoten (fork-steget, feedback, källkod), Mina data, installationsdialogen, roadmap-sidan och versionsraden. Den gamla adressen omdirigerades redan dit.
+- **Nytt test `test/tak/run.js`**, inkopplat i OPSEC-gaten: laddar ner paketet ur varje sida i en riktig webbläsare och kontrollerar zip-struktur, manifest, typ, tider, punkt och `<archive/>`. 67 fel mot den gamla koden, 0 mot den nya. Testet kör också `tnr-fuzz`-sidan.
+- **Inte verifierat:** import i en riktig ATAK, WinTAK eller iTAK. Kontrollerat mot ATAK:s källkod, med `unzip -t` och Pythons `zipfile` och med två XML-tolkar.
+- En oberoende granskning av diffen hittade att zonbokstaven lästes ur månadsnamnet när zonen utelämnats (`151200NOV2026` → zon N); det är rättat ovan och har egna fall i fuzz-sidan.
+- **Kvar som förslag:** Stund står inte i markörens anmärkning, så observationstiden syns inte i ATAK efter import; alla markörer heter "7S Rapport" på kartan och alla paket samma dag får samma filnamn (hänger ihop med det öppna önskemålet om rapportfil); samma rapport exporterad två gånger ger två markörer; kort TNR vid månadsskifte tolkas i innevarande månad även när observationen gjordes dagen före; zonbokstaven skrivs fortfarande som A/B i de sju sidor som inte exporterar CoT (FORS, PEDARS, OBO m.fl.).
+
 ## v0.3.36 — 2026-10-01 — OBO: plutonsordern blir underlag, inte innehåll
 
 Joels test med `test/puk-exempel.txt`: den genererade OBO:n var plutonsordern ordagrant — 330 av 331 ord, alla 19 fält kopierade. Badgarna sa "bryt ner" men importen gjorde tvärtom. Samma order handnedbruten för 2 grp landar på 156 ord.

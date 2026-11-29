@@ -411,7 +411,7 @@
             <button class="btn btn-tak" onclick="showPublishDialog()">Publicera till TAK + dela via Signal<span style="font-family:ui-monospace,monospace;font-size:0.72em;font-weight:400;opacity:0.55;margin-left:8px;letter-spacing:0.05em;vertical-align:middle">(BETA)</span></button>
             <div class="cot-group">
                 <button class="btn btn-cot" onclick="copyCoT()">Kopiera CoT XML<span style="font-family:ui-monospace,monospace;font-size:0.72em;font-weight:400;opacity:0.55;margin-left:8px;letter-spacing:0.05em;vertical-align:middle">(BETA)</span></button>
-                <button class="btn btn-cot" onclick="downloadCoT()">Ladda ner .cot-fil<span style="font-family:ui-monospace,monospace;font-size:0.72em;font-weight:400;opacity:0.55;margin-left:8px;letter-spacing:0.05em;vertical-align:middle">(BETA)</span></button>
+                <button class="btn btn-cot" onclick="downloadCoT()">Ladda ner TAK-datapaket (.zip)<span style="font-family:ui-monospace,monospace;font-size:0.72em;font-weight:400;opacity:0.55;margin-left:8px;letter-spacing:0.05em;vertical-align:middle">(BETA)</span></button>
             </div>
             <div class="button-group">
                 <button class="btn btn-secondary" onclick="backToEdit()">Redigera</button>
@@ -544,7 +544,7 @@ async function readFoto(input) {
         if (dt) {
             const d = new Date(dt), p = n => String(n).padStart(2,'0');
             const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-            const tz = d.getTimezoneOffset() <= -120 ? 'B' : 'A';
+            const tz = tnrZonBokstav(d);
             document.getElementById('stund').value = `${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${tz}${months[d.getMonth()]}${d.getFullYear()}`;
             status.textContent = 'Tid hämtad från foto.';
         } else { status.textContent = 'Ingen tidsstämpel i bilden.'; }
@@ -594,10 +594,10 @@ function toggleTnrFormat() {
         const v = inp.value.trim();
         if (tnrLong && /^\d{6}$/.test(v)) {
             const d = new Date();
-            const z = d.getTimezoneOffset() <= -120 ? 'B' : 'A';
+            const z = tnrZonBokstav(d);
             const mån = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()];
             inp.value = v + z + mån + d.getFullYear();
-        } else if (!tnrLong && /^\d{6}[AB][A-Z]{3}\d{4}$/.test(v)) {
+        } else if (!tnrLong && /^\d{6}[A-Z]?[A-Z]{3}\d{4}$/.test(v)) {
             inp.value = v.substring(0, 6);
         }
     }
@@ -618,7 +618,7 @@ function setCurrentTime() {
     const base = `${p(now.getDate())}${p(now.getHours())}${p(now.getMinutes())}`;
     if (tnrLong) {
         const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        const tz = now.getTimezoneOffset() <= -120 ? 'B' : 'A';
+        const tz = tnrZonBokstav(now);
         document.getElementById('stund').value = base + tz + months[now.getMonth()] + now.getFullYear();
     } else {
         document.getElementById('stund').value = base;
@@ -628,7 +628,7 @@ function setCurrentTime() {
 function nowTnr() {
     const now = new Date(), p = n => String(n).padStart(2,'0');
     const base = `${p(now.getDate())}${p(now.getHours())}${p(now.getMinutes())}`;
-    if (tnrLong) { const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']; const tz = now.getTimezoneOffset() <= -120 ? 'B' : 'A'; return base + tz + months[now.getMonth()] + now.getFullYear(); }
+    if (tnrLong) { const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']; const tz = tnrZonBokstav(now); return base + tz + months[now.getMonth()] + now.getFullYear(); }
     return base;
 }
 const droneLabels = { deltawing:'Deltawing', fixedwing:'Fixed wing', quad:'Multicopter Quad', octo:'Multicopter Octo' };
@@ -704,7 +704,13 @@ function generateReport() {
 
 // ── CoT (Cursor on Target) Export ────────────────────────────────────────────
 function weftToCoTType() {
-    if (typeof selectedDroneType !== 'undefined' && selectedDroneType) return 'a-h-A-MFQ';
+    // CoT-typer skrivs med ETT tecken per led: a-h-A-M-F-Q, inte a-h-A-MFQ.
+    // Den hopdragna formen gav fel 2525-kod och därmed fel ikon i ATAK.
+    // F = fastvingad, H = rotorburen; Q = obemannad.
+    if (typeof selectedDroneType !== 'undefined' && selectedDroneType) {
+        return (selectedDroneType === 'quad' || selectedDroneType === 'octo')
+            ? 'a-h-A-M-H-Q' : 'a-h-A-M-F-Q';
+    }
     return 'a-h-A';
 }
 function generateCoTXML() {
@@ -719,8 +725,7 @@ function generateCoTXML() {
     if (!coords) return null;
     const lat = coords.lat.toFixed(6);
     const lon = coords.lon.toFixed(6);
-    const time = parseTnrToISO(v('stund'));
-    const stale = new Date(new Date(time).getTime() + 30*60000).toISOString();
+    const { time, start, stale } = cotTider(v('stund'));
     const uid = 'WEFT-' + Date.now().toString(36).toUpperCase();
     const type = weftToCoTType();
     const droneLabels = { deltawing:'Deltawing', fixedwing:'Fixed wing', quad:'Multicopter Quad', octo:'Multicopter Octo' };
@@ -732,7 +737,7 @@ function generateCoTXML() {
         v('tail') ? `Tail: ${v('tail')}` : null,
         v('sagesman') ? `Sagesman: ${v('sagesman')}` : null,
     ].filter(Boolean).join('; ');
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<event version="2.0" uid="${uid}" type="${type}" how="h-e" time="${time}" start="${time}" stale="${stale}">\n  <point lat="${lat}" lon="${lon}" hae="0" ce="50" le="0"/>\n  <detail>\n    <contact callsign="WEFT Rapport"/>\n    <remarks>WEFT RAPPORT — ${escapeXml(remarks) || '-'}</remarks>\n  </detail>\n</event>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<event version="2.0" uid="${uid}" type="${type}" how="h-e" time="${time}" start="${start}" stale="${stale}">\n  <point lat="${lat}" lon="${lon}" hae="9999999.0" ce="50" le="9999999.0"/>\n  <detail>\n    <archive/>\n    <contact callsign="WEFT Rapport"/>\n    <remarks>WEFT RAPPORT — ${escapeXml(remarks) || '-'}</remarks>\n  </detail>\n</event>`;
 }
 function copyCoT() {
     const xml = generateCoTXML();
@@ -791,6 +796,10 @@ function crc32(data) {
 }
 function buildDataPackage(cotXml, prefix) {
     const uid = prefix + '-' + Date.now().toString(36);
+    // ATAK läser manifestet ENBART från MANIFEST/manifest.xml. Låg det i
+    // zip-roten ignorerades namn och uid, och manifestet följde med som en
+    // lös fil i paketet.
+    const cotUid = (cotXml.match(/<event[^>]*\suid="([^"]+)"/) || [])[1] || uid;
     const manifest = `<?xml version="1.0" encoding="UTF-8"?>
 <MissionPackageManifest version="2">
   <Configuration>
@@ -798,11 +807,13 @@ function buildDataPackage(cotXml, prefix) {
     <Parameter name="name" value="${prefix} Rapport"/>
   </Configuration>
   <Contents>
-    <Content ignore="false" zipEntry="cot/${prefix.toLowerCase()}-rapport.cot"/>
+    <Content ignore="false" zipEntry="cot/${prefix.toLowerCase()}-rapport.cot">
+      <Parameter name="uid" value="${cotUid}"/>
+    </Content>
   </Contents>
 </MissionPackageManifest>`;
     return buildZip([
-        { name: 'manifest.xml', data: manifest },
+        { name: 'MANIFEST/manifest.xml', data: manifest },
         { name: `cot/${prefix.toLowerCase()}-rapport.cot`, data: cotXml }
     ]);
 }
@@ -833,7 +844,7 @@ function showPublishDialog() {
     const info = document.getElementById('publishInfo');
     const rader = [
         ['Position:', v('stalle') || '-'],
-        ['TAK:', '.cot-fil delas till ATAK'],
+        ['TAK:', 'Datapaket (.zip) delas till ATAK'],
         ['Signal:', 'Textrapport delas']
     ];
     info.textContent = '';

@@ -50,8 +50,9 @@ function makeCoT(remarksRaw) {
   const uid = '7S-TEST';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <event version="2.0" uid="${uid}" type="a-h-G" how="h-e" time="${time}" start="${time}" stale="${stale}">
-  <point lat="${lat}" lon="${lon}" hae="0" ce="50" le="0"/>
+  <point lat="${lat}" lon="${lon}" hae="9999999.0" ce="50" le="9999999.0"/>
   <detail>
+    <archive/>
     <contact callsign="7S Rapport"/>
     <remarks>7S RAPPORT — ${remarks || '-'}</remarks>
   </detail>

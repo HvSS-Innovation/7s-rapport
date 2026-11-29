@@ -56,7 +56,7 @@
     function buildFeedbackUrl() {
         const t = encodeURIComponent('[Beta-Feedback] ' + title);
         const b = encodeURIComponent('**Form:** ' + body + '\n\n**Beskriv problemet/förslaget:**');
-        return 'https://github.com/gitjoda71/7s-rapport/issues/new?title=' + t + '&body=' + b;
+        return 'https://github.com/HvSS-Innovation/7s-rapport/issues/new?title=' + t + '&body=' + b;
     }
 
     // OPSEC: samma princip som extLank() i pwa.js — i härdat läge ska inga
@@ -182,7 +182,7 @@
 
 <p style="margin:0 0 6px"><strong>Tre steg – fork, granska, publicera:</strong></p>
 <ol style="margin:0 0 12px;padding-left:18px">
-<li>Gå till <a href="https://github.com/gitjoda71/7s-rapport" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">github.com/gitjoda71/7s-rapport</a> och klicka <strong>Fork</strong> (uppe till höger). Du får en egen kopia av hela projektet på ditt GitHub-konto.</li>
+<li>Gå till <a href="https://github.com/HvSS-Innovation/7s-rapport" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">github.com/HvSS-Innovation/7s-rapport</a> och klicka <strong>Fork</strong> (uppe till höger). Du får en egen kopia av hela projektet på ditt GitHub-konto.</li>
 <li><strong style="color:#c8a24e">⚠ Granska koden</strong> – gå igenom filerna och sök efter okända URL:er, externa skript eller anrop du inte känner igen. Lita aldrig blint på kod från internet, oavsett källa.</li>
 <li><strong>Aktivera GitHub Pages:</strong>
 <ul style="margin:4px 0 2px;padding-left:16px">
@@ -215,7 +215,7 @@
 
 <h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">LICENS & KÄLLKOD</h3>
 <p style="margin:0 0 4px">Licensierat under <strong>CC BY-NC-SA 4.0</strong> – fritt att använda och anpassa för icke-kommersiellt bruk.</p>
-<p style="margin:0"><a href="https://github.com/gitjoda71/7s-rapport" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Källkod på GitHub →</a></p>
+<p style="margin:0"><a href="https://github.com/HvSS-Innovation/7s-rapport" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Källkod på GitHub →</a></p>
 `;
 
         // Stang-knapp byter form: link-stil nar modalen ar stangd, knapp-stil

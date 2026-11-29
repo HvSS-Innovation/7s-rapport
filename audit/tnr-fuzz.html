@@ -66,16 +66,41 @@ var CASES = [
   // Med mellanslag hamnade årtalsslicen fel och parsern gav år 0202, sa DE
   // HÄR FALLEN HAR VARIT RÖDA hela tiden — men bannern lästes aldrig.
   // Ett test som mäter fel format är sämre än inget test.
-  { name: 'Kort TNR (DDHHMM)',           input: '301200',                 expected: 'this-month-30T12:00' },
-  { name: 'Komplett TNR med ar',         input: '301200BAPR2026',        expected: '2026-04-30T12:00:00.000Z' },
-  { name: 'Komplett TNR utan ar',        input: '301200BAPR',             expected: 'this-year-04-30T12:00:00.000Z' },
-  // Manads-prefixet okant → fallback till nuvarande manad
-  { name: 'Okand manad ABC',             input: '301200BABC',             expected: 'this-month-30T12:00' },
-  { name: 'Stora bokstaver MAJ (sv)',    input: '301200BMAJ',             expected: 'this-month-30T12:00' }, // 'MAJ' finns inte i listan (vi anvander engelska MAY)
-  // Specifika datum
-  { name: 'Forsta sekund i year',        input: '010000BJAN2026',        expected: '2026-01-01T00:00:00.000Z' },
-  { name: 'Sista minuten december',      input: '312359BDEC2025',        expected: '2025-12-31T23:59:00.000Z' },
-  { name: 'Skottdag 2024',               input: '291002BFEB2024',        expected: '2024-02-29T10:02:00.000Z' },
+  // TIDSZONS-RÄTTNING 2026-11-29: fallen nedan väntade sig tidigare att
+  // '301200B…' skulle bli 12:00Z. Det var buggen, kodifierad: TNR är LOKAL
+  // tid och B betyder UTC+2, så 12:00 B är 10:00Z. CoT-tiden hamnade 1–2 h
+  // framåt i tiden. Kort TNR (utan bokstav) tolkas i enhetens tidszon och
+  // jämförs därför mot lokala klockslag ('lokal-…'); dag 15 i stället för 30
+  // så fallen inte faller i februari.
+  { name: 'Kort TNR (DDHHMM)',           input: '151200',                 expected: 'lokal-this-month-15T12:00' },
+  { name: 'Komplett TNR med ar (B)',     input: '301200BAPR2026',        expected: '2026-04-30T10:00:00.000Z' },
+  { name: 'Komplett TNR utan ar (B)',    input: '301200BAPR',             expected: 'this-year-04-30T10:00:00.000Z' },
+  { name: 'Vintertid (A = UTC+1)',       input: '151200ANOV2026',        expected: '2026-11-15T11:00:00.000Z' },
+  { name: 'Zulu (Z = UTC)',              input: '151200ZNOV2026',        expected: '2026-11-15T12:00:00.000Z' },
+  // Zon utan manad ar giltigt: innevarande manad.
+  { name: 'Bara zonbokstav',             input: '151200B',                expected: 'this-month-15T10:00' },
+  // Okand manad ar OGILTIGT. Tidigare foll den tyst tillbaka pa innevarande
+  // manad — "MAJ" (svenska) blev da en trovardig stampel i fel manad.
+  { name: 'Okand manad ABC (ogiltigt)',  input: '151200BABC',             expected: 'fresh' },
+  { name: 'Svenskt MAJ (ogiltigt)',      input: '151200BMAJ',             expected: 'fresh' }, // appen skriver engelska MAY
+  // Lang stampel UTAN zonbokstav: manaden far inte lasas som zon
+  // (N = -1, S = -6, D = +4, M = +12). Tolkas i enhetens zon.
+  { name: 'NOV utan zon',                input: '151200NOV2026',         expected: 'lokal-2026-11-15T12:00' },
+  { name: 'SEP utan zon',                input: '151200SEP2026',         expected: 'lokal-2026-09-15T12:00' },
+  { name: 'DEC utan zon',                input: '151200DEC2026',         expected: 'lokal-2026-12-15T12:00' },
+  { name: 'MAY utan zon',                input: '301200MAY2026',         expected: 'lokal-2026-05-30T12:00' },
+  { name: 'Zon M + MAR',                 input: '151200MMAR2026',        expected: '2026-03-15T00:00:00.000Z' },
+  // Mellanslag mellan delarna ar tillatet (rubrikkommentaren i opsec.js).
+  { name: 'Med mellanslag',              input: '301200 APR 2026',       expected: 'lokal-2026-04-30T12:00' },
+  { name: 'Gemener',                     input: '151200znov2026',        expected: '2026-11-15T12:00:00.000Z' },
+  // Skrap pa slutet ar ogiltigt, inte "nastan ratt".
+  { name: 'Extra siffra',                input: '1512001',                expected: 'fresh' },
+  { name: 'Femsiffrigt ar',              input: '301200BAPR20266',       expected: 'fresh' },
+  { name: 'Minustecken i aret',          input: '151200BNOV-026',        expected: 'fresh' },
+  // Specifika datum — zonen flyttar klockslaget över dygns- och årsgräns
+  { name: 'Forsta sekund i year',        input: '010000BJAN2026',        expected: '2025-12-31T22:00:00.000Z' },
+  { name: 'Sista minuten december',      input: '312359BDEC2025',        expected: '2025-12-31T21:59:00.000Z' },
+  { name: 'Skottdag 2024',               input: '291002BFEB2024',        expected: '2024-02-29T08:02:00.000Z' },
   // RÄTTAT 2026-07-30: tidigare stod här expected '2025-03-02T14:00' med
   // kommentaren "JS Date wrappar (inte var bug)". Det VAR en bugg — testet
   // kodifierade den. Date.UTC normaliserar i stället för att avvisa, så
@@ -94,6 +119,23 @@ var CASES = [
 
 function compare(actual, expected) {
   if (expected === 'fresh') return isFresh(actual);
+  if (/^lokal-\d{4}-/.test(expected)) {
+    // Stampel utan zon: jamfor mot enhetens lokala datum och klockslag.
+    var dx = new Date(actual), px = expected.slice(6).split('T');
+    var ymd = px[0].split('-'), hmx = px[1].split(':');
+    return dx.getFullYear() === parseInt(ymd[0]) && dx.getMonth() + 1 === parseInt(ymd[1]) &&
+           dx.getDate() === parseInt(ymd[2]) && dx.getHours() === parseInt(hmx[0]) &&
+           dx.getMinutes() === parseInt(hmx[1]);
+  }
+  if (expected.indexOf('lokal-this-month-') === 0) {
+    // Kort TNR tolkas i enhetens tidszon — jämför lokala klockslag.
+    var dl = new Date(actual);
+    var pl = expected.replace('lokal-this-month-', '').split('T');
+    var hml = pl[1].split(':');
+    return dl.getDate() === parseInt(pl[0]) &&
+           dl.getHours() === parseInt(hml[0]) &&
+           dl.getMinutes() === parseInt(hml[1]);
+  }
   if (expected.indexOf('this-month') === 0) {
     // expected: 'this-month-30T12:00' — bara verifiera dag/timme/min
     var d = new Date(actual);

@@ -35,28 +35,54 @@ window.parseTnrToISO = function (tnr) {
   return iso === null ? new Date().toISOString() : iso;
 };
 
+// Militär tidszonsbokstav → timmar öster om UTC. A = +1 (svensk normaltid),
+// B = +2 (sommartid), Z = 0. null = ingen/okänd bokstav (eller J, "lokal tid")
+// → enhetens egen tidszon gäller.
+var TNR_OST = 'ABCDEFGHIKLM', TNR_VAST = 'NOPQRSTUVWXY';
+function tnrZonTimmar(bokstav) {
+  var ost = TNR_OST.indexOf(bokstav);
+  if (ost >= 0) return ost + 1;
+  var vast = TNR_VAST.indexOf(bokstav);
+  if (vast >= 0) return -(vast + 1);
+  return bokstav === 'Z' ? 0 : null;
+}
+
+// Zonbokstaven för ett givet klockslag på DEN HÄR enheten. Sidorna skrev
+// tidigare 'B' om offset var minst två timmar och annars 'A' — rätt i Sverige,
+// fel överallt annars (Helsingfors sommartid är C, London vintertid Z), och
+// parsern litar numera på bokstaven. Zoner som inte ligger på hel timme har
+// ingen bokstav: då skrivs ingen, och stämpeln läses i enhetens zon.
+window.tnrZonBokstav = function (datum) {
+  var tim = -(datum || new Date()).getTimezoneOffset() / 60;
+  if (tim === 0) return 'Z';
+  if (tim % 1 !== 0 || Math.abs(tim) > 12) return '';
+  return tim > 0 ? TNR_OST.charAt(tim - 1) : TNR_VAST.charAt(-tim - 1);
+};
+
 // Strikt variant: null = ogiltig stämpel. Använd denna där ett fel värde är
 // farligare än ett avbrutet flöde (CoT-export).
+//
+// TNR är LOKAL tid: "Nu"-knappen fyller i enhetens klocka och det långa
+// formatet bär zonbokstaven. Tidigare lästes siffrorna rakt av som UTC och
+// zonbokstaven ignorerades — CoT-tiden hamnade då 1 h (vintertid) eller 2 h
+// (sommartid) FRAMÅT i tiden, och fuzztestet hade kodifierat det som
+// förväntat. Nu räknas zonen av: bokstav om den finns, annars enhetens zon.
+//
+// Grammatiken är DDHHMM [zon] [MÅN [ÅÅÅÅ]], mellanslag tillåtna mellan delarna.
+// Månaden prövas före zonen, så "151200NOV2026" är november utan zon och inte
+// zon N + okänd månad. Allt annat — okänd månad ("MAJ"), skräp på slutet —
+// är ogiltigt; tidigare föll det tyst tillbaka på innevarande månad.
+var TNR_MAN = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var TNR_RE = /^(\d{2})(\d{2})(\d{2})\s*([A-Z])?(?:\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s*(\d{4})?)?$/;
 window.parseTnrStrict = function (tnr) {
   if (!tnr || tnr === '-') return new Date().toISOString();
-  if (!/^\d{6}/.test(tnr)) return null;
+  var m = TNR_RE.exec(String(tnr).trim().toUpperCase());
+  if (!m) return null;
   var now = new Date();
-  var dd = parseInt(tnr.slice(0, 2), 10);
-  var hh = parseInt(tnr.slice(2, 4), 10);
-  var mm = parseInt(tnr.slice(4, 6), 10);
-  var year = now.getFullYear();
-  var month = now.getMonth();
-  if (tnr.length > 6) {
-    var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-    var mi = months.indexOf(tnr.slice(7, 10).toUpperCase());
-    if (mi >= 0) month = mi;
-    if (tnr.length >= 14) {
-      var y = parseInt(tnr.slice(10, 14), 10);
-      if (!isFinite(y)) return null;
-      year = y;
-    }
-  }
-  if (!isFinite(dd) || !isFinite(hh) || !isFinite(mm)) return null;
+  var dd = parseInt(m[1], 10), hh = parseInt(m[2], 10), mm = parseInt(m[3], 10);
+  var zon = m[4] ? tnrZonTimmar(m[4]) : null;
+  var month = m[5] ? TNR_MAN.indexOf(m[5]) : now.getMonth();
+  var year = m[6] ? parseInt(m[6], 10) : now.getFullYear();
   if (hh > 23 || mm > 59 || dd < 1 || dd > 31) return null;
   var d = new Date(Date.UTC(year, month, dd, hh, mm, 0));
   if (isNaN(d.getTime())) return null;
@@ -66,7 +92,31 @@ window.parseTnrStrict = function (tnr) {
       d.getUTCDate() !== dd || d.getUTCHours() !== hh || d.getUTCMinutes() !== mm) {
     return null;
   }
-  return d.toISOString();
+  // Väggklockan är giltig — räkna nu om den till UTC.
+  if (zon !== null) return new Date(d.getTime() - zon * 3600000).toISOString();
+  var lokal = new Date(year, month, dd, hh, mm, 0);
+  // Klockslag som inte finns lokalt (timmen som hoppas över vid sommartid)
+  // flyttas av Date en timme framåt. Det är en ogiltig stämpel, inte 03:30.
+  if (lokal.getHours() !== hh || lokal.getMinutes() !== mm) return null;
+  return lokal.toISOString();
+};
+
+// ── CoT-tider ───────────────────────────────────────────────────────────────
+// En sanning för index/ah/scrim/what/weft:
+//   time  = när händelsen SKAPADES (nu)
+//   start = observationstiden (Stund); tom eller ogiltig Stund → nu
+//   stale = nu + COT_STALE_TIMMAR
+// Tidigare sattes time = start = Stund och stale = Stund + 30 min, så en
+// observation äldre än en halvtimme bar en redan passerad utgångstid.
+window.COT_STALE_TIMMAR = 24;
+window.cotTider = function (stund) {
+  var nu = new Date();
+  var obs = (stund && stund !== '-') ? window.parseTnrStrict(stund) : null;
+  return {
+    time: nu.toISOString(),
+    start: obs || nu.toISOString(),
+    stale: new Date(nu.getTime() + window.COT_STALE_TIMMAR * 3600000).toISOString()
+  };
 };
 
 // STÄLLE-fältet → {lat, lon} eller null. Fältet tillåter uttryckligen

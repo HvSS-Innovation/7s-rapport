@@ -1,0 +1,194 @@
+// TAK-exporttestet: laddar ner datapaketet ur var och en av de fem CoT-sidorna
+// i en riktig webbläsare och kontrollerar att filen är den ATAK väntar sig.
+// Exit-kod 0 = alla kontroller gick igenom.
+//
+// Vad som bevakas (varje punkt har varit en verklig bugg):
+//   - manifestet ligger i MANIFEST/manifest.xml (ATAK läser det bara därifrån)
+//   - CoT-typen har ett tecken per led (a-h-A-M-F-Q, inte a-h-A-MFQ)
+//   - start = observationstiden i UTC, zonbokstaven avräknad
+//   - time = nu, stale = nu + 24 h (inte utgången redan vid skapandet)
+//   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
+//   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
+//
+// Körs med `node test/tak/run.js` (kräver `npm i --no-save playwright` +
+// `npx playwright install chromium` en gång) och i CI via opsec-gate.yml.
+'use strict';
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const PORT = 8127;
+const BASE = 'http://127.0.0.1:' + PORT + '/';
+// Allmänt exempel (Stockholms innerstad) — samma som i kodkommentarerna.
+const STALLE = '59.3293, 18.0686';
+const LAT = '59.329300', LON = '18.068600';
+
+// sida, prefix i paketet, förberedelse i sidan, väntad CoT-typ
+const SIDOR = [
+    { sida: 'index.html', prefix: '7S', typ: 'a-h-A-M-F-Q',
+      prep: () => { document.getElementById('handelse').value = 'Drönare över vägen'; } },
+    { sida: 'ah.html', prefix: 'AH', typ: 'a-h-G', prep: () => {} },
+    { sida: 'scrim.html', prefix: 'SCRIM', typ: 'a-n-G-E', prep: () => {} },
+    { sida: 'what.html', prefix: 'WHAT', typ: 'a-h-G-E', prep: () => {} },
+    { sida: 'weft.html', prefix: 'WEFT', typ: 'a-h-A-M-H-Q',
+      prep: () => { selectDroneType('quad'); } },
+    { sida: 'weft.html', prefix: 'WEFT', typ: 'a-h-A-M-F-Q',
+      prep: () => { selectDroneType('fixedwing'); } },
+];
+
+function crc32(buf) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < buf.length; i++) {
+        crc ^= buf[i];
+        for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+// Läser zip-filen via centralkatalogen, så som en riktig zip-läsare gör.
+function lasZip(buf) {
+    const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    if (eocd < 0) throw new Error('ingen EOCD-post — inte en zip');
+    const antal = buf.readUInt16LE(eocd + 10);
+    let pos = buf.readUInt32LE(eocd + 16);
+    const filer = {};
+    for (let i = 0; i < antal; i++) {
+        if (buf.readUInt32LE(pos) !== 0x02014b50) throw new Error('trasig centralkatalog');
+        const metod = buf.readUInt16LE(pos + 10);
+        const crc = buf.readUInt32LE(pos + 16);
+        const storlek = buf.readUInt32LE(pos + 20);
+        const namnLen = buf.readUInt16LE(pos + 28);
+        const extraLen = buf.readUInt16LE(pos + 30);
+        const kommLen = buf.readUInt16LE(pos + 32);
+        const lokal = buf.readUInt32LE(pos + 42);
+        const namn = buf.slice(pos + 46, pos + 46 + namnLen).toString('utf8');
+        if (metod !== 0) throw new Error(namn + ': komprimerad post, väntade lagrad');
+        if (buf.readUInt32LE(lokal) !== 0x04034b50) throw new Error(namn + ': trasig lokal post');
+        const start = lokal + 30 + buf.readUInt16LE(lokal + 26) + buf.readUInt16LE(lokal + 28);
+        const data = buf.slice(start, start + storlek);
+        if (crc32(data) !== crc) throw new Error(namn + ': CRC stämmer inte');
+        filer[namn] = data.toString('utf8');
+        pos += 46 + namnLen + extraLen + kommLen;
+    }
+    return filer;
+}
+
+(async () => {
+    const server = spawn(process.execPath, [path.join(__dirname, '..', 'opsec', 'server.js')],
+        { stdio: 'ignore', env: Object.assign({}, process.env, { OPSEC_TEST_PORT: String(PORT) }) });
+    await new Promise(r => setTimeout(r, 800));
+
+    const fel = [];
+    const krav = (ok, text) => { if (!ok) fel.push(text); };
+    let browser;
+    try {
+        browser = await chromium.launch();
+        // Fast tidszon: resultatet ska inte bero på var testet körs.
+        const context = await browser.newContext({ timezoneId: 'Europe/Stockholm', acceptDownloads: true });
+        // Inga anrop utanför testservern (kartbilder, geokodning).
+        await context.route('**/*', route =>
+            route.request().url().startsWith(BASE) ? route.continue() : route.abort());
+
+        for (const s of SIDOR) {
+            const etikett = s.sida + ' (' + s.typ + ')';
+            const page = await context.newPage();
+            await page.goto(BASE + s.sida, { waitUntil: 'load' });
+            await page.evaluate(({ stalle }) => {
+                document.getElementById('stalle').value = stalle;
+                // Z, inte A: i Stockholm i november är A enhetens egen zon, och en
+                // parser som struntar i bokstaven hade klarat kontrollen ändå.
+                document.getElementById('stund').value = '151200ZNOV2026';
+            }, { stalle: STALLE });
+            await page.evaluate(s.prep);
+
+            const fore = Date.now();
+            const [download] = await Promise.all([
+                page.waitForEvent('download'),
+                page.evaluate(() => downloadCoT()),
+            ]);
+            const buf = fs.readFileSync(await download.path());
+            krav(/\.zip$/.test(download.suggestedFilename()), etikett + ': filnamnet slutar inte på .zip');
+
+            let filer;
+            try { filer = lasZip(buf); } catch (e) { fel.push(etikett + ': ' + e.message); await page.close(); continue; }
+            const cotNamn = 'cot/' + s.prefix.toLowerCase() + '-rapport.cot';
+            krav(Object.keys(filer).sort().join('|') === ['MANIFEST/manifest.xml', cotNamn].sort().join('|'),
+                etikett + ': fel filer i paketet: ' + Object.keys(filer).join(', '));
+            const manifest = filer['MANIFEST/manifest.xml'] || '';
+            const cot = filer[cotNamn] || '';
+
+            // Riktig XML-tolk (webbläsarens) — inte regex.
+            const x = await page.evaluate(({ manifest, cot }) => {
+                const tolka = s => new DOMParser().parseFromString(s, 'application/xml');
+                const m = tolka(manifest), c = tolka(cot);
+                const ev = c.querySelector('event'), pt = c.querySelector('event > point');
+                const innehall = m.querySelector('Contents > Content');
+                return {
+                    manifestOk: !m.querySelector('parsererror') && m.documentElement.nodeName === 'MissionPackageManifest',
+                    manifestVersion: m.documentElement.getAttribute('version'),
+                    konfig: ['uid', 'name'].every(n => {
+                        const p = m.querySelector('Configuration > Parameter[name="' + n + '"]');
+                        return !!p && !!p.getAttribute('value');
+                    }),
+                    zipEntry: innehall && innehall.getAttribute('zipEntry'),
+                    innehallUid: innehall && (innehall.querySelector('Parameter[name="uid"]') || { getAttribute() {} }).getAttribute('value'),
+                    cotOk: !c.querySelector('parsererror') && !!ev && !!pt,
+                    uid: ev && ev.getAttribute('uid'), typ: ev && ev.getAttribute('type'),
+                    time: ev && ev.getAttribute('time'), start: ev && ev.getAttribute('start'),
+                    stale: ev && ev.getAttribute('stale'),
+                    lat: pt && pt.getAttribute('lat'), lon: pt && pt.getAttribute('lon'),
+                    hae: pt && pt.getAttribute('hae'), le: pt && pt.getAttribute('le'),
+                    arkiv: !!c.querySelector('event > detail > archive'),
+                };
+            }, { manifest, cot });
+
+            krav(x.manifestOk, etikett + ': manifestet är inte giltig MissionPackageManifest-XML');
+            krav(x.manifestVersion === '2', etikett + ': manifestversion ' + x.manifestVersion);
+            // ATAK strängmatchar dessa två innan manifestet ens tolkas som XML.
+            krav(manifest.includes('<MissionPackageManifest') && manifest.includes('version="2"'),
+                etikett + ': manifestet saknar den bokstavliga strängen version="2"');
+            krav(x.konfig, etikett + ': Configuration saknar uid eller name (ATAK underkänner manifestet)');
+            krav(x.zipEntry === cotNamn, etikett + ': zipEntry ' + x.zipEntry + ' pekar inte på ' + cotNamn);
+            krav(x.cotOk, etikett + ': CoT-filen är inte giltig XML med event + point');
+            krav(x.innehallUid === x.uid, etikett + ': manifestets uid (' + x.innehallUid + ') ≠ händelsens (' + x.uid + ')');
+            krav(x.typ === s.typ, etikett + ': typ ' + x.typ);
+            krav(/^a-[fhnu](-[A-Za-z])+$/.test(x.typ || ''), etikett + ': typen har led med fler än ett tecken: ' + x.typ);
+            krav(x.start === '2026-11-15T12:00:00.000Z', etikett + ': start ' + x.start + ' (151200Z ska bli 12:00Z)');
+            const tid = Date.parse(x.time), utgar = Date.parse(x.stale);
+            krav(tid >= fore - 2000 && tid <= Date.now() + 2000, etikett + ': time är inte "nu": ' + x.time);
+            krav(utgar - tid === 24 * 3600000, etikett + ': stale − time är inte 24 h');
+            krav(x.lat === LAT && x.lon === LON, etikett + ': punkt ' + x.lat + ', ' + x.lon);
+            krav(x.hae === '9999999.0' && x.le === '9999999.0', etikett + ': höjd/le ' + x.hae + '/' + x.le);
+            krav(x.arkiv, etikett + ': <archive/> saknas');
+            console.log('[tak] ' + etikett + ' — ' + buf.length + ' B kontrollerad');
+            await page.close();
+        }
+
+        // Kort TNR (utan zonbokstav) = enhetens lokala tid.
+        const page = await context.newPage();
+        await page.goto(BASE + 'index.html', { waitUntil: 'load' });
+        const kort = await page.evaluate(() => {
+            if (typeof cotTider !== 'function') return 'cotTider saknas';
+            const d = new Date(cotTider('151200').start);
+            return d.getDate() + ' ' + d.getHours() + ':' + d.getMinutes();
+        });
+        krav(kort === '15 12:0', 'kort TNR 151200 blev lokalt "' + kort + '", väntade dag 15 kl 12:00');
+
+        await page.goto(BASE + 'audit/tnr-fuzz.html', { waitUntil: 'load' });
+        krav(await page.evaluate(() => typeof allOk !== 'undefined' && allOk === true),
+            'audit/tnr-fuzz.html är röd — öppna sidan och läs vilka fall som faller');
+        console.log('[tak] kort TNR + tnr-fuzz kontrollerade');
+    } finally {
+        if (browser) await browser.close();
+        server.kill();
+    }
+
+    if (fel.length) {
+        console.error('\n[tak] ' + fel.length + ' FEL:');
+        fel.forEach(f => console.error('  - ' + f));
+        process.exit(1);
+    }
+    console.log('[tak] alla kontroller gick igenom.');
+    process.exit(0);
+})().catch(err => { console.error('[tak] FEL:', err.message); process.exit(1); });
