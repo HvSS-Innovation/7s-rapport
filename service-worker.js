@@ -78,7 +78,6 @@ const FILES = [
   './skyttebok.js',
   './start.html',
   './symbol.html',
-  './tak-plugins.html',
   './tccc-data.js',
   './tccc.html',
   './topo-overlay.js',

@@ -3,13 +3,9 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
-## v0.3.38 — 2026-12-10 — Ny flik: TAK-plugins
+## 2026-12-10 — Fliken TAK-plugins tillbakadragen
 
-- **Ny sida `tak-plugins.html`** under Karta & terräng (ikonen `plug` i `lib/nav.js`). Första pluginen är Vindskydd 0.2: vindskydd, regnskydd, raststugor, tältplatser och eldstäder i Sverige ur OpenStreetMap som kartlager i ATAK, med nedladdning, SHA-256, installationssteg, signering och datakälla.
-- **APK:n ligger i `tak/`** (1,8 MB), byggd och signerad av tak.gov:s Third Party Pipeline för ATAK-CIV 5.8.0. Den förcachas inte i service workern; sidan gör det (`tak-plugins.html` i `FILES`). I härdat läge går nedladdningen därför inte, som allt annat som inte ligger i cachen.
-- **Platserna ligger inte som egen fil i repot**, bara inuti APK:n (`assets/skydd.json`). Det räcker för ODbL och håller koordinatlistor ute ur det publika repot.
-- **`tak.gov` i egress-gatens `DOC_HOSTS`**: sidan länkar till ATAK-CIV-nedladdningen. Ingen programmatisk egress.
-- Kontrollerat lokalt: egress-gaten grön, OPSEC-svepet rent på 40 sidor med och utan service worker, invariant-testet grönt, menyposten och översikten visar sidan, sidan renderad i mörkt och ljust tema.
+Fliken TAK-plugins (en nedladdningsbar ATAK-plugin under Karta & terräng) låg ute från 07:38 till strax efter 08 och är borttagen igen: sidan, APK-filen, menyposten och raden i egress-gaten. Sajten har inte delat ut installerbar programvara förut, och det ska stämmas av i gruppen innan något sådant läggs ut. Koden är tillbaka i läget från v0.3.37.
 
 ## v0.3.37 — 2026-11-29 — TAK-exporten: datapaketet blir det ATAK väntar sig
 

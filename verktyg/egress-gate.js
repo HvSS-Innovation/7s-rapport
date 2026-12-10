@@ -93,7 +93,6 @@ const FETCH_HOSTS = {
 const DOC_HOSTS = [
     '7srapport.com',            // självreferens (canonical/share)
     'github.com',               // källkodslänkar
-    'tak.gov',                  // tak-plugins: länk till ATAK-CIV-nedladdningen
     'gitjoda71.github.io',      // drondrift extern kalkylator-länk
     'dittanv',                  // trunkerad "dittanvändarnamn.github.io" i footer-guiden
     'en.wikipedia.org',         // APP6-referenslänkar
