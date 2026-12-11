@@ -3,6 +3,14 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.41 — 2026-12-11 — "Dela till TAK" med TAK-loggan, två CoT-knappar borta
+
+- **Knappen heter nu "Dela till TAK"** och har TAK-loggan till höger. Tidigare stod det "Publicera till TAK + dela via Signal (BETA)". Den gör samma sak som förut. Gäller 7S, A–H, SCRIM, WEFT och WHAT.
+- **"Kopiera CoT XML" och "Ladda ner TAK-datapaket (.zip)" är borttagna** ur alla fem sidorna (Joels beslut). `copyCoT()` och CSS:en för knapparna är borttagna också. `downloadCoT()` finns kvar, eftersom "Öppna i ATAK" i steg 2 använder den.
+- **"Kopiera till urklipp" heter nu "Kopiera till urklipp (Signal)".**
+- **Loggan är `tak-logo.svg`**, hämtad oförändrad som vektor från tak.gov (`/assets/logos/brand-06b80939.svg`). Den har genomskinlig bakgrund. Joels egen bild användes inte, eftersom den hade bakgrund och var förvrängd. Märket tillhör TAK Product Center och omfattas inte av repots licens, vilket står i filen. Loggan ligger i service workerns förcache och syns därför offline.
+- **Provat** i Chromium på 1280 och 390 px bredd i alla fem sidorna. Loggan laddas, knappen är 50 px hög och CoT-knapparna finns inte kvar. `test/tak/run.js` och egress-gaten är gröna.
+
 ## v0.3.40 — 2026-12-11 — 7S-fotot följer med in i ATAK som bilaga till markören
 
 - **Datapaketet från 7S innehåller nu det rensade fotot.** Det ligger som `<markörens uid>/7S-<TNR>.jpg` med en egen `Content` som bär markörens uid. ATAK lägger då fotot under `atak/attachments/<uid>/` och visar det under gemet i markörens detaljvy. Det gäller "Ladda ner TAK-datapaket", Publicera och reservnedladdningen. Utan foto är paketet som förut.

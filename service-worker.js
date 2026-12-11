@@ -90,6 +90,7 @@ const FILES = [
   './what.html',
   './favicon.ico',
   './icon.svg',
+  './tak-logo.svg',
   './ortnamn.json',
   './fonts/inter-400.woff2',
   './fonts/inter-500.woff2',
