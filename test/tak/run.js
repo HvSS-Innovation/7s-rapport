@@ -9,6 +9,8 @@
 //   - time = nu, stale = nu + 24 h (inte utgången redan vid skapandet)
 //   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
 //   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
+//   - 7S med foto: det rensade fotot ligger i paketet som bilaga till markören
+//     (en Content med markörens uid) och har ingen EXIF eller kommentar kvar
 //
 // Körs med `node test/tak/run.js` (kräver `npm i --no-save playwright` +
 // `npx playwright install chromium` en gång) och i CI via opsec-gate.yml.
@@ -68,7 +70,7 @@ function lasZip(buf) {
         const start = lokal + 30 + buf.readUInt16LE(lokal + 26) + buf.readUInt16LE(lokal + 28);
         const data = buf.slice(start, start + storlek);
         if (crc32(data) !== crc) throw new Error(namn + ': CRC stämmer inte');
-        filer[namn] = data.toString('utf8');
+        filer[namn] = data;
         pos += 46 + namnLen + extraLen + kommLen;
     }
     return filer;
@@ -115,8 +117,8 @@ function lasZip(buf) {
             const cotNamn = 'cot/' + s.prefix.toLowerCase() + '-rapport.cot';
             krav(Object.keys(filer).sort().join('|') === ['MANIFEST/manifest.xml', cotNamn].sort().join('|'),
                 etikett + ': fel filer i paketet: ' + Object.keys(filer).join(', '));
-            const manifest = filer['MANIFEST/manifest.xml'] || '';
-            const cot = filer[cotNamn] || '';
+            const manifest = String(filer['MANIFEST/manifest.xml'] || '');
+            const cot = String(filer[cotNamn] || '');
 
             // Riktig XML-tolk (webbläsarens) — inte regex.
             const x = await page.evaluate(({ manifest, cot }) => {
@@ -162,6 +164,67 @@ function lasZip(buf) {
             krav(x.hae === '9999999.0' && x.le === '9999999.0', etikett + ': höjd/le ' + x.hae + '/' + x.le);
             krav(x.arkiv, etikett + ': <archive/> saknas');
             console.log('[tak] ' + etikett + ' — ' + buf.length + ' B kontrollerad');
+            await page.close();
+        }
+
+        // 7S med foto: ATAK visar en Content med markörens uid som bilaga under
+        // gemet i markörens detaljvy. Fotot ska vara det rensade, inte originalet.
+        {
+            const etikett = 'index.html (foto)';
+            const page = await context.newPage();
+            await page.goto(BASE + 'index.html', { waitUntil: 'load' });
+            // En äkta JPEG från webbläsaren, med ett EXIF-block och en kommentar
+            // instoppade efter SOI, som en kamera hade gjort.
+            const ren = Buffer.from(await page.evaluate(() => {
+                const c = document.createElement('canvas'); c.width = 64; c.height = 48;
+                const g = c.getContext('2d'); g.fillStyle = '#4a5'; g.fillRect(0, 0, 64, 48);
+                return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+            }), 'base64');
+            const segment = (markor, innehall) => {
+                const len = Buffer.alloc(2); len.writeUInt16BE(innehall.length + 2);
+                return Buffer.concat([Buffer.from([0xFF, markor]), len, innehall]);
+            };
+            const tiff = Buffer.from([0x49, 0x49, 0x2A, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+            const kamera = Buffer.concat([ren.slice(0, 2),
+                segment(0xE1, Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), tiff])),
+                segment(0xFE, Buffer.from('OPSEC-TESTMARKOR')),
+                ren.slice(2)]);
+            await page.evaluate(({ stalle }) => { document.getElementById('stalle').value = stalle; }, { stalle: STALLE });
+            await page.setInputFiles('#fotoInput', { name: 'IMG_0001.jpg', mimeType: 'image/jpeg', buffer: kamera });
+            await page.waitForFunction(() => /metadata rensad/.test(document.getElementById('fotoStatus').textContent),
+                null, { timeout: 10000 });
+            await page.evaluate(() => generateReport());
+            const [download] = await Promise.all([
+                page.waitForEvent('download'),
+                page.evaluate(() => downloadCoT()),
+            ]);
+            const filer = lasZip(fs.readFileSync(await download.path()));
+            const sida = await page.evaluate(() => ({ namn: lastFotoName, storlek: lastFotoFile && lastFotoFile.size }));
+            const cotNamn = 'cot/7s-rapport.cot';
+            const fotoPoster = Object.keys(filer).filter(n => n !== 'MANIFEST/manifest.xml' && n !== cotNamn);
+            krav(Object.keys(filer).length === 3 && fotoPoster.length === 1,
+                etikett + ': väntade manifest, CoT och ett foto, fick ' + Object.keys(filer).join(', '));
+            const post = fotoPoster[0] || '';
+            const foto = filer[post] || Buffer.alloc(0);
+            const x = await page.evaluate(({ manifest, cot }) => {
+                const tolka = s => new DOMParser().parseFromString(s, 'application/xml');
+                const ev = tolka(cot).querySelector('event');
+                return {
+                    uid: ev && ev.getAttribute('uid'),
+                    poster: [...tolka(manifest).querySelectorAll('Contents > Content')].map(p => ({
+                        zipEntry: p.getAttribute('zipEntry'),
+                        uid: (p.querySelector('Parameter[name="uid"]') || { getAttribute() {} }).getAttribute('value'),
+                    })),
+                };
+            }, { manifest: String(filer['MANIFEST/manifest.xml'] || ''), cot: String(filer[cotNamn] || '') });
+            const fotoInnehall = x.poster.find(p => p.zipEntry === post);
+            krav(!!fotoInnehall, etikett + ': manifestet saknar en Content för ' + post);
+            krav(!!fotoInnehall && fotoInnehall.uid === x.uid, etikett + ': fotots uid är inte markörens (' + x.uid + ')');
+            krav(post === x.uid + '/' + sida.namn, etikett + ': fotot heter ' + post + ', väntade ' + x.uid + '/' + sida.namn);
+            krav(foto.length === sida.storlek && foto[0] === 0xFF && foto[1] === 0xD8,
+                etikett + ': fotot i paketet är inte det rensade fotot');
+            krav(!foto.includes('Exif') && !foto.includes('OPSEC-TESTMARKOR'), etikett + ': fotot i paketet har kvar metadata');
+            console.log('[tak] ' + etikett + ' — ' + post + ', ' + foto.length + ' B kontrollerad');
             await page.close();
         }
 

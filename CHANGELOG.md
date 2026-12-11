@@ -3,6 +3,13 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.40 — 2026-12-11 — 7S-fotot följer med in i ATAK som bilaga till markören
+
+- **Datapaketet från 7S innehåller nu det rensade fotot.** Det ligger som `<markörens uid>/7S-<TNR>.jpg` med en egen `Content` som bär markörens uid. ATAK lägger då fotot under `atak/attachments/<uid>/` och visar det under gemet i markörens detaljvy. Det gäller "Ladda ner TAK-datapaket", Publicera och reservnedladdningen. Utan foto är paketet som förut.
+- **Det är samma fil som går till Signal, med metadatan bortrensad.** Byten läses redan när fotot rensas, så zip-filen byggs inom samma tryck som öppnar ATAK. Misslyckas rensningen följer inget foto med, precis som förut.
+- **Provat i emulatorn** (ATAK-CIV 5.9.0.4): foto ur galleriet, Generera, Ladda ner, Import, Yes. ATAK svarade "1 Files, 1 Map Items" och "Extracted Map Item Attachment", och bilden syntes under gemet. `test/tak/run.js` har ett nytt fall som stoppar in ett EXIF-block och en kommentar i ett foto. Fallet kontrollerar att paketet får tre filer, att fotot har markörens uid och att ingen metadata finns kvar. Mot den gamla koden ger fallet rött.
+- **Bara 7S.** A–H, SCRIM, WEFT och WHAT läser bara tiden ur fotot och bifogar aldrig själva fotot. Deras `executePublish` hänvisar till ett `lastFotoFile` som aldrig deklareras, och den döda raden ligger kvar orörd. v0.3.39:s "text och foto till Signal" gäller alltså bara 7S. De övriga sidorna delar bara text.
+
 ## v0.3.39 — 2026-12-11 — "Publicera till TAK + dela via Signal" fungerar på Android, i två steg
 
 Rättar fyndet i v0.3.38: knappen delade ingenting i Chrome på Android.
