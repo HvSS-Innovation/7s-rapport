@@ -174,15 +174,6 @@
         .btn-tak { width: 100%; background: var(--bg-secondary); color: var(--accent); border: 1px solid var(--accent-dim); margin-bottom: 8px; font-size: 0.9rem; padding-top: 7px; padding-bottom: 7px; }
         .btn-tak .tak-logo { height: 34px; width: auto; margin-left: 12px; flex-shrink: 0; }
         .btn-tak:hover { background: var(--accent-dim); border-color: var(--accent); }
-        /* Bekräftelsedialog */
-        .confirm-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:11000; align-items:center; justify-content:center; padding:16px; }
-        .confirm-overlay.open { display:flex; }
-        .confirm-dialog { width:100%; max-width:400px; background:var(--bg-primary); border:1px solid var(--accent); border-radius:var(--radius); padding:24px; }
-        .confirm-dialog h3 { color:var(--accent); font-size:1rem; margin-bottom:16px; letter-spacing:0.04em; }
-        .confirm-dialog .confirm-info { font-family:'Courier New',monospace; font-size:0.85rem; background:var(--bg-secondary); padding:12px; border-radius:var(--radius-sm); margin-bottom:16px; line-height:1.6; }
-        .confirm-dialog .confirm-info .label { color:var(--text-muted); }
-        .confirm-dialog .confirm-btns { display:flex; gap:10px; }
-        .confirm-dialog .confirm-btns button { flex:1; }
 
         .btn-secondary { flex: 1; background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border); }
         .btn-secondary:hover { background: var(--bg-card); color: var(--text-primary); }
@@ -430,39 +421,13 @@
             <div class="report-output" id="reportOutput"></div>
             <button class="btn btn-copy" onclick="copyToClipboard()">Kopiera till urklipp<span style="font-weight:400;margin-left:6px">(Signal)</span></button>
             <div class="copy-feedback" id="copyFeedback">Kopierat</div>
-            <button class="btn btn-tak" onclick="showPublishDialog()">Dela till TAK<img class="tak-logo" src="tak-logo.svg" alt="" width="94" height="97"></button>
+            <button class="btn btn-tak" onclick="downloadCoT()">Dela till TAK<img class="tak-logo" src="tak-logo.svg" alt="" width="94" height="97"></button>
             <div class="button-group">
                 <button class="btn btn-secondary" onclick="backToEdit()">Redigera</button>
                 <button class="btn btn-danger" onclick="resetForm()">Nollställ</button>
             </div>
         </div>
     </main>
-
-    <!-- Bekräftelsedialog: Publicera till TAK + Signal -->
-    <div class="confirm-overlay" id="publishOverlay" onclick="if(event.target===this)closePublishDialog()">
-        <div class="confirm-dialog">
-            <h3>Publicera rapport</h3>
-            <div class="confirm-info" id="publishInfo"></div>
-            <label for="signalGruppInp" style="display:block;margin-top:10px;font-size:0.85rem;opacity:0.85">Förvald Signal-grupp (sparas lokalt, visas som påminnelse)</label>
-            <input id="signalGruppInp" type="text" placeholder="t.ex. Pluton 1" autocomplete="off"
-                   style="width:100%;margin-top:4px;padding:8px 10px;border-radius:3px;border:1px solid var(--border, #555);background:var(--bg-input, #1e1e1e);color:inherit;font:inherit">
-            <div class="confirm-btns">
-                <button class="btn btn-secondary" onclick="closePublishDialog()">Avbryt</button>
-                <button class="btn btn-primary" onclick="executePublish()" style="margin-top:0">Bekräfta</button>
-            </div>
-        </div>
-    </div>
-    <!-- Publicera på Android, steg 2: ATAK öppnas på ett eget tryck (se publiceraAndroid) -->
-    <div class="confirm-overlay" id="atakOverlay" onclick="if(event.target===this)stangAtakSteg()">
-        <div class="confirm-dialog">
-            <h3>Steg 2 av 2: ATAK</h3>
-            <div class="confirm-info" id="atakStegInfo"></div>
-            <div class="confirm-btns">
-                <button class="btn btn-secondary" onclick="stangAtakSteg()">Hoppa över</button>
-                <button class="btn btn-primary" onclick="stangAtakSteg(); downloadCoT()" style="margin-top:0">Öppna i ATAK</button>
-            </div>
-        </div>
-    </div>
 
 </div>
 
@@ -1417,142 +1382,11 @@ function arAndroid() {
     return /Android/i.test(navigator.userAgent);
 }
 
-// Publicera på Android i två steg. Chrome delar inte .zip (NotAllowedError, och
-// då nekades även reservförsöket med bara texten) och öppnar bara en app per
-// tryck. Steg 1: texten och eventuellt foto till Signal. Steg 2: en ruta med
-// "Öppna i ATAK" (downloadCoT) som står kvar när man kommer tillbaka.
-// Chromes canShare() svarar ja även för filtyper som share() sedan nekar, så
-// foton filtreras på de bildtyper Chrome delar — annars faller texten också.
-function publiceraAndroid(text, foton, grupphint) {
-    const steg2 = (status) => {
-        document.getElementById('atakStegInfo').textContent = status;
-        document.getElementById('atakOverlay').classList.add('open');
-    };
-    if (!navigator.share) {
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-        steg2('Rapporttexten är kopierad. Klistra in den i Signal' + grupphint + '.');
-        return;
-    }
-    const delbara = foton.filter(f => /^image\/(jpeg|png|webp|gif)$/.test(f.type));
-    const data = delbara.length ? { text, files: delbara } : { text };
-    navigator.share(data)
-        .then(() => steg2('Steg 1 klart: rapporten delad' + grupphint + '.'))
-        .catch(() => steg2('Rapporten delades inte till Signal.'));
-}
-function stangAtakSteg() {
-    document.getElementById('atakOverlay').classList.remove('open');
-}
-
 function showCotFeedback(msg) {
     const el = document.getElementById('copyFeedback');
     el.textContent = msg;
     el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
     setTimeout(() => { el.textContent = 'Kopierat'; }, 2500);
-}
-
-// ── Publicera till TAK + dela via Signal ─────────────────────────────────────
-const SIGNAL_GROUP_KEY = '7s.signalGroup';
-function getSignalGroup() {
-    try { return (localStorage.getItem(SIGNAL_GROUP_KEY) || '').trim(); } catch (_) { return ''; }
-}
-function saveSignalGroup(name) {
-    try {
-        const t = (name || '').trim();
-        if (t) localStorage.setItem(SIGNAL_GROUP_KEY, t);
-        else localStorage.removeItem(SIGNAL_GROUP_KEY);
-    } catch (_) {}
-}
-
-function showPublishDialog() {
-    const v = id => document.getElementById(id).value.trim();
-    const stalle = v('stalle') || '-';
-    const info = document.getElementById('publishInfo');
-    const grupp = getSignalGroup();
-    // OPSEC: både STÄLLE (autofylls från geokodningssvar) och Signal-gruppen
-    // (fritext ur localStorage) kan innehålla vad som helst — bygg raderna som
-    // DOM-noder med textContent. Med innerHTML var detta en DOM-XSS-sänka, och
-    // sid-script kan stänga av härdat läge.
-    const rader = [
-        ['Position:', stalle],
-        ['TAK:', arAndroid() ? 'Öppnas i ATAK i steg 2' : 'Datapaket (.zip) delas till ATAK'],
-        ['Signal:', grupp ? 'Textrapport delas → ' + grupp : 'Textrapport delas']
-    ];
-    info.textContent = '';
-    rader.forEach(function (par, i) {
-        const s = document.createElement('span');
-        s.className = 'label';
-        s.textContent = par[0];
-        info.appendChild(s);
-        info.appendChild(document.createTextNode(' ' + par[1]));
-        if (i < rader.length - 1) info.appendChild(document.createTextNode('\n'));
-    });
-    const inp = document.getElementById('signalGruppInp');
-    if (inp) inp.value = grupp;
-    document.getElementById('publishOverlay').classList.add('open');
-}
-
-function closePublishDialog() {
-    document.getElementById('publishOverlay').classList.remove('open');
-}
-
-function executePublish() {
-    // Spara förvald Signal-grupp innan dialogen stängs — nästa rapport förifylls.
-    const inp = document.getElementById('signalGruppInp');
-    if (inp) saveSignalGroup(inp.value);
-    closePublishDialog();
-    const text = document.getElementById('reportOutput').textContent;
-    const xml = generateCoTXML();
-    if (!xml) {
-        alert('Kan inte skapa TAK-fil: STÄLLE saknar en tolkbar koordinat.\n\n' +
-            'Ange MGRS (t.ex. 33VWF1234567890) eller decimalgrader, eller välj position på kartan.\n\n' +
-            'Ingen fil skapas — en rapport utan giltig koordinat skulle hamna på 0,0 i ATAK.');
-        return;
-    }
-    const dpBlob = buildDataPackage(xml, '7S', fotoTillPaket());
-    const dpFile = new File([dpBlob], `7S-rapport-${new Date().toISOString().slice(0,10)}.zip`, { type: 'application/zip' });
-
-    // Samla filer: alltid Data Package, valfritt foto
-    const files = [dpFile];
-    if (lastFotoFile) files.push(renamedFoto());
-
-    const grupp = getSignalGroup();
-    const grupphint = grupp ? ' → ' + grupp : '';
-
-    if (arAndroid()) { publiceraAndroid(text, files.slice(1), grupphint); return; }
-    if (navigator.share) {
-        const shareData = { text, files };
-        if (navigator.canShare?.(shareData)) {
-            navigator.share(shareData).then(() => {
-                showCotFeedback('Rapport delad' + grupphint);
-            }).catch(() => {
-                fallbackDownloadCoT(xml);
-                shareTextOnly(text);
-            });
-        } else {
-            fallbackDownloadCoT(xml);
-            shareTextOnly(text);
-        }
-    } else {
-        fallbackDownloadCoT(xml);
-        if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(text).then(() => showCotFeedback('Nedladdad + text kopierad' + grupphint));
-        }
-    }
-}
-
-function fallbackDownloadCoT(xml) {
-    const dpBlob = buildDataPackage(xml, '7S', fotoTillPaket());
-    const url = URL.createObjectURL(dpBlob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `7S-rapport-${new Date().toISOString().slice(0,10)}.zip`;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-function shareTextOnly(text) {
-    if (navigator.share) {
-        navigator.share({ text }).catch(() => {});
-    }
 }
 
 function copyToClipboard() {

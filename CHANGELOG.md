@@ -3,6 +3,14 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.42 — 2026-12-11 — "Dela till TAK" delar bara till TAK, inte till Signal
+
+- **Knappen anropar nu `downloadCoT()` direkt** (Joels beslut). På Android sparas datapaketet i Download och ATAK:s importruta öppnas i samma tryck. På andra enheter laddas zip-filen ner. Ingen bekräftelseruta och ingen delning till Signal. Signal-vägen är "Kopiera till urklipp (Signal)".
+- **Borttaget i alla fem sidorna:** bekräftelserutan "Publicera rapport" med fältet för förvald Signal-grupp, rutan "Steg 2 av 2: ATAK", Android-tvåstegsflödet (`publiceraAndroid`), `executePublish`, `fallbackDownloadCoT`, `shareTextOnly`, Signal-gruppens lagring och CSS:en `.confirm-*`. En Signal-grupp som redan sparats ligger kvar under `7s.signalGroup` i localStorage men läses inte längre.
+- **Den döda raden med `lastFotoFile`** i `executePublish` på A–H, SCRIM, WEFT och WHAT försvann med funktionen.
+- **`test/opsec/invariant.js` fall 10b** (XSS-provet på dialogens `publishInfo`) är borttaget, eftersom dialogen inte finns kvar. Egress-gatens regel A spärrar fortfarande `publishInfo.innerHTML`.
+- **Provat** i Chromium med dator- och Android-användaragent i alla fem sidorna. Ett tryck ger en zip-nedladdning, `navigator.share` anropas inte och ingen dialog visas. På Android visas "Datapaket sparat — öppnar ATAK". Egress-gaten och dess självtest, `test/tak/run.js` och `test/opsec/run.js` är gröna. Inte provat på en riktig telefon.
+
 ## v0.3.41 — 2026-12-11 — "Dela till TAK" med TAK-loggan, två CoT-knappar borta
 
 - **Knappen heter nu "Dela till TAK"** och har TAK-loggan till höger. Tidigare stod det "Publicera till TAK + dela via Signal (BETA)". Den gör samma sak som förut. Gäller 7S, A–H, SCRIM, WEFT och WHAT.
