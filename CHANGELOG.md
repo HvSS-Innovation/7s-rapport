@@ -10,7 +10,7 @@ Rättar fyndet i v0.3.38: knappen delade ingenting i Chrome på Android.
 - **Steg 1 delar text och foto till Signal.** Zip-filen skickas inte med längre på Android, för Chrome nekar `.zip` och tar då hela delningen med sig. Saknas delningsfunktionen kopieras texten i stället.
 - **Steg 2 är en egen ruta, "Steg 2 av 2: ATAK", med knapparna "Öppna i ATAK" och "Hoppa över".** "Öppna i ATAK" gör samma sak som "Ladda ner TAK-datapaket" (spara i Download och öppna ATAK:s Import-ruta). Rutan kommer också om delningen avbryts, så ATAK går att nå ändå. Ett eget tryck behövs, för Chrome släpper inte igenom `tak://` efter en delning.
 - **Publiceringsdialogen säger "TAK: Öppnas i ATAK i steg 2" på Android.** På dator och iPhone är flödet som förut.
-- Gäller alla fem CoT-sidor. Provat i emulatorn (Android 15, Chrome, ATAK-CIV 5.9.0.4): Publicera, Bekräfta, texten i delningsmenyn, steg 2-rutan, Öppna i ATAK, Import, Yes, "7S Rapport" inläst med en markör. Riktig telefon och riktig Signal är inte provade.
+- Gäller alla fem CoT-sidor. Provat i emulatorn (Android 15, Chrome, ATAK-CIV 5.9.0.4): Publicera, Bekräfta, texten i delningsmenyn, steg 2-rutan, Öppna i ATAK, Import, Yes, "7S Rapport" inläst med en markör. Joel bekräftade samma dag att Yes i ATAK fungerar ("yes fungerar"). Vilken enhet han använde och om han provade Signal-steget är inte noterat.
 
 ## v0.3.38 — 2026-12-11 — "Ladda ner TAK-datapaket" öppnar ATAK:s importruta på Android
 
