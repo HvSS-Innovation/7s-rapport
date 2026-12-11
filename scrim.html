@@ -669,9 +669,25 @@ function downloadCoT() {
     }
     const dpBlob = buildDataPackage(xml, 'SCRIM');
     const url = URL.createObjectURL(dpBlob);
-    const a = document.createElement('a'); a.href = url; a.download = `SCRIM-rapport-${new Date().toISOString().slice(0,10)}.zip`;
+    // Klockslag i namnet: tak://-länken pekar på exakt detta namn (se index.html).
+    const filnamn = `SCRIM-rapport-${tidsstampel()}.zip`;
+    const a = document.createElement('a'); a.href = url; a.download = filnamn;
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-    showCotFeedback('Data Package nedladdad');
+    if (oppnaIAtak(filnamn)) showCotFeedback('Datapaket sparat — öppnar ATAK');
+    else showCotFeedback('Data Package nedladdad');
+}
+function tidsstampel() {
+    return new Date().toISOString().slice(0, 19).replace('T', '-').replace(/:/g, '');
+}
+// Android: öppnar ATAK:s importruta via tak://-länk mot filen i Download.
+// Varför och hur det provats: kommentaren vid oppnaIAtak i index.html.
+function oppnaIAtak(filnamn) {
+    if (!/Android/i.test(navigator.userAgent)) return false;
+    const fil = 'file:///storage/emulated/0/Download/' + filnamn;
+    setTimeout(() => {
+        location.href = 'tak://com.atakmap.app/import?url=' + encodeURIComponent(fil);
+    }, 500);
+    return true;
 }
 function showCotFeedback(msg) {
     const el = document.getElementById('copyFeedback');

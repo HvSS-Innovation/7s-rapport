@@ -3,6 +3,17 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.38 — 2026-12-11 — "Ladda ner TAK-datapaket" öppnar ATAK:s importruta på Android
+
+Önskemål: knapparna ska öppna en ruta i ATAK som ATAK-Maps "Add to ATAK" gör. ATAK-Maps länkar till `tak://com.atakmap.app/import?url=<adress>`, och ATAK frågar då `Import <adress>? No/Yes` och hämtar filen själv.
+
+- **På Android sparar knappen paketet i Download och öppnar sedan `tak://…/import?url=file:///storage/emulated/0/Download/<fil>.zip`.** ATAK visar samma Import-ruta, och Yes lägger markören på kartan. Inget lämnar telefonen. På dator och iPhone är knappen som förut. Gäller alla fem CoT-sidor (7S, A–H, SCRIM, WHAT, WEFT).
+- **Filnamnet har klockslag** (`7S-rapport-2026-12-11-123443.zip`, UTC). Länken måste peka på exakt det namn filen fick, och en andra fil samma dag hade annars döpts om till "… (1).zip".
+- **Provat i emulatorn** (Android 15, Chrome, ATAK-CIV 5.9.0.4): ATAK-Maps egen länk, länken mot en sparad fil och hela flödet från den riktiga 7S-sidan. Ett tryck, Import-rutan, Yes, "7S Rapport" inläst. Saknas ATAK händer ingenting, och sidan står kvar.
+- **Bortvalda vägar, provade:** paketet inbakat i länken som `data:` (ATAK visar rutan men nedladdaren tar bara http(s) och `file:`, `MalformedURLException`); dela zip-filen via Web Share (Chrome på Android nekar `.zip`, `NotAllowedError`); zip-filen döpt till `.txt` (ATAK tar emot den men väljer importör efter filändelse: "Did not import unsupported file"); lägga paketet på en server som ATAK-Maps (rapportdata skulle lämna telefonen).
+- **Fynd, inte rättat: "Publicera till TAK + dela via Signal" delar ingenting i Chrome på Android.** Delningen av zip + text nekas (`NotAllowedError`), och reservförsöket att dela bara texten nekas också, eftersom användarens tryck redan förbrukats. Kvar blir att zip-filen sparas. Samma i alla fem sidor. Att öppna ATAK efter Signal-delningen går inte heller i samma tryck: Chrome stoppar `tak://` utan ett nytt tryck.
+- **Inte verifierat:** riktig telefon, Samsung Internet och Firefox, ATAK äldre än 5.1, Chrome-inställningen "Fråga var filer ska sparas" (då hamnar filen på annan plats och ATAK svarar "Download Failed"), arbetsprofil (`/storage/emulated/10/`).
+
 ## 2026-12-10 — Fliken TAK-plugins tillbakadragen
 
 Fliken TAK-plugins (en nedladdningsbar ATAK-plugin under Karta & terräng) låg ute från 07:38 till strax efter 08 och är borttagen igen: sidan, APK-filen, menyposten och raden i egress-gaten. Sajten har inte delat ut installerbar programvara förut, och det ska stämmas av i gruppen innan något sådant läggs ut. Koden är tillbaka i läget från v0.3.37.

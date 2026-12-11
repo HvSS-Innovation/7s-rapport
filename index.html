@@ -1380,10 +1380,34 @@ function downloadCoT() {
     const url = URL.createObjectURL(dpBlob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `7S-rapport-${new Date().toISOString().slice(0,10)}.zip`;
+    // Klockslag i namnet: tak://-länken nedan pekar på exakt detta namn, och en
+    // andra fil samma dag hade annars döpts om till "… (1).zip" av webbläsaren.
+    const filnamn = `7S-rapport-${tidsstampel()}.zip`;
+    a.download = filnamn;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showCotFeedback('Data Package nedladdad');
+    if (oppnaIAtak(filnamn)) showCotFeedback('Datapaket sparat — öppnar ATAK');
+    else showCotFeedback('Data Package nedladdad');
+}
+
+function tidsstampel() {
+    return new Date().toISOString().slice(0, 19).replace('T', '-').replace(/:/g, '');
+}
+
+// Android: öppna ATAK:s egen importruta ("Import …? No/Yes"), samma som
+// ATAK-Maps "Add to ATAK". ATAK (5.1+) tar tak://com.atakmap.app/import?url=…
+// och hämtar filen själv — bara http(s) och file: fungerar (data: ger
+// MalformedURLException). Chrome delar inte .zip via Web Share
+// (NotAllowedError), så filen sparas i Download och ATAK pekas dit. Inget
+// lämnar telefonen. Saknas ATAK händer ingenting och filen ligger kvar som
+// förut. Provat i emulatorn med ATAK 5.9.0.4 och Chrome 2026-12-11.
+function oppnaIAtak(filnamn) {
+    if (!/Android/i.test(navigator.userAgent)) return false;
+    const fil = 'file:///storage/emulated/0/Download/' + filnamn;
+    setTimeout(() => {
+        location.href = 'tak://com.atakmap.app/import?url=' + encodeURIComponent(fil);
+    }, 500);
+    return true;
 }
 
 function showCotFeedback(msg) {
