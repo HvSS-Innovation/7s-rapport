@@ -3,6 +3,15 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.39 — 2026-12-11 — "Publicera till TAK + dela via Signal" fungerar på Android, i två steg
+
+Rättar fyndet i v0.3.38: knappen delade ingenting i Chrome på Android.
+
+- **Steg 1 delar text och foto till Signal.** Zip-filen skickas inte med längre på Android, för Chrome nekar `.zip` och tar då hela delningen med sig. Saknas delningsfunktionen kopieras texten i stället.
+- **Steg 2 är en egen ruta, "Steg 2 av 2: ATAK", med knapparna "Öppna i ATAK" och "Hoppa över".** "Öppna i ATAK" gör samma sak som "Ladda ner TAK-datapaket" (spara i Download och öppna ATAK:s Import-ruta). Rutan kommer också om delningen avbryts, så ATAK går att nå ändå. Ett eget tryck behövs, för Chrome släpper inte igenom `tak://` efter en delning.
+- **Publiceringsdialogen säger "TAK: Öppnas i ATAK i steg 2" på Android.** På dator och iPhone är flödet som förut.
+- Gäller alla fem CoT-sidor. Provat i emulatorn (Android 15, Chrome, ATAK-CIV 5.9.0.4): Publicera, Bekräfta, texten i delningsmenyn, steg 2-rutan, Öppna i ATAK, Import, Yes, "7S Rapport" inläst med en markör. Riktig telefon och riktig Signal är inte provade.
+
 ## v0.3.38 — 2026-12-11 — "Ladda ner TAK-datapaket" öppnar ATAK:s importruta på Android
 
 Önskemål: knapparna ska öppna en ruta i ATAK som ATAK-Maps "Add to ATAK" gör. ATAK-Maps länkar till `tak://com.atakmap.app/import?url=<adress>`, och ATAK frågar då `Import <adress>? No/Yes` och hämtar filen själv.
@@ -11,7 +20,7 @@ Detaljerade beskrivningar finns i README-dagboken.
 - **Filnamnet har klockslag** (`7S-rapport-2026-12-11-123443.zip`, UTC). Länken måste peka på exakt det namn filen fick, och en andra fil samma dag hade annars döpts om till "… (1).zip".
 - **Provat i emulatorn** (Android 15, Chrome, ATAK-CIV 5.9.0.4): ATAK-Maps egen länk, länken mot en sparad fil och hela flödet från den riktiga 7S-sidan. Ett tryck, Import-rutan, Yes, "7S Rapport" inläst. Saknas ATAK händer ingenting, och sidan står kvar.
 - **Bortvalda vägar, provade:** paketet inbakat i länken som `data:` (ATAK visar rutan men nedladdaren tar bara http(s) och `file:`, `MalformedURLException`); dela zip-filen via Web Share (Chrome på Android nekar `.zip`, `NotAllowedError`); zip-filen döpt till `.txt` (ATAK tar emot den men väljer importör efter filändelse: "Did not import unsupported file"); lägga paketet på en server som ATAK-Maps (rapportdata skulle lämna telefonen).
-- **Fynd, inte rättat: "Publicera till TAK + dela via Signal" delar ingenting i Chrome på Android.** Delningen av zip + text nekas (`NotAllowedError`), och reservförsöket att dela bara texten nekas också, eftersom användarens tryck redan förbrukats. Kvar blir att zip-filen sparas. Samma i alla fem sidor. Att öppna ATAK efter Signal-delningen går inte heller i samma tryck: Chrome stoppar `tak://` utan ett nytt tryck.
+- **Fynd, rättat i v0.3.39: "Publicera till TAK + dela via Signal" delar ingenting i Chrome på Android.** Delningen av zip + text nekas (`NotAllowedError`), och reservförsöket att dela bara texten nekas också, eftersom användarens tryck redan förbrukats. Kvar blir att zip-filen sparas. Samma i alla fem sidor. Att öppna ATAK efter Signal-delningen går inte heller i samma tryck: Chrome stoppar `tak://` utan ett nytt tryck.
 - **Inte verifierat:** riktig telefon, Samsung Internet och Firefox, ATAK äldre än 5.1, Chrome-inställningen "Fråga var filer ska sparas" (då hamnar filen på annan plats och ATAK svarar "Download Failed"), arbetsprofil (`/storage/emulated/10/`).
 
 ## 2026-12-10 — Fliken TAK-plugins tillbakadragen

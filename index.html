@@ -458,6 +458,17 @@
             </div>
         </div>
     </div>
+    <!-- Publicera på Android, steg 2: ATAK öppnas på ett eget tryck (se publiceraAndroid) -->
+    <div class="confirm-overlay" id="atakOverlay" onclick="if(event.target===this)stangAtakSteg()">
+        <div class="confirm-dialog">
+            <h3>Steg 2 av 2: ATAK</h3>
+            <div class="confirm-info" id="atakStegInfo"></div>
+            <div class="confirm-btns">
+                <button class="btn btn-secondary" onclick="stangAtakSteg()">Hoppa över</button>
+                <button class="btn btn-primary" onclick="stangAtakSteg(); downloadCoT()" style="margin-top:0">Öppna i ATAK</button>
+            </div>
+        </div>
+    </div>
 
 </div>
 
@@ -1402,12 +1413,41 @@ function tidsstampel() {
 // lämnar telefonen. Saknas ATAK händer ingenting och filen ligger kvar som
 // förut. Provat i emulatorn med ATAK 5.9.0.4 och Chrome 2026-12-11.
 function oppnaIAtak(filnamn) {
-    if (!/Android/i.test(navigator.userAgent)) return false;
+    if (!arAndroid()) return false;
     const fil = 'file:///storage/emulated/0/Download/' + filnamn;
     setTimeout(() => {
         location.href = 'tak://com.atakmap.app/import?url=' + encodeURIComponent(fil);
     }, 500);
     return true;
+}
+function arAndroid() {
+    return /Android/i.test(navigator.userAgent);
+}
+
+// Publicera på Android i två steg. Chrome delar inte .zip (NotAllowedError, och
+// då nekades även reservförsöket med bara texten) och öppnar bara en app per
+// tryck. Steg 1: texten och eventuellt foto till Signal. Steg 2: en ruta med
+// "Öppna i ATAK" (downloadCoT) som står kvar när man kommer tillbaka.
+// Chromes canShare() svarar ja även för filtyper som share() sedan nekar, så
+// foton filtreras på de bildtyper Chrome delar — annars faller texten också.
+function publiceraAndroid(text, foton, grupphint) {
+    const steg2 = (status) => {
+        document.getElementById('atakStegInfo').textContent = status;
+        document.getElementById('atakOverlay').classList.add('open');
+    };
+    if (!navigator.share) {
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
+        steg2('Rapporttexten är kopierad. Klistra in den i Signal' + grupphint + '.');
+        return;
+    }
+    const delbara = foton.filter(f => /^image\/(jpeg|png|webp|gif)$/.test(f.type));
+    const data = delbara.length ? { text, files: delbara } : { text };
+    navigator.share(data)
+        .then(() => steg2('Steg 1 klart: rapporten delad' + grupphint + '.'))
+        .catch(() => steg2('Rapporten delades inte till Signal.'));
+}
+function stangAtakSteg() {
+    document.getElementById('atakOverlay').classList.remove('open');
 }
 
 function showCotFeedback(msg) {
@@ -1441,7 +1481,7 @@ function showPublishDialog() {
     // sid-script kan stänga av härdat läge.
     const rader = [
         ['Position:', stalle],
-        ['TAK:', 'Datapaket (.zip) delas till ATAK'],
+        ['TAK:', arAndroid() ? 'Öppnas i ATAK i steg 2' : 'Datapaket (.zip) delas till ATAK'],
         ['Signal:', grupp ? 'Textrapport delas → ' + grupp : 'Textrapport delas']
     ];
     info.textContent = '';
@@ -1485,6 +1525,7 @@ function executePublish() {
     const grupp = getSignalGroup();
     const grupphint = grupp ? ' → ' + grupp : '';
 
+    if (arAndroid()) { publiceraAndroid(text, files.slice(1), grupphint); return; }
     if (navigator.share) {
         const shareData = { text, files };
         if (navigator.canShare?.(shareData)) {
