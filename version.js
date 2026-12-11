@@ -1,5 +1,5 @@
-const APP_VERSION = '20261211_150536';
-const APP_COMMIT = 'dc4b5ed6fa76a24991e781a51d324acf574ecf12';
+const APP_VERSION = '20261211_152428';
+const APP_COMMIT = '4eea8b4e14d92c0751e47323f16f3544a2af85f0';
 document.addEventListener('DOMContentLoaded', () => {
     const el = document.createElement('div');
     el.style.cssText = 'text-align:center;padding:8px 0 16px;font-size:0.65rem;color:#3a5a3a;font-family:monospace';
