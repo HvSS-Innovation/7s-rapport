@@ -1,4 +1,4 @@
-const CACHE = 'hv-20261210_070303';
+const CACHE = 'hv-20261211_123750';
 // Separat cache för offline-tiles. FÅR INTE rensas av activate-cleanup
 // nedan — användaren har själv laddat ner data hit och förväntar sig att
 // den överlever en deploy. Versionera bara om format ändras.
