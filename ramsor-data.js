@@ -120,6 +120,7 @@ window.RAMSOR_DATA = {
         { letter: 'E', text: 'Exposure / Environment — undersök hela kroppen, skydda mot kyla.' }
       ],
       usage: 'Etablerad primärbedömning inom traumavård (PHTLS, TCCC m.fl.). C-prefixet (Catastrophic bleeding) lyfts fram först vid trauma med risk för stor yttre blödning.',
+      links: [{ text: 'TCCC', href: 'tccc.html' }],
       tags: ['Sjukvård', 'Internationellt'],
       roles: ['sjv']
     },
@@ -136,6 +137,7 @@ window.RAMSOR_DATA = {
         { letter: 'B', text: 'Ben — låren först (femurfraktur kan dölja stor inre blödning), sedan underben.' }
       ],
       usage: 'Inom TCCC används 4B som del av skadesvepet vid lilla c i (C)ABCDE — undersöker fyra områden där stor inre blödning kan döljas utan synligt yttre tecken. Snabb minnesregel för att inte missa något av de stora "blödningsrummen".',
+      links: [{ text: 'TCCC', href: 'tccc.html' }, { text: '(C)ABCDE', href: '#ramsa-cabcde' }],
       tags: ['Sjukvård', 'Internationellt'],
       roles: ['sjv']
     },
@@ -153,6 +155,7 @@ window.RAMSOR_DATA = {
         { letter: 'U', text: 'Unresponsive — medvetslös, ingen reaktion på vare sig tilltal eller smärta.' }
       ],
       usage: 'Internationell skala för att snabbt bedöma och övervaka medvetandegrad. Används inom TCCC och som del av D i (C)ABCDE. Ingår i Casualty Card-dokumentationen (DD Form 1380 m.fl.). Ersätter ofta tidigare AVPU genom att lägga till "C" (Confusion) — en nytillkommen förvirring fångas tidigare än om man bara skiljer på vaken/röst/smärta/medvetslös.',
+      links: [{ text: 'TCCC', href: 'tccc.html' }, { text: '(C)ABCDE', href: '#ramsa-cabcde' }],
       tags: ['Sjukvård', 'Internationellt'],
       roles: ['sjv']
     },
@@ -203,6 +206,7 @@ window.RAMSOR_DATA = {
         { letter: 'T', text: 'Treatment — vad har gjorts (förband, tourniquet, smärtlindring).' }
       ],
       usage: 'Vanlig överlämningsstruktur från fältsjukvårdare till sjukhus eller högre vårdnivå. AT-MIST är den variant som lärs ut på TOS/TCCC idag — Age och Time of injury läggs till framför MIST. Internationellt etablerad.',
+      links: [{ text: 'TCCC', href: 'tccc.html' }],
       tags: ['Sjukvård', 'Internationellt'],
       roles: ['sjv']
     },
@@ -382,6 +386,7 @@ window.RAMSOR_DATA = {
         { letter: 'S', text: 'Sjv — sjukvårdsplan; tourniquet, samlingsplats skadade, evakuering.' }
       ],
       usage: 'Planeringsstöd under förberedelsearbetet inför att en enhet går ut på stridsuppgifter (t.ex. eldöverfall, anfall). UFETÅSSSO är en utbyggd variant på plutonnivå.',
+      links: [{ text: 'UFETÅSSSO', href: '#ramsa-ufetassso' }],
       tags: ['Stridsteknik', 'Planering'],
       roles: ['grpc', 'plutc', 'soldat']
     },
@@ -403,6 +408,7 @@ window.RAMSOR_DATA = {
         { letter: 'O', text: 'Omfall — vad gör vi om planen inte håller.' }
       ],
       usage: 'Planeringsstöd under förberedelsearbetet inför stridsuppgift. Skiljer sig från UFETÅSS genom det extra "O" för omfall (plan B) — viktigt på plutonnivå där fler delkrafter ska samordnas.',
+      links: [{ text: 'UFETÅSS', href: '#ramsa-ufetass' }],
       tags: ['Stridsteknik', 'Planering'],
       roles: ['grpc', 'plutc']
     },
@@ -418,6 +424,7 @@ window.RAMSOR_DATA = {
         { letter: 'K', text: 'Kommando — verkställs direkt.' }
       ],
       usage: 'Skiljer sig från OBO genom att avslutas med Kommando — beslutet verkställs direkt utan att gå via "Order". Används när tempo är viktigare än att fördela detaljer.',
+      links: [{ text: 'OBO', href: 'obo.html' }],
       tags: ['Stridsteknik', 'Order'],
       roles: ['grpc', 'plutc']
     },
@@ -529,6 +536,7 @@ window.RAMSOR_DATA = {
         { letter: 'S', text: 'Stridsberedd — vapen, ammunition, larm-procedur klar.' }
       ],
       usage: 'Används för enskild soldat som ska gå post — säkerställer att den fått all nödvändig information. Kompletterar OBSLÖSA och BSÖ.',
+      links: [{ text: 'OBSLÖSA', href: 'obslosa.html' }],
       tags: ['Stridsteknik', 'Post'],
       roles: ['soldat', 'grpc']
     },
@@ -630,6 +638,7 @@ window.RAMSOR_DATA = {
         { letter: '5', text: 'Soldater: Menig · Menig 1 · Menig 2 · Menig 3 · Menig 4 · Vicekorpral.' }
       ],
       usage: 'Översikt i text — kategorierna är samma för armén och hemvärnet. Flottan har egna grad­namn för motsvarande nivåer (se "Befälsordning" för översättning). Visuella gradbeteckningar för parad­uniform respektive fältuniform skiljer sig åt; för bilder hänvisas till officiellt material.',
+      links: [{ text: 'Befälsordning', href: '#ramsa-befalsordning' }],
       tags: ['Försvarsmakten', 'Grader'],
       roles: ['soldat', 'sjv', 'sig', 'grpc', 'plutc', 'forare']
     },

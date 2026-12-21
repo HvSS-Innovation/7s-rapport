@@ -3462,5 +3462,20 @@
         initSummaryCta();
         // renderOnboarding() körs via renderAll() nedan.
         renderAll();
+        oppnaFranHash();
+        window.addEventListener('hashchange', oppnaFranHash);
     });
+
+    // Djuplänkar från skyttebok-info.html: #namn och #signatur öppnar
+    // Inställningar och scrollar till rätt steg.
+    function oppnaFranHash() {
+        var id = { '#namn': 'displayName', '#signatur': 'sigStepSection' }[location.hash];
+        var mal = id && document.getElementById(id);
+        if (!mal) return;
+        var kort = mal.closest('details');
+        if (kort) kort.open = true;
+        setTimeout(function () {
+            (mal.closest('.settings-step') || mal).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+    }
 })();

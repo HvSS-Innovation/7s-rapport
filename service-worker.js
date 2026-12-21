@@ -114,6 +114,7 @@ const FILES = [
   './shared/hardened-guard.js',
   './shared/landskap-offline.js',
   './shared/map-hardat-modal.js',
+  './shared/textlankar.js',
   './shared/theme-toggle.css',
   './shared/theme-toggle.js',
 ];

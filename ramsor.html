@@ -112,6 +112,8 @@
   details.others .others-body { padding:0 12px 12px; }
 
   .empty-state { text-align:center; color:var(--text-muted); font-size:0.88rem; padding:30px 16px; }
+  .textlank { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  .ramsa, .cat-header { scroll-margin-top:16px; }
 </style>
 </head>
 <body>
@@ -147,6 +149,7 @@
 </div>
 
 <script src="ramsor-data.js"></script>
+<script src="shared/textlankar.js"></script>
 <script>
 (function () {
   const LS_KEY = 'hv_ramsor_role';
@@ -302,7 +305,7 @@
     if (r.usage) {
       const u = document.createElement('div');
       u.className = 'ramsa-usage';
-      u.textContent = r.usage;
+      window.HVTextlankar.satt(u, r.usage, r.links);
       div.appendChild(u);
     }
     return div;
@@ -343,6 +346,7 @@
       if (!items || !items.length) return;
       const hdr = document.createElement('div');
       hdr.className = 'cat-header';
+      hdr.dataset.kategori = cid;
       hdr.innerHTML = (meta.names[cid] || cid) + ' <span class="count">' + items.length + '</span>';
       target.appendChild(hdr);
       items.forEach(r => target.appendChild(ramsaEl(r)));
@@ -436,8 +440,24 @@
     }
   }
 
+  // Djuplänk: #ramsa-<id> (en ramsa) eller #<kategori-id>, t.ex. #handtecken
+  // som menyn länkar till. Ligger målet utanför vald roll öppnas expandern.
+  function gaTillHash() {
+    const id = location.hash.slice(1);
+    if (!/^[a-z0-9-]+$/i.test(id)) return;
+    if ($searchInput.value) { $searchInput.value = ''; render(); }
+    const mal = document.getElementById(id) ||
+      document.querySelector('.cat-header[data-kategori="' + id + '"]');
+    if (!mal) return;
+    const expander = mal.closest('details');
+    if (expander) expander.open = true;
+    setTimeout(() => mal.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
+
   $searchInput.addEventListener('input', render);
   render();
+  gaTillHash();
+  window.addEventListener('hashchange', gaTillHash);
 })();
 </script>
 <script>window.FORM_ID = { title: 'RAMSOR' }; window.HV_PAGE = 'RAMSOR';</script>

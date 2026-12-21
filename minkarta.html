@@ -4366,6 +4366,24 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script src="opsec.js"></script>
 <script src="pwa.js"></script>
+<script>
+// Djuplänk: minkarta.html#hardat öppnar offline-/härdat-väljaren direkt.
+// Andra sidor (UPK, sidfoten, VÄDER m.fl.) länkar hit. Modulerna laddas i
+// okänd ordning, så varje händelse provar igen tills båda finns. Hashen tas
+// bort när väljaren öppnats — annars öppnas den igen vid omladdning.
+(function () {
+    function oppnaFranHash() {
+        if (location.hash !== '#hardat') return;
+        if (!window.MK_HARDENING || !window.LandskapOffline) return;
+        history.replaceState(null, '', location.pathname + location.search);
+        window.LandskapOffline.open({ ctrl: window.MK_HARDENING, map: window.MK_MAP });
+    }
+    window.addEventListener('hashchange', oppnaFranHash);
+    window.addEventListener('MK_HARDENING:ready', oppnaFranHash);
+    window.addEventListener('DOMContentLoaded', oppnaFranHash);
+    oppnaFranHash();
+})();
+</script>
 <script>window.FORM_ID = { title: 'MINKARTA' }; window.HV_PAGE = 'MINKARTA';</script>
 <script src="footer.js"></script>
 <script src="lib/nav.js"></script>

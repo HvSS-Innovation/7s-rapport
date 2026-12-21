@@ -184,6 +184,7 @@
 
   /* Highlight i sökresultat */
   mark { background:var(--accent); color:#0d1f0d; padding:0 2px; border-radius:2px; }
+  .textlank { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
 </head>
@@ -241,6 +242,7 @@
 </div>
 
 <script src="tccc-data.js"></script>
+<script src="shared/textlankar.js"></script>
 <script>
 (function () {
   const data = window.TCCC_DATA || { intro:{}, phases:[], marchpaws:[], topics:[], docs:[] };
@@ -315,7 +317,7 @@
       const ul = document.createElement('ul');
       p.focus.forEach(f => {
         const li = document.createElement('li');
-        li.textContent = f;
+        window.HVTextlankar.satt(li, f, p.links);
         ul.appendChild(li);
       });
       fb.appendChild(ul);

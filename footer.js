@@ -132,7 +132,7 @@
 </div>
 
 <h3 style="color:var(--accent);font-size:0.85rem;margin:0 0 10px;letter-spacing:0.06em">OM 7S RAPPORT</h3>
-<p style="margin:0 0 10px"><strong>Privatutvecklat utbildnings- och minneshjälpverktyg riktat till hemvärnssoldater.</strong> Inte kopplat till eller fastställt av Försvarsmakten. <strong>13 rapport-formulär</strong> plus två kart-verktyg (MINKARTA för minläggning, SENSORSKISS för bevakningsobjekt) — paketerade som en PWA (Progressive Web App) som fungerar <strong>100% offline</strong> direkt i mobilen.</p>
+<p style="margin:0 0 10px"><strong>Privatutvecklat utbildnings- och minneshjälpverktyg riktat till hemvärnssoldater.</strong> Inte kopplat till eller fastställt av Försvarsmakten. <strong>13 rapport-formulär</strong> plus två kart-verktyg (<a href="minkarta.html" style="color:var(--accent)">MINKARTA</a> för minläggning, <a href="sensorskiss.html" style="color:var(--accent)">SENSORSKISS</a> för bevakningsobjekt) — paketerade som en PWA (Progressive Web App) som fungerar <strong>100% offline</strong> direkt i mobilen.</p>
 
 <p style="margin:0 0 10px"><strong>Funktioner i urval:</strong></p>
 <ul style="margin:0 0 12px;padding-left:18px">
@@ -144,7 +144,7 @@
 
 <h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">MINA DATA & SÄKERHETSKOPIA</h3>
 <p style="margin:0 0 10px">All data ligger på din enhet — aldrig hos oss eller på GitHub. Du kan exportera alla utkast och sparade objekt som en JSON-fil och importera tillbaka senare.</p>
-<p style="margin:0 0 10px"><a href="data.html" style="color:var(--accent)">Mina data & säkerhetskopia →</a></p>
+<p style="margin:0 0 10px"><a href="data.html" style="color:var(--accent)">Mina data & säkerhetskopia →</a> &nbsp;·&nbsp; <a href="opsec.html" style="color:var(--accent)">Glöm allt på enheten →</a></p>
 
 <h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">INTEGRITET & NÄTVERKSANROP</h3>
 <p style="margin:0 0 10px">Verktyget skickar <strong>aldrig</strong> dina rapporter, koordinater eller annan data till någon server. All information stannar på din enhet i webbläsarens lokala lagring. Formulären genererar ren text som du själv kopierar och klistrar in där du vill.</p>
@@ -155,7 +155,7 @@
 <li>Sparade platser och sagesmän (lokal lagring)</li>
 <li>Manuell MGRS-inmatning</li>
 <li>Tidsstämpel från foto (EXIF läses lokalt)</li>
-<li><strong>Härdat läge</strong> i MINKARTA/SENSORSKISS – kartan serveras från en lokal PMTiles-fil</li>
+<li><strong><a href="minkarta.html#hardat" style="color:var(--accent)">Härdat läge</a></strong> i <a href="minkarta.html" style="color:var(--accent)">MINKARTA</a>/<a href="sensorskiss.html" style="color:var(--accent)">SENSORSKISS</a> – kartan serveras från en lokal PMTiles-fil</li>
 <li><strong>Cachat kart-område</strong> via "Spara område offline" – tidigare nedladdade tiles serveras lokalt</li>
 </ul>
 
@@ -163,13 +163,13 @@
 <ul style="margin:0 0 10px;padding-left:18px">
 <li><strong>Kartvisning</strong> (utan Härdat läge) – hämtar kartbilder från <a href="https://opentopomap.org/about" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">OpenTopoMap</a></li>
 <li><strong>GPS → adress</strong> – slår upp gatunamn via <a href="https://nominatim.org/release-docs/latest/api/Reverse/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Nominatim</a> (<a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">OpenStreetMap</a>) och <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Overpass API</a></li>
-<li><strong>VÄDER-formuläret</strong> – hämtar prognos från <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open-Meteo</a> och ortens koordinat via Nominatim; <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">SMHI</a> öppnas bara som frivillig länk</li>
+<li><strong><a href="vader.html" style="color:var(--accent)">VÄDER-formuläret</a></strong> – hämtar prognos från <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open-Meteo</a> och ortens koordinat via Nominatim; <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">SMHI</a> öppnas bara som frivillig länk</li>
 </ul>
 <div style="background:#1a0a0a;border:1px solid #6b2020;border-radius:6px;padding:10px 14px;margin:12px 0 10px">
 <p style="margin:0 0 8px;font-size:0.78rem;color:#d4a0a0"><strong style="color:#e05050">I skarpt läge:</strong> Aktivera Härdat läge och förladda kartan innan operationen — då lämnar inga koordinater enheten via appens egna anrop. Konkret arbetsgång:</p>
 <ol style="margin:0;padding-left:18px;font-size:0.76rem;color:#d4a0a0">
-<li>Öppna MINKARTA eller SENSORSKISS på en betrodd anslutning.</li>
-<li>Slå på <strong>Härdat läge</strong> — kartan byts till lokal PMTiles-fil utan tile-requests.</li>
+<li>Öppna <a href="minkarta.html" style="color:inherit">MINKARTA</a> eller <a href="sensorskiss.html" style="color:inherit">SENSORSKISS</a> på en betrodd anslutning.</li>
+<li>Slå på <strong><a href="minkarta.html#hardat" style="color:inherit">Härdat läge</a></strong> — kartan byts till lokal PMTiles-fil utan tile-requests.</li>
 <li>Klicka <strong>Ladda ner offline</strong> en gång — hela bundlen hashas och cachas lokalt.</li>
 <li>Använd <strong>manuell MGRS-inmatning</strong> i rapport-formulären istället för GPS-uppslag mot Nominatim/Overpass.</li>
 <li><strong>Undvik VÄDER-formuläret</strong> i skarpt läge — det går alltid till Open-Meteo/Nominatim när det används.</li>

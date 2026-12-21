@@ -257,6 +257,7 @@
             letter-spacing: 0.08em; text-transform: uppercase;
             margin-bottom: 8px; font-weight: 700;
         }
+        .ui-mock-label a, .note a { color: var(--accent); }
         .ui-mock-label + .ui-mock-label { margin-top: 12px; }
         .ui-mock-frame .form-group,
         .ui-mock-frame .pass-form,
@@ -497,7 +498,7 @@
                     <h3><span class="step-num">1</span>Skriv in ditt visningsnamn</h3>
                     <p class="step-why"><strong>Varför:</strong> namnet visas på dina pass och i exportfiler så instruktören vet vems pass som ska signeras. Frivilligt — du kan hoppa över det.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 Inställningar → Visningsnamn</span>
+                        <span class="ui-mock-label">📱 <a href="skyttebok.html#namn">Inställningar → Visningsnamn</a></span>
                         <div class="form-group">
                             <label>Visningsnamn</label>
                             <div class="sig-name-input-row">
@@ -515,7 +516,7 @@
                     <h3><span class="step-num">2</span>Importera instruktörens publika nyckel</h3>
                     <p class="step-why"><strong>Varför:</strong> appen behöver instruktörens publika nyckel för att kunna verifiera de signaturer du tar emot. Be instruktören om en QR-kod att scanna eller en fil att importera.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="settings-card">
                             <div class="settings-card-title">Instruktörssignatur</div>
                             <div class="settings-body">
@@ -535,7 +536,7 @@
                     <h3><span class="step-num">3</span>Logga dina pass som vanligt</h3>
                     <p class="step-why"><strong>Varför:</strong> ingenting förändras i hur du loggar pass. Tryck dig till rätt övning, fyll i resultat och status. Appen samlar dem tills du vill begära signatur.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 Övning → Lägg till pass</span>
+                        <span class="ui-mock-label">📱 <a href="skyttebok.html">Övning → Lägg till pass</a></span>
                         <div class="pass-form">
                             <div class="pass-form-title">Lägg till pass</div>
                             <div class="pass-form-row">
@@ -563,7 +564,7 @@
                     <h3><span class="step-num">4</span>Begär signatur när du har pass att signera</h3>
                     <p class="step-why"><strong>Varför:</strong> appen samlar ihop alla osignerade pass och säkerhetsprov i en begäran-fil eller QR-kod som du sedan delar med instruktören. Du väljer kanal — Signal, AirDrop, USB, fysisk QR — inget skickas över internet automatiskt.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-self-card">
                             <div class="sig-self-name">3 osignerade pass</div>
                             <div class="sig-meta">+ 1 säkerhetsprov BAS</div>
@@ -580,7 +581,7 @@
                     <h3><span class="step-num">5</span>Importera signatur-svaret</h3>
                     <p class="step-why"><strong>Varför:</strong> när instruktören har signerat skickar de tillbaka en svarsfil eller QR-kod. Importera den så blir badges på dina pass gröna — då är de officiellt godkända.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-actions-row">
                             <button type="button" class="btn btn-secondary btn-sm ui-mock-target">Importera signatur-svar</button>
                             <button type="button" class="btn btn-secondary btn-sm">Scanna QR-svar</button>
@@ -618,7 +619,7 @@
                     <h3><span class="step-num">1</span>Generera ditt nyckelpar</h3>
                     <p class="step-why"><strong>Varför:</strong> nyckelparet är din digitala underskrift. Den privata nyckeln stannar på din enhet och används för att signera; den publika delar du med soldater så de kan verifiera signaturen. Görs en gång — på en enda enhet.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="settings-card">
                             <div class="settings-card-title">Instruktörssignatur</div>
                             <div class="settings-body">
@@ -635,7 +636,7 @@
                     <h3><span class="step-num">2</span>Skriv in ditt visningsnamn</h3>
                     <p class="step-why"><strong>Varför:</strong> namnet följer med varje signatur så soldaten ser vem som signerade. Använd ditt riktiga namn eller tjänsteställning — t.ex. "Furir AQ".</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="form-group">
                             <label>Mitt namn</label>
                             <div class="sig-name-input-row">
@@ -686,7 +687,7 @@
                     <h3><span class="step-num">5</span>Signera mottagna begäran</h3>
                     <p class="step-why"><strong>Varför:</strong> när en soldat skickar en begäran-fil eller QR-kod öppnar du den i appen, granskar pass-data och signerar med din privata nyckel.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 Inställningar → Instruktörssignatur</span>
+                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-actions-row">
                             <button type="button" class="btn btn-primary btn-sm ui-mock-target">Signera mottagen begäran</button>
                             <button type="button" class="btn btn-secondary btn-sm">Scanna QR-begäran</button>
@@ -765,7 +766,7 @@
 
                     <div class="note">
                         <strong>Som soldat:</strong> du behöver inget eget nyckelpar. Du behöver bara importera din instruktörs <strong>publika</strong> nyckel för att kunna verifiera signaturer.<br><br>
-                        <strong>Som instruktör:</strong> generera ett nyckelpar i Inställningar → Instruktörssignatur. Endast den enheten kan sedan signera.
+                        <strong>Som instruktör:</strong> generera ett nyckelpar i <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a>. Endast den enheten kan sedan signera.
                     </div>
                 </section>
 
@@ -843,7 +844,7 @@
                     </div>
 
                     <div class="note">
-                        <strong>Gul är vanligast i början.</strong> Soldaten har ofta provresultat innan instruktörens publika nyckel är importerad. Kör <em>Importera publik nyckel</em> i Inställningar → Instruktörssignatur för att få badges gröna.
+                        <strong>Gul är vanligast i början.</strong> Soldaten har ofta provresultat innan instruktörens publika nyckel är importerad. Kör <em>Importera publik nyckel</em> i <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a> för att få badges gröna.
                     </div>
                 </section>
 

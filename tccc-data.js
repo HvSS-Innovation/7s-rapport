@@ -105,6 +105,10 @@ window.TCCC_DATA = {
         'Antibiotika vid penetrerande skador',
         '9-LINE MEDEVAC-rapport till mottagande enhet',
         'Överlämning enligt AT-MIST (i RAMSOR-fliken)'
+      ],
+      links: [
+        { text: '9-LINE MEDEVAC', href: 'ramsor.html#ramsa-9line-medevac' },
+        { text: 'AT-MIST (i RAMSOR-fliken)', href: 'ramsor.html#ramsa-at-mist' }
       ]
     }
   ],

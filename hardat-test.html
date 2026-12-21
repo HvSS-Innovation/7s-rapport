@@ -89,6 +89,7 @@
   .item.avvek .checkbox::after { content:'!'; left:0; top:0; width:100%; height:100%; border:none; transform:none; opacity:1; display:flex; align-items:center; justify-content:center; color:#0d1f0d; font-weight:800; font-size:1rem; }
   .txt { flex:1; min-width:0; }
   .titel { font-size:0.93rem; font-weight:600; }
+  .steglank { display:inline-block; padding:6px 12px 10px; font-size:0.78rem; color:var(--accent); }
   .vantat { font-size:0.78rem; color:var(--text-secondary); margin-top:3px; }
   /* Avvikelse-kortet har mörk bakgrund i BÅDA teman (--warn-dim saknar
      ljus-variant, precis som flygplans-rutan). Texten får därför inte följa
@@ -188,11 +189,11 @@
       poster: [
         { id:'f1', titel:'Installera appen på hemskärmen', vantat:'iPhone: Dela → Lägg till på hemskärmen (måste vara Safari). Android: menyn → Installera.',
           forslag:['Hittade inget installationsval','Öppnades ändå i webbläsaren'] },
-        { id:'f2', titel:'Öppna MINKARTA i den installerade appen', vantat:'Starta från ikonen, inte från webbläsaren.',
+        { id:'f2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Öppna MINKARTA i den installerade appen', vantat:'Starta från ikonen, inte från webbläsaren.',
           forslag:['Kartan laddade inte','Adressfältet syntes fortfarande'] },
-        { id:'f3', titel:'Ladda ner ett landskap offline', vantat:'Börja med ett litet. Vänta tills nedladdningen är helt klar.',
+        { id:'f3', lank:{ href:'minkarta.html#hardat', text:'Välj landskap →' }, titel:'Ladda ner ett landskap offline', vantat:'Börja med ett litet. Vänta tills nedladdningen är helt klar.',
           forslag:['Nedladdningen avbröts','Slut på lagringsutrymme','Tog orimligt lång tid','Kom aldrig till 100 %'] },
-        { id:'f4', titel:'Slå på Härdat läge', vantat:'Varningsraden ovanför kartan ska bli grön.',
+        { id:'f4', lank:{ href:'minkarta.html#hardat', text:'Öppna Härdat →' }, titel:'Slå på Härdat läge', vantat:'Varningsraden ovanför kartan ska bli grön.',
           forslag:['Vägrade aktiveras','Meddelande om att paketet saknas','Raden blev inte grön'] },
         { id:'f5', titel:'Sätt telefonen i flygplansläge', vantat:'', endastAtgard:true }
       ]
@@ -200,7 +201,7 @@
     {
       titel: 'A — Fungerar verktyget alls?', desc: 'Hela kedjan från tom rapport till delad fil.',
       poster: [
-        { id:'a1', titel:'Fyll i en 7S-rapport', vantat:'Ska gå precis som vanligt.',
+        { id:'a1', lank:{ href:'index.html', text:'Öppna 7S →' }, titel:'Fyll i en 7S-rapport', vantat:'Ska gå precis som vanligt.',
           forslag:['Fält gick inte att fylla i','Tangentbordet täckte fältet'] },
         { id:'a2', titel:'Öppna Karta och välj en position', vantat:'Kartan ritas lokalt. Varningsraden ska vara GRÖN: "Härdat läge PÅ".',
           forslag:['Kartan var tom eller grå','Raden var gul, inte grön','Kartan visade OpenTopoMap','Kartan gick inte att panorera'] },
@@ -220,7 +221,7 @@
       poster: [
         { id:'b1', titel:'Skriv ett platsnamn i STÄLLE och dela', vantat:'Ruta: "Kan inte skapa TAK-fil". Ingen fil skapas. Textrapporten ska ändå gå att dela.',
           forslag:['Filen skapades ändå','Inget meddelande visades','Textrapporten gick inte heller att dela','Meddelandet var svårt att förstå'] },
-        { id:'b2', titel:'Dölj ett lager i MINKARTA och exportera PNG', vantat:'Meddelande om hur många dolda objekt som utelämnas. Bilden ska sakna dem.',
+        { id:'b2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Dölj ett lager i MINKARTA och exportera PNG', vantat:'Meddelande om hur många dolda objekt som utelämnas. Bilden ska sakna dem.',
           forslag:['De dolda objekten kom med i bilden','Inget meddelande visades','Exporten misslyckades helt'] },
         { id:'b3', titel:'Tvinga omladdning av appen', vantat:'Härdat ska fortsatt vara PÅ.',
           forslag:['Härdat var AV efteråt','Fick besked om att spärren inte kan upprätthållas','Kartpaketet var borta'] },
@@ -232,13 +233,13 @@
       titel: 'C — Visar appen sant läge?',
       desc: 'Ett verktyg som ljuger om sitt skydd är farligare än ett utan skydd.',
       poster: [
-        { id:'c1', titel:'Läs statusraden i MINKARTA', vantat:'Ska namnge din lokala karta, t.ex. "Härdat: Uppland" — INTE OpenTopoMap.',
+        { id:'c1', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Läs statusraden i MINKARTA', vantat:'Ska namnge din lokala karta, t.ex. "Härdat: Uppland" — INTE OpenTopoMap.',
           forslag:['Raden sa OpenTopoMap','Raden var tom','Fel landskap namngavs'] },
         { id:'c2', titel:'Öppna appen i två flikar, slå av härdat i den ena', vantat:'Den andra ska följa med. Ingen grön garanti får ligga kvar.',
           forslag:['Andra fliken visade fortfarande grönt','Gick inte att öppna två flikar'] },
         { id:'c3', titel:'Tryck feedback-länken längst ned', vantat:'Ska vägra med besked, inte öppna GitHub.',
           forslag:['GitHub öppnades','Inget hände och inget besked gavs'] },
-        { id:'c4', titel:'Öppna VÄDER', vantat:'Knappen avstängd, grön banner om härdat läge.',
+        { id:'c4', lank:{ href:'vader.html', text:'Öppna Väder →' }, titel:'Öppna VÄDER', vantat:'Knappen avstängd, grön banner om härdat läge.',
           forslag:['Knappen gick att trycka','Ingen banner visades','Väder hämtades faktiskt'] }
       ]
     },
@@ -246,11 +247,11 @@
       titel: 'D — Efter testet', desc: 'Återställ enheten.',
       poster: [
         { id:'d1', titel:'Stäng av flygplansläge', vantat:'', endastAtgard:true },
-        { id:'d2', titel:'Stäng av härdat läge', vantat:'Ska gå att stänga av från kartan eller vädersidan.',
+        { id:'d2', lank:{ href:'minkarta.html#hardat', text:'Öppna Härdat →' }, titel:'Stäng av härdat läge', vantat:'Ska gå att stänga av från kartan eller vädersidan.',
           forslag:['Gick inte att stänga av','Kartan förblev lokal'] },
-        { id:'d3', titel:'Kontrollera att kartan och VÄDER fungerar igen', vantat:'Kartan ska återgå till OpenTopoMap.',
+        { id:'d3', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Kontrollera att kartan och VÄDER fungerar igen', vantat:'Kartan ska återgå till OpenTopoMap.',
           forslag:['Kartan förblev tom','Väder fungerade inte','Appen behövde laddas om först'] },
-        { id:'d4', titel:'Kör Glöm enheten om testet gjordes med skarpa uppgifter', vantat:'Finns längst ned på varje sida.', endastAtgard:true }
+        { id:'d4', lank:{ href:'opsec.html', text:'Öppna Glöm enheten →' }, titel:'Kör Glöm enheten om testet gjordes med skarpa uppgifter', vantat:'Finns i menyn under Appen & data.', endastAtgard:true }
       ]
     }
   ];
@@ -425,6 +426,13 @@
           rad.appendChild(avvekBtn);
         }
         kort.appendChild(rad);
+
+        // Länken ligger utanför .tryck — en länk inuti en knapp går inte att trycka.
+        if (p.lank) {
+          var lank = el('a', 'steglank', p.lank.text);
+          lank.href = p.lank.href;
+          kort.appendChild(lank);
+        }
 
         if (s.status === 'avvek') {
           var panel = el('div', 'panel');

@@ -3,6 +3,18 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.43 — 2026-12-21 — Hänvisningar i texten är länkar, "Härdat" går att länka till
+
+- **`minkarta.html#hardat` öppnar offline-/härdat-väljaren direkt.** Länkas från UPK ("Minkarta → Härdat"), sidfotens Om-panel, VÄDER, Glöm enheten och härdat-testet. Hashen tas bort när väljaren öppnats, så en omladdning öppnar den inte igen.
+- **Kartrutan i A–H, SCRIM, WEFT, WHAT och OBSLÖSA** har länken "Hämta karta i Minkarta →". De sidorna saknar egen väljare. Länken öppnas i ny flik så att en halvskriven rapport ligger kvar.
+- **Rättat: menyns "Handtecken" hoppade ingenstans.** `ramsor.html` läste aldrig hashen. Nu fungerar `#handtecken` (och övriga kategori-id) samt `#ramsa-<id>`, även när ramsan ligger utanför vald roll. Menyn stängs när länken går till sidan man redan står på.
+- **Ramsor och TCCC länkar till varandra** samt till OBO och OBSLÖSA. Texterna är fortfarande ren text i datafilerna, med ett valfritt `links`-fält som ritas av nya `shared/textlankar.js` (DOM-noder, ingen innerHTML; ligger i service workerns förcache).
+- **Skytteboken:** `#namn` och `#signatur` öppnar rätt steg i Inställningar, och infosidans hänvisningar länkar dit. Hänvisningen till `roadmap-instruktorssignatur.md`, som inte finns publikt, är utbytt mot infosidan.
+- **Övrigt:** triagefärgerna i Patientliggare och L-CABcDE i SÄKR går till respektive ramsa, MINKARTA/SENSORSKISS länkas i Mina data, Glöm enheten länkar till säkerhetskopian, och härdat-testets steg har "Öppna …"-länkar.
+- **Rättade texter:** UPK:s "Data-fliken" heter "Punkter-fliken" och går att trycka på. Härdat-testet sa att Glöm enheten finns längst ned på varje sida, men den finns i menyn.
+- **Borttaget:** "Öppna blanketten" i MÅTT. PDF:en har aldrig legat på sajten och länken gav 404.
+- **Provat** i Chromium på 390 px bredd: alla interna länkar på 39 sidor och varje ny djuplänk med klick. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/tak/run.js` och egress-gaten är gröna. Inte provat på en riktig telefon.
+
 ## v0.3.42 — 2026-12-11 — "Dela till TAK" delar bara till TAK, inte till Signal
 
 - **Knappen anropar nu `downloadCoT()` direkt** (Joels beslut). På Android sparas datapaketet i Download och ATAK:s importruta öppnas i samma tryck. På andra enheter laddas zip-filen ner. Ingen bekräftelseruta och ingen delning till Signal. Signal-vägen är "Kopiera till urklipp (Signal)".

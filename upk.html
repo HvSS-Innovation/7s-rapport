@@ -126,6 +126,7 @@
   .arrow { color:var(--text-muted); font-weight:700; }
 
   .hint { color:var(--text-muted); font-size:0.85rem; line-height:1.5; }
+  .hint a, .disclaimer a { color:var(--accent); }
   .hint code { background:var(--bg-input); padding:1px 5px; border-radius:4px; }
   .notice { background:var(--bg-card); border:1px solid var(--accent-dim); border-left:3px solid var(--accent); border-radius:var(--radius); padding:14px 16px; margin:12px 0; color:var(--text-secondary); font-size:0.9rem; line-height:1.55; }
   .notice strong { color:var(--accent); }
@@ -156,7 +157,7 @@
   <header>
     <h1>UPK</h1>
     <p>Korridor mellan punkter &amp; KML-export</p>
-    <p class="disclaimer">Privatutvecklat planeringsverktyg. Inte kopplat till eller fastställt av Försvarsmakten.<br>Ingen koordinatdata medföljer — importera din egen punktfil lokalt (Data-fliken).</p>
+    <p class="disclaimer">Privatutvecklat planeringsverktyg. Inte kopplat till eller fastställt av Försvarsmakten.<br>Ingen koordinatdata medföljer — importera din egen punktfil lokalt (<a href="#panel-data" id="goto-points">Punkter-fliken</a>).</p>
   </header>
 
   <a href="index.html" class="back-link">Tillbaka</a>
@@ -622,6 +623,8 @@
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     const cta = $("#cta-add-first");
     if (cta) cta.addEventListener("click", () => switchTab("data", "#m-bulk"));
+    const goPoints = $("#goto-points");
+    if (goPoints) goPoints.addEventListener("click", e => { e.preventDefault(); switchTab("data", "#m-bulk"); });
   }
 
   /* ===== Funktion A — UI ===== */
@@ -999,9 +1002,12 @@
       const wrap = $("#map-hardened");
       if (wrap) wrap.style.display = hard ? "block" : "none";
       const hint = $("#map-pick-hint");
-      if (hint) hint.textContent = hard
-        ? "Skriv UPK-namn, öppna kartan och placera punkten."
-        : "Kräver härdat läge: ladda ner en offline-karta under Minkarta → Härdat, så kan du placera UPK direkt på kartan här.";
+      if (!hint) return;
+      hint.textContent = "";
+      if (hard) hint.append("Skriv UPK-namn, öppna kartan och placera punkten.");
+      else hint.append("Kräver härdat läge: ladda ner en offline-karta under ",
+        el("a", { href: "minkarta.html#hardat" }, "Minkarta → Härdat"),
+        ", så kan du placera UPK direkt på kartan här.");
     }
     function mapStatusFromPick() {
       if (mapPickLat == null) return;
@@ -1061,6 +1067,8 @@
     $("#map-confirm").addEventListener("click", confirmMapPicker);
     updateMapBtn();
     window.addEventListener("PMTilesHardening:ready", updateMapBtn);
+    // Bakåt från Minkarta kan återställa sidan ur bfcache — läs om läget då.
+    window.addEventListener("pageshow", updateMapBtn);
   }
 
   /* ===== Init ===== */

@@ -44,7 +44,7 @@
                 if (!cached) {
                     window.alert(
                         'Härdat läge kräver att kartan laddats ner i förväg.\n\n' +
-                        'Öppna Min Karta → "Ladda ner offline" och hämta ditt område ' +
+                        'Öppna Minkarta → "Ladda ner offline" och hämta ditt område ' +
                         '(kräver nät), aktivera sedan härdat läge.'
                     );
                     return;
@@ -84,6 +84,18 @@
         btn.style.cursor = 'pointer';
         btn.style.whiteSpace = 'nowrap';
         return btn;
+    }
+
+    // Sidor utan landskaps-väljare (A–H, SCRIM, WEFT, WHAT, OBSLÖSA) kan inte
+    // hämta kartpaketet själva. Ny flik, så att en halvskriven rapport ligger kvar.
+    function minkartaLank() {
+        var a = document.createElement('a');
+        a.href = 'minkarta.html#hardat';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Hämta karta i Minkarta →';
+        a.style.cssText = 'color:inherit;margin-left:8px;white-space:nowrap';
+        return a;
     }
 
     // Gör varningsraden ("kartbakgrunden laddas från extern server…") till
@@ -135,6 +147,7 @@
                 var igen = knapp('Försök igen', true, 'Försök aktivera härdat läge på nytt');
                 igen.addEventListener('click', function () { activateFlow(ctrl, map); });
                 warningEl.appendChild(igen);
+                if (!global.LandskapOffline) warningEl.appendChild(minkartaLank());
                 if (fel.kartaDold && typeof ctrl.visaNormal === 'function') {
                     var online = knapp('Visa online-karta (nät)', false,
                         'Hämtar kartbakgrund från extern server som ser IP och visat område');
@@ -153,6 +166,7 @@
                 'Ladda ner kartan i förväg och rita den lokalt — inga utgående kart-anrop.');
             pa.addEventListener('click', function () { activateFlow(ctrl, map); });
             warningEl.appendChild(pa);
+            if (!global.LandskapOffline) warningEl.appendChild(minkartaLank());
         }
         ctrl.onChange(render);
         render();
