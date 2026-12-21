@@ -2,16 +2,16 @@ const APP_VERSION = '20261221_135106';
 const APP_COMMIT = '731bd246bb4ceae3d5ca75546db07d06bf6c2d13';
 document.addEventListener('DOMContentLoaded', () => {
     const el = document.createElement('div');
-    el.style.cssText = 'text-align:center;padding:8px 0 16px;font-size:0.65rem;color:#3a5a3a;font-family:monospace';
+    el.style.cssText = 'text-align:center;padding:8px 0 16px;font-size:0.65rem;color:var(--version-ink,#3a5a3a);font-family:monospace';
     let verHtml;
     if (APP_COMMIT) {
         const short = APP_COMMIT.slice(0, 7);
-        verHtml = APP_VERSION + ' &middot; <a href="https://github.com/HvSS-Innovation/7s-rapport/tree/' + APP_COMMIT + '" target="_blank" rel="noopener" style="color:#4a7c4a;text-decoration:underline" title="Verifiera kallkoden pa GitHub" aria-label="Verifiera kallkod pa GitHub for version ' + short + '">' + short + '</a>';
+        verHtml = APP_VERSION + ' &middot; <a href="https://github.com/HvSS-Innovation/7s-rapport/tree/' + APP_COMMIT + '" target="_blank" rel="noopener" style="color:var(--version-ink,#4a7c4a);text-decoration:underline" title="Verifiera kallkoden pa GitHub" aria-label="Verifiera kallkod pa GitHub for version ' + short + '">' + short + '</a>';
     } else {
         verHtml = APP_VERSION;
     }
     // Opsec-länk är samma origin; ingen extern fetch.
-    const opsecHtml = ' &middot; <a href="opsec.html" style="color:#4a7c4a;text-decoration:underline" title="Rensa all lokal data fran enheten" aria-label="Glom enheten — rensa all lokal data fran denna enhet">Glom enheten</a>';
+    const opsecHtml = ' &middot; <a href="opsec.html" style="color:var(--version-ink,#4a7c4a);text-decoration:underline" title="Rensa all lokal data fran enheten" aria-label="Glom enheten — rensa all lokal data fran denna enhet">Glom enheten</a>';
     el.innerHTML = verHtml + opsecHtml;
     // OPSEC: commit-länken går till GitHub och lämnar enheten. Kontrollen sker
     // vid klicket, inte vid renderingen — härdat kan slås på efter sidladdning.

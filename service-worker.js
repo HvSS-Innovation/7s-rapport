@@ -115,6 +115,7 @@ const FILES = [
   './shared/landskap-offline.js',
   './shared/map-hardat-modal.js',
   './shared/textlankar.js',
+  './shared/stil.css',
   './shared/theme-toggle.css',
   './shared/theme-toggle.js',
 ];

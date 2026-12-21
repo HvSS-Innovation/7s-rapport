@@ -59,7 +59,7 @@
         header .disclaimer { font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.03em; margin-top: 8px; line-height: 1.5; max-width: 420px; margin-left: auto; margin-right: auto; opacity: 0.85; }
 
         /* Sökfält */
-        .hub-search-wrap { position: relative; margin: 14px 0 18px; }
+        .hub-search-wrap { position: relative; margin: 16px 0; }
         .hub-search {
             width: 100%; background: var(--bg-input); border: 1px solid var(--border);
             border-radius: var(--radius); color: var(--text-primary);
@@ -78,17 +78,12 @@
         /* Kort per grupp */
         .hub-card {
             background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 14px 14px 16px; margin-bottom: 12px;
+            border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
         }
-        .hub-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-        .hub-card-emoji {
-            flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--radius-sm);
-            background: var(--accent-dim); display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem; line-height: 1;
-        }
+        .hub-card-head { margin-bottom: 12px; }
         .hub-card-titles { min-width: 0; }
-        .hub-card-title { font-size: 0.92rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-        .hub-card-sub { font-size: 0.74rem; color: var(--text-secondary); margin-top: 1px; line-height: 1.35; }
+        .hub-card-title { font-size: 1.0625rem; line-height: 1.3; font-weight: 600; color: var(--text-primary); }
+        .hub-card-sub { font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.45; }
 
         .hub-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
         .hub-tool {
@@ -103,8 +98,8 @@
         .hub-tool-icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; }
         .hub-tool-icon svg { width: 22px; height: 22px; display: block; }
         .hub-tool:hover .hub-tool-icon { color: var(--accent); }
-        .hub-tool-label { font-size: 0.86rem; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hub-tool-badge { margin-left: auto; flex-shrink: 0; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); background: var(--accent-dim); border-radius: 10px; padding: 2px 7px; }
+        .hub-tool-label { font-size: 0.9375rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hub-tool-badge { margin-left: auto; flex-shrink: 0; font-size: 0.75rem; color: var(--text-muted); }
 
         .hub-empty { display: none; text-align: center; color: var(--text-muted); font-size: 0.86rem; padding: 28px 0; }
         .hub-empty.show { display: block; }
@@ -112,21 +107,22 @@
         .hub-tool[hidden] { display: none; }
 
         @media (max-width: 360px) {
-            .hub-tools { grid-template-columns: 1fr 1fr; }
+            .hub-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
+    <link rel="stylesheet" href="shared/stil.css">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Översikten byggs med JavaScript. Aktivera i webbläsarens inställningar och ladda om sidan — eller gå direkt till <a href="index.html" style="color:#ffd1d1">7S-formuläret</a>.</div></noscript>
 <div class="container">
     <header>
         <h1>7S Rapport</h1>
-        <p class="tagline">Översikt — välj vad du vill göra</p>
+        <p class="tagline">Rapportmallar och minnesstöd för hemvärnssoldater</p>
         <p class="disclaimer">Privatutvecklat utbildnings- och minneshjälpverktyg.<br>Inte kopplat till eller fastställt av Försvarsmakten.</p>
     </header>
     <main>
         <div class="hub-search-wrap" id="hubSearchWrap">
-            <input type="text" class="hub-search" id="hubSearch" placeholder="Sök verktyg…"
+            <input type="text" class="hub-search" id="hubSearch" placeholder="Sök verktyg"
                    autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search"
                    aria-label="Sök bland verktygen">
             <button class="hub-search-clear" id="hubSearchClear" type="button" aria-label="Rensa sökning">×</button>
@@ -164,12 +160,6 @@
 
             const head = document.createElement('div');
             head.className = 'hub-card-head';
-
-            const emoji = document.createElement('span');
-            emoji.className = 'hub-card-emoji';
-            emoji.setAttribute('aria-hidden', 'true');
-            emoji.textContent = group.emoji || '•';
-            head.appendChild(emoji);
 
             const titles = document.createElement('div');
             titles.className = 'hub-card-titles';

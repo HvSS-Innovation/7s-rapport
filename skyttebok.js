@@ -867,7 +867,7 @@
                         '<span class="kp-result-label">Status</span>' +
                         '<span class="kp-result-value kp-status ' +
                             (godkand ? 'ok' : 'ej') + '">' +
-                            (godkand ? 'GODKÄND' : 'EJ KLAR') +
+                            (godkand ? 'Godkänd' : 'Ej klar') +
                         '</span>' +
                     '</div>' +
                 '</div>' +
@@ -1235,7 +1235,7 @@
 
     function renderPassRow(p) {
         var statusClass = p.godkand ? 'ok' : 'ej';
-        var statusText = p.godkand ? 'GODKÄND' : 'EJ GODK.';
+        var statusText = p.godkand ? 'Godkänd' : 'Ej godkänd';
         var rowClass = p.godkand ? 'godkand' : 'underkand';
 
         // KP-BAS-pass har egen resultat-format (tid + PK), regular pass
@@ -1491,19 +1491,19 @@
         var statusClass, statusText, cardClass;
         if (!sp) {
             statusClass = 'tom';
-            statusText = 'EJ LOGGAT';
+            statusText = 'Ej loggat';
             cardClass = '';
         } else if (sp.godkand && spOfficiellt) {
             statusClass = 'ok';
-            statusText = 'OFFICIELLT GODKÄND';
+            statusText = 'Officiellt godkänd';
             cardClass = 'godkand';
         } else if (sp.godkand) {
             statusClass = 'ok';
-            statusText = 'GODKÄND';
+            statusText = 'Godkänd';
             cardClass = 'godkand';
         } else {
             statusClass = 'ej';
-            statusText = 'EJ GODK.';
+            statusText = 'Ej godkänd';
             cardClass = 'underkand';
         }
 
@@ -1560,7 +1560,7 @@
             // Varning om provet är godkänt men saknar instruktörssignatur.
             if (sp.godkand && !spSig) {
                 spSigBlock += '<span class="sig-badge sig-warn" style="margin-left:0">' +
-                    '⚠ EJ SIGNERAT</span>';
+                    '⚠ Ej signerat</span>';
             }
             spSigBlock += '</div>';
 
@@ -1574,7 +1574,7 @@
             } else if (sp.godkand && !spOfficiellt && spSig && spVer && !spVer.trusted) {
                 spSigBlock += '<div class="field-hint" style="margin-top:6px">' +
                     'Signatur finns men signerarens nyckel är inte i din trusted-list. ' +
-                    'Importera nyckeln för att uppgradera till <strong>OFFICIELLT GODKÄND</strong>.' +
+                    'Importera nyckeln för att uppgradera till <strong>Officiellt godkänd</strong>.' +
                 '</div>';
             }
         }
@@ -2835,7 +2835,7 @@
 
     // ── Rollvals-UI (Skiva B/F) ────────────────────────────────────────
     // Renderar antingen:
-    //   • ett chip-kort "Du är: 🎯 Soldat / 💻 Instruktör" + "Byt roll"-länk
+    //   • ett chip-kort "Du är: Soldat / Instruktör" + "Byt roll"-länk
     //     (när skyttebok_role är satt), ELLER
     //   • en bakåtkompat-banner med gissning + Bekräfta/Byt (när rollen
     //     ej är satt MEN användaren har befintlig data → Skiva F), ELLER
@@ -2921,23 +2921,21 @@
         if (!role) {
             card.hidden = false;
             card.innerHTML =
-                '<div class="onboard-title">Välkommen till Skyttebok 👋</div>' +
-                '<div class="onboard-lead">Digital skjutdokumentation för ' +
-                    'BAS-övningarna. Allt sparas <strong>lokalt på din ' +
+                '<div class="onboard-title">Kom igång</div>' +
+                '<div class="onboard-lead">Logga dina skjutpass i bas- ' +
+                    'och tilläggsövningarna. Allt sparas <strong>lokalt på din ' +
                     'enhet</strong> — inget konto, ingen server.</div>' +
                 '<div class="onboard-q">Först: vad är du?</div>' +
                 '<div class="role-buttons">' +
                     '<button type="button" class="role-btn" ' +
                         'aria-label="Välj roll: soldat" ' +
                         'onclick="skyttebokSetRole(\'soldat\')">' +
-                        '<span class="role-btn-emoji" aria-hidden="true">🎯</span>' +
                         '<span class="role-btn-title">Soldat</span>' +
                         '<span class="role-btn-hint">Jag loggar mina egna skjutpass.</span>' +
                     '</button>' +
                     '<button type="button" class="role-btn" ' +
                         'aria-label="Välj roll: instruktör" ' +
                         'onclick="skyttebokSetRole(\'instruktor\')">' +
-                        '<span class="role-btn-emoji" aria-hidden="true">💻</span>' +
                         '<span class="role-btn-title">Instruktör</span>' +
                         '<span class="role-btn-hint">Jag intygar (signerar) andras resultat.</span>' +
                     '</button>' +
@@ -2954,7 +2952,7 @@
                 '<div class="onboard-title">Så loggar du ditt första pass</div>' +
                 '<ol class="onboard-steps">' +
                     '<li><span class="onboard-step-num">1</span><span>Hitta din ' +
-                        'övning i listan nedan. Stå kvar på <strong>BAS</strong> ' +
+                        'övning i listan nedan. Stå kvar på <strong>Bas</strong> ' +
                         'för övning 1–40.</span></li>' +
                     '<li><span class="onboard-step-num">2</span><span>Tryck på ' +
                         'övningen för att öppna den, fyll i datum, skott och träff.</span></li>' +
@@ -2978,12 +2976,10 @@
         var role = getRole();
 
         if (role) {
-            var emoji = role === 'instruktor' ? '💻' : '🎯';
             var label = role === 'instruktor' ? 'Instruktör' : 'Soldat';
             area.innerHTML =
                 '<div class="role-chip-row" role="status" aria-live="polite">' +
                     '<span class="role-chip-label">' +
-                        '<span class="role-chip-emoji" aria-hidden="true">' + emoji + '</span>' +
                         'Du är: ' + escapeHtml(label) +
                     '</span>' +
                     '<button type="button" class="role-chip-change" ' +
@@ -2999,9 +2995,9 @@
         // tillbaka eftersom bannern dismissas permanent.
         if (!getRole() && !isRoleBannerDismissed() && hasAnyExistingData()) {
             var guess = guessRole();
-            var guessLabel = guess === 'instruktor' ? '💻 Instruktör' : '🎯 Soldat';
+            var guessLabel = guess === 'instruktor' ? 'Instruktör' : 'Soldat';
             var altRole = guess === 'instruktor' ? 'soldat' : 'instruktor';
-            var altLabel = altRole === 'instruktor' ? '💻 Instruktör' : '🎯 Soldat';
+            var altLabel = altRole === 'instruktor' ? 'Instruktör' : 'Soldat';
             var basis = guess === 'instruktor'
                 ? 'eftersom du redan har ett genererat nyckelpar'
                 : 'eftersom du har loggade pass men inget eget nyckelpar';
@@ -3040,7 +3036,6 @@
                         'aria-label="Välj roll: soldat" ' +
                         'aria-pressed="false" ' +
                         'onclick="skyttebokSetRole(\'soldat\')">' +
-                        '<span class="role-btn-emoji" aria-hidden="true">🎯</span>' +
                         '<span class="role-btn-title">Soldat</span>' +
                         '<span class="role-btn-hint">Jag skjuter pass och vill få dem signerade.</span>' +
                     '</button>' +
@@ -3048,7 +3043,6 @@
                         'aria-label="Välj roll: instruktör" ' +
                         'aria-pressed="false" ' +
                         'onclick="skyttebokSetRole(\'instruktor\')">' +
-                        '<span class="role-btn-emoji" aria-hidden="true">💻</span>' +
                         '<span class="role-btn-title">Instruktör</span>' +
                         '<span class="role-btn-hint">Jag signerar andras pass.</span>' +
                     '</button>' +

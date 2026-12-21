@@ -1,0 +1,91 @@
+/* shared/stil.css — gemensam ton och form (unslop-prov 2026-12-21).
+   Laddas SIST i <head>, efter sidans egen <style> och lib/nav.css, så att
+   värdena här vinner. Sidor utan länken ser ut som förut.
+   Riktning: saklig, tålig, snabbläst. Grönt markerar handling och val,
+   inte rubriker. Siffror (TNR, MGRS, resultat) har ett eget typsnitt. */
+
+:root {
+    --font-mono: ui-monospace, 'SF Mono', 'Roboto Mono', 'Cascadia Mono', Consolas, monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
+    /* Dämpad text klarar 4,5:1 även på --bg-card (förr 2,9:1). */
+    --text-secondary: #a9c2a9;
+    --text-muted: #86a686;
+    --version-ink: var(--text-muted);
+    --on-accent: #0a1a0a;
+    --danger-text: #ff9a94;
+}
+html[data-theme="light"] {
+    --text-secondary: #33523a;
+    --text-muted: #566356;
+    --accent-dim: #edf5ed;
+    --on-accent: #ffffff;
+    --danger-text: #b71c1c;
+}
+
+/* ── Sidhuvud ── 52px på sidorna håller texten fri från meny- och temaknapp. */
+header h1 {
+    font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: 0;
+    text-transform: none; color: var(--text-primary); padding: 0 52px;
+}
+header p, header .tagline {
+    font-size: 0.875rem; line-height: 1.4; letter-spacing: 0; margin-top: 4px;
+    color: var(--text-secondary); padding: 0 52px; text-wrap: balance;
+}
+header .disclaimer {
+    font-size: 0.75rem; line-height: 1.5; letter-spacing: 0; margin: 12px auto 0;
+    max-width: 420px; padding: 0; color: var(--text-muted); opacity: 1;
+}
+.hv-nav-overview {
+    min-height: 36px; padding: 0 12px; border-radius: var(--radius-sm);
+    background: none; border-color: var(--border); color: var(--text-secondary);
+    font-size: 0.8125rem; font-weight: 500; letter-spacing: 0;
+}
+.hv-nav-overview:hover, .hv-nav-overview:focus-visible { filter: none; color: var(--text-primary); }
+footer p { opacity: 1 !important; }
+
+/* ── Etiketter och hjälptext ── */
+label { display: block; margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+.field-hint { font-size: 0.8125rem; line-height: 1.45; opacity: 1; }
+.info-text { font-size: 0.875rem; color: var(--text-secondary); border-left: 0; border-radius: var(--radius-sm); padding: 12px; }
+.form-group { padding: 16px; margin-bottom: 12px; }
+.label-row label { margin-bottom: 0; }
+.saved-items:empty { display: none; }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* ── Knappar ── en grön huvudhandling per vy, resten neutrala. */
+.btn, .btn-sm, .btn-primary { letter-spacing: 0; }
+.btn { border-radius: var(--radius-sm); }
+.btn-primary, .map-confirm-btn { color: var(--on-accent); }
+.btn-secondary, .btn-time, .btn-gps {
+    background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border);
+}
+.btn-secondary:hover, .btn-time:hover, .btn-gps:hover { background: var(--accent-dim); border-color: var(--border-focus); }
+.chip, .symbol-format-btn {
+    min-height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
+    background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-primary);
+    font-size: 0.875rem; font-weight: 500;
+    transition: background-color .15s, border-color .15s, transform .1s;
+}
+.chip:hover, .symbol-format-btn:hover { background: var(--accent-dim); border-color: var(--border-focus); color: var(--text-primary); }
+.chip:active { transform: scale(0.98); }
+.chip-group, .symbol-format-group { gap: 8px; }
+
+/* ── Fokus ── synlig ring för tangentbord, aldrig bara en kantfärg. */
+:is(a, button, input, textarea, select, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* ── Meny ── */
+.hv-nav-header h2 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+/* Pin-knappen är dold på mobil, så × hamnade annars i mittkolumnen. */
+.hv-nav-close { grid-column: 3; }
+.hv-nav-group-title { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.hv-nav-hub { background: none; border-color: var(--border); color: var(--text-primary); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; }
+.hv-nav-hub.is-active { box-shadow: none; background: var(--accent-dim); }
+.hv-nav-item.is-active { color: var(--text-primary); font-weight: 600; }
+.hv-nav-badge { background: none; border: 0; padding: 0; color: var(--text-muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+details.hv-sitemap > summary { font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+.hv-nav-fullmenu { color: var(--on-accent); }
+.hv-nav-fullmenu-label { font-weight: 600; letter-spacing: 0; }
+.hv-nav-fullmenu-sub { font-size: 0.75rem; opacity: 1; letter-spacing: 0; }
