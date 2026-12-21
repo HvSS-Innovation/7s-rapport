@@ -3,6 +3,11 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.44 — 2026-12-21 — Härdat-testet går att hitta
+
+- **Om-panelens ruta "I skarpt läge" länkar till Härdat-testet.** Sidan var tidigare inte länkad någonstans på sajten.
+- **Provat** med klick i Chromium på 390 px bredd. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/tak/run.js` och egress-gaten är gröna.
+
 ## v0.3.43 — 2026-12-21 — Hänvisningar i texten är länkar, "Härdat" går att länka till
 
 - **`minkarta.html#hardat` öppnar offline-/härdat-väljaren direkt.** Länkas från UPK ("Minkarta → Härdat"), sidfotens Om-panel, VÄDER, Glöm enheten och härdat-testet. Hashen tas bort när väljaren öppnats, så en omladdning öppnar den inte igen.

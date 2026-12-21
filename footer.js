@@ -174,6 +174,7 @@
 <li>Använd <strong>manuell MGRS-inmatning</strong> i rapport-formulären istället för GPS-uppslag mot Nominatim/Overpass.</li>
 <li><strong>Undvik VÄDER-formuläret</strong> i skarpt läge — det går alltid till Open-Meteo/Nominatim när det används.</li>
 </ol>
+<p style="margin:10px 0 0;font-size:0.76rem;color:#d4a0a0">Kontrollera på din egen telefon att spärren håller: <strong><a href="hardat-test.html" style="color:inherit">Härdat-testet</a></strong>.</p>
 <p style="margin:10px 0 0;font-size:0.74rem;color:#c8a24e;line-height:1.5"><strong>Vad Härdat läge INTE kan garantera:</strong> spärren täcker appens egna nätverksanrop. Webbläsaren kontrollerar däremot själv om appen har en ny version, och den kontrollen kan en webbapp inte stänga av inifrån — den passerar utanför appens spärr. En observatör kan därför se att enheten öppnat verktyget, även i Härdat läge. Vill du ha garanterad radiotystnad: <strong>flygplansläge</strong> är det enda som håller.</p>
 </div>
 
