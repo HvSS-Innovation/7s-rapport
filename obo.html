@@ -47,33 +47,32 @@
         .container { max-width: 560px; margin: 0 auto; }
 
         header { text-align: center; padding: 20px 0 16px; }
-        header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-        header p { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 2px; }
+        header h1 { font-size:1.4rem; font-weight: 700; color:var(--text-primary); }
+        header p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
 
         .tab-nav { display: flex; gap: 4px; margin-bottom: 4px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
         .tab-link:hover { background: var(--bg-card); color: var(--text-secondary); }
         .tab-link.active { background: var(--accent-dim); color: var(--accent); }
         .tab-nav-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; margin-bottom: 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; letter-spacing: 0.05em; }
+        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; }
 
         .form-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
-        .form-group.section-group { border-left: 3px solid var(--accent); }
 
         .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
         .section-letter { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-dim); border: 1px solid var(--accent); color: var(--accent); font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+        .section-title { font-size:0.8125rem; font-weight: 700; color:var(--text-primary); }
         .section-subtitle { font-size: 0.68rem; color: var(--text-muted); margin-top: 1px; }
 
-        label { font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 6px; }
-        .sub-label { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-top: 14px; margin-bottom: 6px; }
+        label { font-weight: 600; font-size:0.82rem; color: var(--text-secondary); display: block; margin-bottom: 6px; }
+        .sub-label { font-weight: 600; font-size:0.8125rem; color: var(--text-secondary); display: block; margin-top: 14px; margin-bottom: 6px; }
         .field-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 5px; opacity: 0.75; }
         /* Överföringsgrad från 5-punktsordern (Gc-kursen): strikt / bryt ner / viktigaste */
-        .xfer { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-muted); font-size: 0.6rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+        .xfer { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-muted); font-size:0.8125rem; font-weight: 700; vertical-align: middle; }
         .xfer-strikt { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
         /* Underlag ur plutonsordern – visas vid fältet, hamnar aldrig i utskriften */
         .underlag { margin: 0 0 6px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: var(--bg-secondary); font-size: 0.8rem; }
-        .underlag summary { cursor: pointer; padding: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: .03em; -webkit-tap-highlight-color: transparent; }
+        .underlag summary { cursor: pointer; padding: 10px; color: var(--text-muted); font-weight: 600; -webkit-tap-highlight-color: transparent; }
         .underlag-text { padding: 0 10px 8px; color: var(--text-secondary); line-height: 1.45; white-space: pre-wrap; }
         .underlag .btn-add { margin: 0 10px 10px; }
         #ulToggle[hidden] { display: none; }
@@ -110,9 +109,9 @@
         .dyn-card input, .dyn-card textarea { margin-bottom: 6px; }
         .dyn-card input:last-of-type, .dyn-card textarea:last-of-type { margin-bottom: 0; }
         .dyn-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-        .dyn-card-title { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+        .dyn-card-title { font-size:0.8125rem; font-weight: 600; color: var(--text-muted); }
 
-        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: none; border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: background 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: none; border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
         .btn:active { transform: scale(0.97); }
         .btn-primary { width: 100%; background: var(--accent); color: #fff; margin-top: 8px; font-size: 1rem; border: none; }
         .btn-primary:hover { background: var(--accent-hover); }
@@ -125,7 +124,7 @@
         .tnr-switch-thumb{position:absolute;top:3px;left:3px;width:50px;height:28px;background:var(--accent);border-radius:14px;transition:transform .25s cubic-bezier(.4,0,.2,1);pointer-events:none}
         .tnr-switch.is-long .tnr-switch-thumb{transform:translateX(54px)}
         .tnr-switch-labels{position:absolute;inset:0;display:flex;pointer-events:none}
-        .tnr-switch-label{flex:1;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;letter-spacing:.05em;transition:color .2s}
+        .tnr-switch-label{flex:1;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;transition:color .2s}
         .tnr-switch .lbl-kort{color:var(--bg-primary)}
         .tnr-switch .lbl-lang{color:var(--text-muted)}
         .tnr-switch.is-long .lbl-kort{color:var(--text-muted)}
@@ -147,17 +146,16 @@
         .result-view { display: none; }
         .result-view.active { display: block; }
         .form-view.hidden { display: none; }
-        .result-header { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 12px; }
+        .result-header { font-size:0.8125rem; font-weight: 600; color:var(--text-primary); text-align: center; margin-bottom: 12px; }
         .report-output { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; font-family: 'Courier New', monospace; font-size: 0.95rem; line-height: 1.8; white-space: pre-wrap; color: var(--text-primary); margin-bottom: 14px; }
         .copy-feedback { text-align: center; color: var(--accent); font-size: 0.85rem; font-weight: 600; height: 24px; opacity: 0; transition: opacity 0.2s; margin-bottom: 12px; }
         .copy-feedback.show { opacity: 1; }
 
         /* PUK Import */
-        .import-group { border-left: 3px solid var(--info); }
-        .import-group .section-letter { background: rgba(21,101,192,.15); border-color: var(--info); color: var(--info); font-size: .85rem; }
+        
         .import-group textarea { min-height: 120px; font-size: .88rem; }
-        .btn-import { width: 100%; background: var(--info); color: #fff; border: none; margin-top: 8px; }
-        .btn-import:hover { background: var(--info-hover); }
+        .btn-import { width: 100%; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-focus); margin-top: 8px; }
+        .btn-import:hover { background: var(--accent-dim); }
         .import-feedback { font-size: .78rem; color: var(--accent); text-align: center; margin-top: 8px; min-height: 20px; opacity: 0; transition: opacity .3s; }
         .import-feedback.show { opacity: 1; }
         @keyframes fieldFlash { 0%{box-shadow:0 0 0 0 rgba(76,175,80,.5)} 50%{box-shadow:0 0 0 4px rgba(76,175,80,.3)} 100%{box-shadow:none} }
@@ -165,6 +163,7 @@
 
     </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Verktyget kräver JavaScript. Aktivera i webbläsarens inställningar och ladda om sidan.</div></noscript>
@@ -217,7 +216,7 @@
         <!-- PUK-IMPORT -->
         <div class="form-group import-group">
             <div class="section-label">
-                <div class="section-letter">&#9997;</div>
+                <div class="section-letter">5</div>
                 <div>
                     <div class="section-title">Importera 5-punktsorder (BETA)</div>
                     <div class="section-subtitle">Klistra in plutonsordern &ndash; den l&auml;ggs som underlag vid varje f&auml;lt, du bryter ner sj&auml;lv. Bara strikta f&auml;lt fylls i.</div>

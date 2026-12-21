@@ -37,21 +37,22 @@
 <link rel="stylesheet" href="fonts/inter.css">
     <link rel="stylesheet" href="lib/nav.css">
 <style>
+  :root { --bg-primary:#0d1f0d; --bg-secondary:#152815; --bg-card:#1a321a; --bg-input:#0f240f; --border:#2d4a2d; --border-focus:#4a7c4a; --text-primary:#e8f0e8; --text-secondary:#8aaa8a; --text-muted:#5a7a5a; --accent:#4caf50; --accent-hover:#66bb6a; --accent-dim:#1e3d1e; --danger:#c62828; --radius:8px; --radius-sm:6px; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; -webkit-font-smoothing:antialiased; }
   .container { max-width:680px; margin:0 auto; }
 
   header { text-align:center; padding:20px 0 16px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--text-muted); margin-top:6px; opacity:0.85; line-height:1.5; max-width:420px; margin-left:auto; margin-right:auto; }
 
   .tab-nav { display:flex; gap:4px; margin-bottom:4px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; transition:background 0.15s,color 0.15s; -webkit-tap-highlight-color:transparent; }
+  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; transition:background 0.15s,color 0.15s; -webkit-tap-highlight-color:transparent; }
   .tab-link:hover { background:var(--bg-card); color:var(--text-secondary); }
   .tab-link.active { background:var(--accent-dim); color:var(--accent); }
   .tab-nav-sub { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; margin-bottom:16px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-nav-sub .tab-link { font-size:0.75rem; padding:9px 2px; letter-spacing:0.05em; }
+  .tab-nav-sub .tab-link { font-size:0.75rem; padding:9px 2px; }
 
   .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:0.88rem; font-weight:600; padding:10px 0; min-height:44px; }
   .back-link::before { content:'←'; font-size:1.1rem; }
@@ -59,13 +60,13 @@
   /* ── Roll-väljare ── */
   .role-picker { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
   .role-picker.compact { padding:10px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .role-picker h2 { font-size:0.95rem; color:var(--text-secondary); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; font-weight:600; }
+  .role-picker h2 { font-size:0.95rem; color:var(--text-primary); margin-bottom:10px; font-weight:600; }
   .role-pills { display:flex; flex-wrap:wrap; gap:6px; }
   .role-pill { background:var(--bg-input); border:1px solid var(--border); color:var(--text-secondary); font-size:0.85rem; font-weight:600; padding:8px 14px; border-radius:20px; cursor:pointer; font-family:inherit; min-height:36px; transition:all 0.15s; }
   .role-pill:hover { background:var(--bg-secondary); border-color:var(--border-focus); color:var(--text-primary); }
   .role-pill.active { background:var(--accent); border-color:var(--accent); color:#0d1f0d; }
   .role-pill .role-desc { font-size:0.7rem; opacity:0.75; margin-left:4px; font-weight:400; }
-  .role-picker.compact .role-label { font-size:0.78rem; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase; }
+  .role-picker.compact .role-label { font-size:0.8125rem; color:var(--text-muted); }
   .role-change-btn { background:none; border:1px solid var(--border); color:var(--text-secondary); font-size:0.78rem; padding:6px 12px; border-radius:var(--radius-sm); cursor:pointer; font-family:inherit; }
   .role-change-btn:hover { border-color:var(--accent); color:var(--accent); }
 
@@ -76,17 +77,17 @@
   .search-input::placeholder { color:var(--text-muted); }
 
   /* ── Ramsa-kort ── */
-  .section-header { font-size:0.78rem; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; margin:18px 0 8px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .section-header { font-size:0.8125rem; color:var(--text-muted); margin:18px 0 8px; font-weight:600; display:flex; align-items:center; gap:8px; }
   .section-header .count { font-size:0.72rem; color:var(--text-muted); opacity:0.6; font-weight:400; letter-spacing:0; text-transform:none; }
   /* Kategorirubriker — mindre prominenta än rollrubriken, tydlig grupperingssignal */
-  .cat-header { font-size:0.72rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin:14px 0 6px; font-weight:600; padding:6px 10px; background:var(--bg-secondary); border-left:3px solid var(--accent); border-radius:0 var(--radius-sm) var(--radius-sm) 0; display:flex; align-items:baseline; gap:8px; }
+  .cat-header { font-size:0.8125rem; color:var(--accent); margin:14px 0 6px; font-weight:600; padding:6px 10px; background:var(--bg-secondary); border-radius:var(--radius-sm); display:flex; align-items:baseline; gap:8px; }
   .cat-header .count { font-size:0.7rem; color:var(--text-muted); opacity:0.7; font-weight:400; letter-spacing:0; text-transform:none; }
   .cat-header:first-child { margin-top:6px; }
   .ramsa { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; }
   .ramsa-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-  .ramsa-name { font-size:1.05rem; font-weight:700; color:var(--accent); letter-spacing:0.04em; }
+  .ramsa-name { font-size:1.05rem; font-weight:700; color:var(--accent); }
   .ramsa-tags { display:flex; gap:4px; flex-wrap:wrap; }
-  .ramsa-tag { font-size:0.65rem; color:var(--text-muted); background:var(--bg-input); border:1px solid var(--border); padding:2px 8px; border-radius:10px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500; }
+  .ramsa-tag { font-size:0.8125rem; color:var(--text-muted); background:var(--bg-input); border:1px solid var(--border); padding:2px 8px; border-radius:10px; font-weight:500; }
   .ramsa-short { font-size:0.85rem; color:var(--text-secondary); line-height:1.5; margin-bottom:10px; }
   .ramsa-lines { background:var(--bg-input); border-radius:var(--radius-sm); padding:10px 12px; margin-top:8px; }
   .ramsa-line { display:flex; gap:10px; align-items:baseline; padding:4px 0; font-size:0.9rem; line-height:1.45; }
@@ -94,9 +95,10 @@
   .ramsa-line .letter { color:var(--accent); font-weight:700; min-width:22px; flex-shrink:0; }
   .ramsa-line .text { color:var(--text-primary); flex:1; min-width:0; }
   /* Tvåkolumnsläge: när rad har text2 visas båda som lika breda kolumner med vertikal avgränsare. */
+  .ramsa-line .text, .ramsa-line .text2 { overflow-wrap:anywhere; hyphens:auto; }
   .ramsa-line .text2 { color:var(--text-secondary); flex:1; min-width:0; border-left:1px solid var(--border); padding-left:10px; }
   /* Kolumnrubriker ovanför första raden, samma kolumnbredd som .text/.text2 */
-  .ramsa-cols { display:flex; gap:10px; padding:4px 0 6px; margin-bottom:4px; border-bottom:1px solid var(--border); font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:600; }
+  .ramsa-cols { display:flex; gap:10px; padding:4px 0 6px; margin-bottom:4px; border-bottom:1px solid var(--border); font-size:0.8125rem; color:var(--text-muted); font-weight:600; }
   .ramsa-cols .letter-sp { min-width:22px; flex-shrink:0; }
   .ramsa-cols .col { flex:1; min-width:0; }
   .ramsa-cols .col + .col { border-left:1px solid var(--border); padding-left:10px; }
@@ -105,7 +107,7 @@
   /* ── Placeholder / övriga ── */
   .placeholder-card { background:var(--bg-card); border:1px dashed var(--border); border-radius:var(--radius); padding:18px 16px; text-align:center; color:var(--text-muted); font-size:0.88rem; line-height:1.55; margin-bottom:10px; }
   details.others { margin-top:20px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); }
-  details.others summary { padding:12px 16px; cursor:pointer; font-size:0.85rem; color:var(--text-secondary); font-weight:600; letter-spacing:0.04em; list-style:none; }
+  details.others summary { padding:12px 16px; cursor:pointer; font-size:0.85rem; color:var(--text-secondary); font-weight:600; list-style:none; }
   details.others summary::-webkit-details-marker { display:none; }
   details.others summary::after { content:'▾'; float:right; transition:transform 0.15s; }
   details.others[open] summary::after { transform:rotate(180deg); }
@@ -115,6 +117,7 @@
   .textlank { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
   .ramsa, .cat-header { scroll-margin-top:16px; }
 </style>
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> RAMSOR kräver JavaScript. Aktivera och ladda om sidan.</div></noscript>
@@ -390,7 +393,7 @@
       const roleObj = data.roles.find(x => x.id === role);
       const hdr = document.createElement('div');
       hdr.className = 'section-header';
-      hdr.innerHTML = roleObj.name.toUpperCase() + ' <span class="count">' + ownRamsor.length + '</span>';
+      hdr.innerHTML = roleObj.name + ' <span class="count">' + ownRamsor.length + '</span>';
       $rolesRamsor.appendChild(hdr);
 
       if (ownRamsor.length === 0) {
@@ -409,7 +412,7 @@
     } else {
       const hdr = document.createElement('div');
       hdr.className = 'section-header';
-      hdr.innerHTML = 'ALLA RAMSOR <span class="count">' + ownRamsor.length + '</span>';
+      hdr.innerHTML = 'Alla ramsor <span class="count">' + ownRamsor.length + '</span>';
       $rolesRamsor.appendChild(hdr);
       if (ownRamsor.length === 0) {
         const empty = document.createElement('div');

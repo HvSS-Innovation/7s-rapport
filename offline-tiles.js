@@ -354,7 +354,7 @@
             '.ot-cov-ctrl{background:#fff;padding:4px 10px;font-family:Inter,system-ui,sans-serif;' +
                 'font-size:0.78rem;font-weight:600;border-radius:4px;' +
                 'box-shadow:0 1px 5px rgba(0,0,0,0.4);user-select:none;' +
-                'cursor:default;letter-spacing:0.02em;line-height:1.4;' +
+                'cursor:default;line-height:1.4;' +
                 'border:2px solid rgba(0,0,0,0.2)}';
         var style = document.createElement('style');
         style.id = 'offline-tiles-cov-styles';
@@ -579,9 +579,9 @@
         // listan vilka som är medvetna bulk-downloads (potentiellt
         // beskärbara) och vilka som är vanlig "Spara område offline".
         var kindBadge = area.kind === 'kamuflage'
-            ? ' <span style="color:#c8a24e;background:#2a1a0a;border:1px solid #c8a24e;border-radius:3px;padding:0 6px;font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase">Kamuflage</span>'
+            ? ' <span style="color:#c8a24e;background:#2a1a0a;border:1px solid #c8a24e;border-radius:3px;padding:0 6px;font-size:0.72rem">Kamuflage</span>'
             : (area.kind === 'kamuflage-pruned'
-                ? ' <span style="color:#8aaa8a;background:#0f240f;border:1px solid #2d4a2d;border-radius:3px;padding:0 6px;font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase">Beskuren</span>'
+                ? ' <span style="color:#8aaa8a;background:#0f240f;border:1px solid #2d4a2d;border-radius:3px;padding:0 6px;font-size:0.72rem">Beskuren</span>'
                 : '');
         var labelLine = (area.label && typeof area.label === 'string')
             ? '<div style="color:#c8e6c9;font-weight:600;margin-bottom:2px;font-size:0.85rem">' +
@@ -1503,8 +1503,8 @@
             '.ot-overlay.ot-overlay-panel{background:rgba(0,0,0,0.15);pointer-events:none;align-items:flex-end;justify-content:flex-end;padding:12px}' +
             '.ot-overlay.ot-overlay-panel .ot-modal{pointer-events:auto;max-width:420px}' +
             '.ot-modal{background:#1a321a;border:1px solid #2d4a2d;border-radius:8px;padding:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;color:#e8f0e8;font-family:Inter,system-ui,sans-serif}' +
-            '.ot-modal h3{margin:0 0 8px;font-size:1rem;letter-spacing:0.04em}' +
-            '.ot-modal label{display:block;font-size:0.72rem;color:#8aaa8a;margin-top:10px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em}' +
+            '.ot-modal h3{margin:0 0 8px;font-size:1rem}' +
+            '.ot-modal label{display:block;font-size:0.72rem;color:#8aaa8a;margin-top:10px;margin-bottom:4px}' +
             '.ot-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
             '.ot-modal input[type=range]{width:100%;accent-color:#4caf50}' +
             '.ot-modal .ot-bbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.72rem;color:#8aaa8a;background:#0f240f;padding:8px;border-radius:4px;border:1px solid #2d4a2d;line-height:1.5;white-space:pre-wrap}' +
@@ -1529,7 +1529,7 @@
             '.ot-jobpill[data-paused="1"] .ot-jobpill-fill{background:#c8a24e}' +
             '.ot-jobpill[data-status="error"],.ot-jobpill[data-status="quota"]{border-color:#c62828;opacity:0.9}' +
             '.ot-jobpill-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}' +
-            '.ot-jobpill-label{font-weight:600;color:#c8e6c9;letter-spacing:0.04em;text-transform:uppercase;font-size:0.7rem}' +
+            '.ot-jobpill-label{font-weight:600;color:#c8e6c9;font-size:0.7rem}' +
             '.ot-jobpill-x{background:none;border:1px solid #2d4a2d;color:#8aaa8a;border-radius:4px;width:24px;height:24px;cursor:pointer;font-size:1rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}' +
             '.ot-jobpill-x:hover{background:#3d1a1a;color:#ff8a8a;border-color:#c62828}' +
             '.ot-jobpill-status{color:#8aaa8a;font-size:0.72rem;font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:6px}' +

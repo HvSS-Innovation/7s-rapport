@@ -16,21 +16,21 @@
 <title>Tipsa — privat ingång</title>
 <link rel="stylesheet" href="fonts/inter.css">
 <style>
-  :root { --bg:#0d1f0d; --bg-card:#152815; --bg-input:#0f240f; --fg:#c8e6c9; --muted:#a0c4a0; --dim:#5a7a5a; --line:#2d4a2d; --line-focus:#4a7c4a; --accent:#4caf50; --accent-dim:#1e3d1e; --warn:#e05050; --warn-bg:#3a1818; }
+  :root { --bg:#0d1f0d; --bg-card:#152815; --bg-input:#0f240f; --fg:#c8e6c9; --muted:#a0c4a0; --dim:#86a686; --line:#2d4a2d; --line-focus:#4a7c4a; --accent:#4caf50; --accent-dim:#1e3d1e; --warn:#e05050; --warn-bg:#3a1818; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:'Inter',ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--fg); min-height:100vh; padding:24px 16px; -webkit-font-smoothing:antialiased; line-height:1.55; }
   .container { max-width:560px; margin:0 auto; }
 
   header { text-align:center; padding:8px 0 16px; }
-  header h1 { font-size:1.3rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--dim); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.3rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--dim); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--dim); margin-top:10px; opacity:0.85; line-height:1.5; max-width:420px; margin-left:auto; margin-right:auto; }
 
   .intro-card { background:var(--bg-card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:0.85rem; color:var(--muted); }
   .intro-card strong { color:var(--fg); }
 
   .form-group { background:var(--bg-card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:10px; }
-  label { display:block; font-weight:600; font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  label { display:block; font-weight:600; font-size:0.82rem; color:var(--muted); margin-bottom:6px; }
   .hint { font-size:0.72rem; color:var(--dim); margin-top:4px; }
 
   input[type="text"], select, textarea {
@@ -43,7 +43,7 @@
   textarea { resize:vertical; min-height:120px; }
   select { background-image:none; padding-right:10px; }
 
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:100%; padding:12px 20px; border:none; border-radius:8px; font-family:inherit; font-size:0.95rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; transition:background 0.15s, transform 0.1s; -webkit-tap-highlight-color:transparent; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; width:100%; padding:12px 20px; border:none; border-radius:8px; font-family:inherit; font-size:0.95rem; font-weight:600; cursor:pointer; transition:background 0.15s, transform 0.1s; -webkit-tap-highlight-color:transparent; }
   .btn:active { transform:scale(0.98); }
   .btn-primary { background:var(--accent); color:#fff; margin-top:8px; }
   .btn-primary:hover { background:#66bb6a; }
@@ -56,6 +56,7 @@
 
   footer { text-align:center; padding:24px 0 8px; font-size:0.65rem; color:var(--dim); opacity:0.7; line-height:1.5; }
 </style>
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Formuläret kräver JavaScript. Aktivera och ladda om.</div></noscript>
@@ -70,7 +71,7 @@
 
   <!-- Pin-wall: visas initialt, döljs efter validerad pin -->
   <div id="pinWall" class="form-group" style="text-align:center;padding:24px 18px;">
-    <h2 style="font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Privat sida</h2>
+    <h2 style="font-size:0.95rem;color:var(--muted);margin-bottom:10px;">Privat sida</h2>
     <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;line-height:1.55;">Ange åtkomstkoden du fått från utvecklaren.</p>
     <form id="pinForm" autocomplete="off" style="display:flex;flex-direction:column;gap:10px;align-items:center;">
       <input type="password" id="pinInput" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Åtkomstkod" style="max-width:280px;background:var(--bg-input);border:1px solid var(--line);border-radius:4px;color:var(--fg);font-family:inherit;font-size:0.95rem;padding:10px 12px;outline:none;text-align:center;width:100%;">
@@ -222,7 +223,7 @@
     if ($protected) $protected.style.display = 'none';
     const note = document.createElement('div');
     note.style.cssText = 'text-align:center;padding:28px 18px;max-width:460px;margin:32px auto;';
-    note.innerHTML = '<h2 style="font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">⏸ Pausad</h2>'
+    note.innerHTML = '<h2 style="font-size:0.95rem;margin-bottom:10px;">⏸ Pausad</h2>'
       + '<p style="font-size:0.85rem;line-height:1.6;color:var(--muted,#8aaa8a);">Tipsa-funktionen är tillfälligt avstängd. Har du feedback? Använd länken ”Bugg eller förslag?” längst ner på verktygssidorna.</p>';
     ($pinWall.parentNode || document.body).insertBefore(note, $pinWall);
   }

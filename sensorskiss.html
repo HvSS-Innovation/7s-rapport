@@ -108,17 +108,17 @@
         .container { max-width: 980px; margin: 0 auto; }
 
         header { text-align: center; padding: 20px 0 16px; }
-        header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-        header p { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 2px; }
+        header h1 { font-size:1.4rem; font-weight: 700; color:var(--text-primary); }
+        header p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
 
         .tab-nav { display: flex; gap: 4px; margin-bottom: 4px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
         .tab-link:hover { background: var(--bg-card); color: var(--text-secondary); }
         .tab-link.active { background: var(--accent-dim); color: var(--accent); }
         .tab-nav-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; margin-bottom: 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; letter-spacing: 0.05em; }
+        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; }
 
-        label { font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+        label { font-weight: 600; font-size:0.82rem; color: var(--text-secondary); }
         input[type="text"] { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-primary); font-family: inherit; font-size: 1rem; padding: 12px 14px; outline: none; transition: border-color 0.15s; -webkit-appearance: none; }
         input[type="text"]:focus { border-color: var(--border-focus); }
 
@@ -130,7 +130,7 @@
             display: inline-flex; align-items: center; justify-content: center;
             min-height: 48px; padding: 12px 20px;
             border: 1px solid transparent; border-radius: var(--radius);
-            font-family: inherit; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em;
+            font-family: inherit; font-size: 0.95rem; font-weight: 600;
             cursor: pointer;
             transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
             -webkit-tap-highlight-color: transparent;
@@ -246,7 +246,7 @@
         .status-mgrs { flex: 1; color: var(--accent); font-weight: 700; }
 
         details.about { margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
-        details.about summary { padding: 12px 16px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); cursor: pointer; list-style: none; }
+        details.about summary { padding: 12px 16px; font-size:0.82rem; font-weight: 700; color:var(--text-primary); cursor: pointer; list-style: none; }
         details.about summary::-webkit-details-marker { display: none; }
         details.about summary::after { content: '▸'; float: right; color: var(--text-muted); transition: transform 0.15s; }
         details.about[open] summary::after { transform: rotate(90deg); display: inline-block; }
@@ -263,19 +263,18 @@
         /* Symbolpalett (samma struktur som MINKARTA, prefixad .sk-* för isolering) */
         .palette { margin-top: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
         .palette-head { padding: 10px 14px; background: var(--bg-secondary); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
-        .palette-head-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
-        .palette-active { font-size: 0.78rem; color: var(--accent); font-weight: 600; letter-spacing: 0.03em; }
+        .palette-head-title { font-size:0.8125rem; font-weight: 700; color:var(--text-primary); }
+        .palette-active { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
         .palette-body { padding: 10px 12px 14px; }
         .palette-group { margin-top: 8px; }
         .palette-group:first-child { margin-top: 0; }
-        .palette-group-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; padding-left: 2px; }
+        .palette-group-title { font-size:0.8125rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; padding-left: 2px; }
         .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
         .sk-tool {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             min-height: 64px; padding: 8px 6px; gap: 4px;
             background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm);
-            color: #1a321a; font-family: inherit; font-size: 0.66rem; font-weight: 600;
-            letter-spacing: 0.02em; text-align: center; cursor: pointer; transition: border-color 0.12s, background 0.12s;
+            color: #1a321a; font-family: inherit; font-size: 0.66rem; font-weight: 600; text-align: center; cursor: pointer; transition: border-color 0.12s, background 0.12s;
             -webkit-tap-highlight-color: transparent;
             overflow: hidden;
         }
@@ -372,7 +371,7 @@
         .map-controls label {
             display: flex; align-items: center; gap: 6px;
             font-size: 0.78rem; color: var(--text-secondary);
-            cursor: pointer; letter-spacing: 0.02em; text-transform: none; font-weight: 500;
+            cursor: pointer; text-transform: none; font-weight: 500;
         }
         .map-controls input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
 
@@ -472,7 +471,6 @@
             line-height: 1;
             border-radius: 9px;
             text-align: center;
-            text-transform: uppercase;
             pointer-events: none;
             box-shadow: 0 1px 2px rgba(0,0,0,0.4);
         }
@@ -503,8 +501,7 @@
             box-shadow: 0 8px 24px rgba(0,0,0,0.6);
         }
         .sk-modal-title {
-            font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em;
-            text-transform: uppercase; color: var(--accent);
+            font-size:0.88rem; font-weight: 700; color:var(--text-primary);
             margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
         }
         .sk-modal-title svg { width: 24px; height: 24px; }
@@ -515,7 +512,6 @@
             border-radius: var(--radius-sm);
             font: 700 1.1rem 'Courier New', monospace;
             color: var(--accent); text-align: center;
-            text-transform: uppercase;
         }
         .sk-modal-key.empty { color: var(--text-muted); }
         .sk-modal-warn {
@@ -532,6 +528,7 @@
         .sk-modal-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
     </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Verktyget kräver JavaScript. Aktivera i webbläsarens inställningar och ladda om sidan.</div></noscript>
@@ -2394,7 +2391,7 @@ function attachPaletteToolbar() {
     const exportBtn = document.createElement('button');
     exportBtn.type = 'button';
     exportBtn.className = 'btn btn-sm';
-    exportBtn.style.cssText = 'flex:2;background:var(--accent);color:#fff;border-color:var(--accent)';
+    exportBtn.style.cssText = 'flex:2;background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)';
     exportBtn.textContent = 'Exportera PNG';
     exportBtn.addEventListener('click', exportPng);
     tb.appendChild(exportBtn);

@@ -117,7 +117,7 @@
         if (document.getElementById('mkGameBanner')) return;
         const banner = document.createElement('div');
         banner.id = 'mkGameBanner';
-        banner.style.cssText = 'display:none;position:sticky;top:0;z-index:5000;background:#e65100;color:#fff;padding:8px 14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-align:center;font-size:0.82rem;margin:-16px -16px 12px;';
+        banner.style.cssText = 'display:none;position:sticky;top:0;z-index:5000;background:#e65100;color:#fff;padding:8px 14px;font-weight:700;text-align:center;font-size:0.82rem;margin:-16px -16px 12px;';
         banner.textContent = 'ÖVNING – FIKTIV DATA';
         document.body.insertBefore(banner, document.body.firstChild);
     }

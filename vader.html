@@ -34,6 +34,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="shared/theme-toggle.css">
     <script src="shared/theme-toggle.js" defer></script>
+    <link rel="stylesheet" href="fonts/inter.css">
     <style>
         :root {
             --bg-primary:#0d1f0d;--bg-secondary:#152815;--bg-card:#1a321a;--bg-input:#0f240f;
@@ -43,19 +44,19 @@
             --radius:8px;--radius-sm:4px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; padding: 16px; overflow-y: scroll; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; padding: 16px; overflow-y: scroll; }
         .container { max-width: 560px; margin: 0 auto; }
         header { text-align: center; padding: 20px 0 16px; }
-        header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-        header p { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 2px; }
+        header h1 { font-size:1.4rem; font-weight: 700; color:var(--text-primary); }
+        header p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
         .tab-nav { display: flex; gap: 4px; margin-bottom: 4px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
         .tab-link:hover { background: var(--bg-card); color: var(--text-secondary); }
         .tab-link.active { background: var(--accent-dim); color: var(--accent); }
         .tab-nav-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; margin-bottom: 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; letter-spacing: 0.05em; }
+        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; }
         .status-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: none; border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: background 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: none; border-radius: var(--radius); font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
         .btn:active { transform: scale(0.97); }
         .btn-primary { width: 100%; background: var(--accent); color: #fff; margin-top: 8px; font-size: 1rem; }
         .btn-primary:hover { background: var(--accent-hover); }
@@ -77,7 +78,7 @@
         .result-view.active { display: block; }
         #weatherCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
         .form-view.hidden { display: none; }
-        .result-header { font-size: 0.8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 12px; }
+        .result-header { font-size:0.8125rem; font-weight: 600; color:var(--text-primary); text-align: center; margin-bottom: 12px; }
         .hint { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-bottom: 14px; line-height: 1.5; }
         .info-text { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; }
         .input-row { display: flex; gap: 8px; }
@@ -87,6 +88,7 @@
         input[type="text"]::placeholder { color: var(--text-muted); }
     </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Verktyget kräver JavaScript. Aktivera i webbläsarens inställningar och ladda om sidan.</div></noscript>
@@ -100,7 +102,7 @@
         <div id="hardenBanner" style="margin-bottom:12px"></div>
 
         <div class="status-box">
-            <div class="info-text">Datum (ÅÅMMDD)</div>
+            <label for="dispDatum">Datum (ÅÅMMDD)</label>
             <div class="input-row">
                 <input type="text" id="dispDatum" placeholder="Ex: 260329" inputmode="numeric" maxlength="6" autocomplete="off">
                 <button class="btn btn-sm btn-time" onclick="setNu()">Nu</button>
@@ -108,7 +110,7 @@
         </div>
 
         <div class="status-box">
-            <div class="info-text">Plats / koordinater</div>
+            <label for="ortInput">Plats / koordinater</label>
             <div class="input-row">
                 <input type="text" id="ortInput" placeholder="Stockholm, Sverige" autocomplete="off">
             </div>

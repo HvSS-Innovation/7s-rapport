@@ -59,23 +59,22 @@
         .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 10px 0; min-height: 48px; -webkit-tap-highlight-color: transparent; }
         .back-link:hover { color: var(--accent-hover); }
         .back-link::before { content: '←'; font-size: 1.1rem; }
-        h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-top: 6px; }
-        .subtitle { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.04em; margin-top: 4px; }
+        h1 { font-size:1.4rem; font-weight: 700; color:var(--text-primary); margin-top: 6px; }
+        .subtitle { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
         .tab-nav { display: flex; gap: 4px; margin-top: 16px; margin-bottom: 4px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+        .tab-link { flex: 1; text-align: center; padding: 9px 2px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
         .tab-link:hover { background: var(--bg-card); color: var(--text-secondary); }
         .tab-link.active { background: var(--accent-dim); color: var(--accent); }
         .tab-nav-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; margin-bottom: 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; }
-        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; letter-spacing: 0.05em; }
+        .tab-nav-sub .tab-link { font-size: 0.75rem; padding: 9px 2px; }
 
         section.info-card {
             background: var(--bg-card); border: 1px solid var(--border);
             border-radius: var(--radius); padding: 18px 18px 22px; margin-bottom: 14px;
         }
         section.info-card h2 {
-            color: var(--accent); font-size: 1.05rem; font-weight: 700;
-            letter-spacing: 0.04em; margin-bottom: 6px;
+            color: var(--accent); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;
         }
         section.info-card h2 .num {
             display: inline-block; min-width: 28px;
@@ -87,7 +86,7 @@
         section.info-card ul { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-top: 8px; padding-left: 20px; }
         section.info-card ul li { margin-bottom: 4px; }
         section.info-card .note {
-            background: var(--bg-input); border-left: 3px solid var(--accent);
+            background: var(--bg-input);
             border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 12px;
             font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55;
         }
@@ -127,7 +126,7 @@
         .badge-sample {
             display: inline-flex; align-items: center; gap: 8px;
             border-radius: 999px; padding: 4px 12px;
-            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+            font-size: 0.78rem; font-weight: 700;
             margin-bottom: 10px;
         }
         .badge-sample.ok { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent); }
@@ -156,8 +155,7 @@
         .officiell-sample {
             display: inline-block; background: var(--accent-dim); color: var(--accent);
             border: 1px solid var(--accent); border-radius: var(--radius-sm);
-            padding: 3px 8px; font-size: 0.7rem; font-weight: 700;
-            letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 8px; font-size:0.8125rem; font-weight: 700;
         }
 
         footer { text-align: center; padding: 24px 0 12px; color: var(--text-muted); font-size: 0.72rem; line-height: 1.6; }
@@ -188,8 +186,7 @@
             margin-bottom: 14px;
         }
         .hero-intro h2 {
-            color: var(--accent); font-size: 1rem; font-weight: 700;
-            letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px;
+            color:var(--text-primary); font-size:1rem; font-weight: 700; margin-bottom: 6px;
         }
         .hero-intro p {
             color: var(--text-secondary); font-size: 0.9rem;
@@ -207,7 +204,7 @@
             background: var(--bg-card); border: 1px solid var(--accent);
             color: var(--accent); text-decoration: none;
             border-radius: var(--radius-sm); padding: 12px 8px;
-            font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em;
+            font-size: 0.88rem; font-weight: 700;
             text-align: center; min-height: 48px; gap: 6px;
             transition: background 0.15s, color 0.15s;
             -webkit-tap-highlight-color: transparent;
@@ -222,7 +219,6 @@
         }
         .quickstart-step {
             background: var(--bg-input); border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
             border-radius: var(--radius-sm);
             padding: 14px 16px 16px; margin-bottom: 14px;
         }
@@ -253,8 +249,7 @@
             margin: 12px 0 4px;
         }
         .ui-mock-label {
-            display: block; font-size: 0.65rem; color: var(--text-muted);
-            letter-spacing: 0.08em; text-transform: uppercase;
+            display: block; font-size:0.8125rem; color: var(--text-muted);
             margin-bottom: 8px; font-weight: 700;
         }
         .ui-mock-label a, .note a { color: var(--accent); }
@@ -283,19 +278,17 @@
             padding: 8px 10px;
             background: var(--bg-card); border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            border-left: 3px solid var(--accent);
             font-size: 0.82rem;
         }
         .ui-mock-frame .mock-pass-row .pass-datum { color: var(--text-muted); font-family: 'Courier New', monospace; font-size: 0.78rem; white-space: nowrap; }
         .ui-mock-frame .mock-pass-row .pass-resultat { color: var(--text-primary); font-family: 'Courier New', monospace; }
-        .ui-mock-frame .mock-pass-row .pass-status { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; padding: 2px 8px; border-radius: var(--radius-sm); white-space: nowrap; background: var(--accent-dim); color: var(--accent); }
+        .ui-mock-frame .mock-pass-row .pass-status { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-sm); white-space: nowrap; background: var(--accent-dim); color: var(--accent); }
         .ui-mock-frame .mock-pass-row .pass-row-sig { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-top: 4px; flex-wrap: wrap; margin: 0; }
         .ui-mock-frame .mock-sig-badge {
             display: inline-flex; align-items: center; gap: 6px;
             background: var(--accent-dim); color: var(--accent);
             border: 1px solid var(--accent); border-radius: 999px;
-            padding: 3px 10px; font-size: 0.72rem; font-weight: 700;
-            letter-spacing: 0.04em; line-height: 1.4;
+            padding: 3px 10px; font-size: 0.72rem; font-weight: 700; line-height: 1.4;
         }
         .ui-mock-frame .mock-sig-badge .mock-sig-fp {
             font-family: 'Courier New', monospace; color: var(--text-secondary);
@@ -308,8 +301,7 @@
             border-radius: var(--radius); padding: 14px 16px;
         }
         .ui-mock-frame label {
-            font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em;
-            text-transform: uppercase; color: var(--text-secondary);
+            font-weight: 600; font-size:0.82rem; color: var(--text-secondary);
             display: block; margin-bottom: 6px;
         }
         .ui-mock-frame .field-hint {
@@ -326,7 +318,7 @@
             display: inline-flex; align-items: center; justify-content: center;
             min-height: 48px; padding: 12px 20px; border: none;
             border-radius: var(--radius); font-family: inherit;
-            font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em;
+            font-size: 0.95rem; font-weight: 600;
             cursor: default; -webkit-tap-highlight-color: transparent;
         }
         .ui-mock-frame .btn-primary { width: 100%; background: var(--accent); color: #fff; margin-top: 8px; font-size: 1rem; }
@@ -357,8 +349,7 @@
             margin-top: 4px; word-break: break-all;
         }
         .ui-mock-frame .sig-meta {
-            font-size: 0.7rem; color: var(--text-muted);
-            letter-spacing: 0.04em; text-transform: uppercase; margin-top: 6px;
+            font-size:0.8125rem; color: var(--text-muted); margin-top: 6px;
         }
         .ui-mock-frame .sig-empty {
             color: var(--text-muted); font-size: 0.82rem;
@@ -370,8 +361,7 @@
             border-radius: var(--radius); padding: 12px 14px;
         }
         .ui-mock-frame .settings-card-title {
-            font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
-            letter-spacing: 0.06em; text-transform: uppercase;
+            font-size:0.8125rem; font-weight: 700; color:var(--text-primary);
             display: flex; align-items: center; justify-content: space-between;
         }
         .ui-mock-frame .settings-card-title::after {
@@ -385,8 +375,7 @@
             border-radius: var(--radius-sm);
         }
         .ui-mock-frame .pass-form-title {
-            font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
-            letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
+            font-size:0.8125rem; font-weight: 700; color:var(--text-primary); margin-bottom: 10px;
         }
         .ui-mock-frame .pass-form-row {
             display: grid; grid-template-columns: 1fr 1fr;
@@ -409,8 +398,7 @@
             text-align: center; padding: 8px 4px;
         }
         .channel-mock .channel-mock-label {
-            font-size: 0.78rem; color: var(--text-muted);
-            letter-spacing: 0.05em; text-transform: uppercase;
+            font-size:0.8125rem; color: var(--text-muted);
             margin-bottom: 8px;
         }
         .channel-mock .channel-mock-quote {
@@ -430,7 +418,6 @@
         .deep-dive > summary {
             cursor: pointer; padding: 16px 18px;
             font-size: 0.95rem; font-weight: 700; color: var(--accent);
-            letter-spacing: 0.04em;
             list-style: none; display: flex;
             align-items: center; justify-content: space-between;
             -webkit-tap-highlight-color: transparent;
@@ -456,6 +443,7 @@
         }
     </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Verktyget kräver JavaScript. Aktivera i webbläsarens inställningar och ladda om sidan.</div></noscript>
@@ -469,7 +457,7 @@
 <div class="container">
 
     <header>
-        <a href="skyttebok.html" class="back-link">SKYTTEBOK</a>
+        <a href="skyttebok.html" class="back-link">Skyttebok</a>
         <h1>Hur fungerar instruktörssignaturer?</h1>
         <p class="subtitle">Snabbstart med konkreta steg. Fördjupning längst ner.</p>
     </header>
@@ -481,8 +469,8 @@
             <h2>Vilken är din roll?</h2>
             <p>SKYTTEBOK fungerar lite olika beroende på om du är soldaten som loggar pass eller instruktören som signerar dem. Välj din snabbstart nedan — fem-sex konkreta steg, sen är du igång.</p>
             <div class="role-tabs">
-                <a href="#soldat-snabbstart"><span class="role-arrow">📱</span> Jag är soldat</a>
-                <a href="#instruktor-snabbstart"><span class="role-arrow">💻</span> Jag är instruktör</a>
+                <a href="#soldat-snabbstart">Jag är soldat</a>
+                <a href="#instruktor-snabbstart">Jag är instruktör</a>
             </div>
         </section>
 
@@ -498,7 +486,7 @@
                     <h3><span class="step-num">1</span>Skriv in ditt visningsnamn</h3>
                     <p class="step-why"><strong>Varför:</strong> namnet visas på dina pass och i exportfiler så instruktören vet vems pass som ska signeras. Frivilligt — du kan hoppa över det.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 <a href="skyttebok.html#namn">Inställningar → Visningsnamn</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#namn">Inställningar → Visningsnamn</a></span>
                         <div class="form-group">
                             <label>Visningsnamn</label>
                             <div class="sig-name-input-row">
@@ -508,7 +496,7 @@
                             <p class="field-hint">Frivilligt. Visas på dina exporterade pass.</p>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Skriv namnet i fältet och tryck <strong>Spara</strong>.</p>
+                    <p class="ui-mock-caption">Skriv namnet i fältet och tryck <strong>Spara</strong>.</p>
                 </li>
 
                 <!-- Soldat steg 2 -->
@@ -516,7 +504,7 @@
                     <h3><span class="step-num">2</span>Importera instruktörens publika nyckel</h3>
                     <p class="step-why"><strong>Varför:</strong> appen behöver instruktörens publika nyckel för att kunna verifiera de signaturer du tar emot. Be instruktören om en QR-kod att scanna eller en fil att importera.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="settings-card">
                             <div class="settings-card-title">Instruktörssignatur</div>
                             <div class="settings-body">
@@ -528,7 +516,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Tryck <strong>Importera fil…</strong> om du fick en fil — eller <strong>Scanna QR</strong> om instruktören visar en QR-kod på sin skärm.</p>
+                    <p class="ui-mock-caption">Tryck <strong>Importera fil…</strong> om du fick en fil — eller <strong>Scanna QR</strong> om instruktören visar en QR-kod på sin skärm.</p>
                 </li>
 
                 <!-- Soldat steg 3 -->
@@ -536,7 +524,7 @@
                     <h3><span class="step-num">3</span>Logga dina pass som vanligt</h3>
                     <p class="step-why"><strong>Varför:</strong> ingenting förändras i hur du loggar pass. Tryck dig till rätt övning, fyll i resultat och status. Appen samlar dem tills du vill begära signatur.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 <a href="skyttebok.html">Övning → Lägg till pass</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html">Övning → Lägg till pass</a></span>
                         <div class="pass-form">
                             <div class="pass-form-title">Lägg till pass</div>
                             <div class="pass-form-row">
@@ -551,12 +539,12 @@
                             </div>
                             <label>Status</label>
                             <div class="chip-group">
-                                <span class="chip is-active godkand ui-mock-target">GODKÄND</span>
-                                <span class="chip">UNDERKÄND</span>
+                                <span class="chip is-active godkand ui-mock-target">Godkänd</span>
+                                <span class="chip">Underkänd</span>
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Markera <strong>GODKÄND</strong> eller <strong>UNDERKÄND</strong> och spara passet.</p>
+                    <p class="ui-mock-caption">Markera <strong>Godkänd</strong> eller <strong>Underkänd</strong> och spara passet.</p>
                 </li>
 
                 <!-- Soldat steg 4 -->
@@ -564,7 +552,7 @@
                     <h3><span class="step-num">4</span>Begär signatur när du har pass att signera</h3>
                     <p class="step-why"><strong>Varför:</strong> appen samlar ihop alla osignerade pass och säkerhetsprov i en begäran-fil eller QR-kod som du sedan delar med instruktören. Du väljer kanal — Signal, AirDrop, USB, fysisk QR — inget skickas över internet automatiskt.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-self-card">
                             <div class="sig-self-name">3 osignerade pass</div>
                             <div class="sig-meta">+ 1 säkerhetsprov BAS</div>
@@ -573,7 +561,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Tryck <strong>Begär signatur</strong>. Välj sedan att <em>spara filen</em> eller <em>visa QR-koden</em> — och skicka det till instruktören.</p>
+                    <p class="ui-mock-caption">Tryck <strong>Begär signatur</strong>. Välj sedan att <em>spara filen</em> eller <em>visa QR-koden</em> — och skicka det till instruktören.</p>
                 </li>
 
                 <!-- Soldat steg 5 -->
@@ -581,7 +569,7 @@
                     <h3><span class="step-num">5</span>Importera signatur-svaret</h3>
                     <p class="step-why"><strong>Varför:</strong> när instruktören har signerat skickar de tillbaka en svarsfil eller QR-kod. Importera den så blir badges på dina pass gröna — då är de officiellt godkända.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📱 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-actions-row">
                             <button type="button" class="btn btn-secondary btn-sm ui-mock-target">Importera signatur-svar</button>
                             <button type="button" class="btn btn-secondary btn-sm">Scanna QR-svar</button>
@@ -597,7 +585,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 När du har importerat svaret blir badges <strong>gröna</strong> automatiskt. Klart!</p>
+                    <p class="ui-mock-caption">När du har importerat svaret blir badges <strong>gröna</strong> automatiskt. Klart!</p>
                 </li>
 
             </ol>
@@ -619,7 +607,7 @@
                     <h3><span class="step-num">1</span>Generera ditt nyckelpar</h3>
                     <p class="step-why"><strong>Varför:</strong> nyckelparet är din digitala underskrift. Den privata nyckeln stannar på din enhet och används för att signera; den publika delar du med soldater så de kan verifiera signaturen. Görs en gång — på en enda enhet.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="settings-card">
                             <div class="settings-card-title">Instruktörssignatur</div>
                             <div class="settings-body">
@@ -628,7 +616,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Tryck <strong>Generera nyckelpar</strong>. Du behöver bara göra detta en gång.</p>
+                    <p class="ui-mock-caption">Tryck <strong>Generera nyckelpar</strong>. Du behöver bara göra detta en gång.</p>
                 </li>
 
                 <!-- Instruktör steg 2 -->
@@ -636,7 +624,7 @@
                     <h3><span class="step-num">2</span>Skriv in ditt visningsnamn</h3>
                     <p class="step-why"><strong>Varför:</strong> namnet följer med varje signatur så soldaten ser vem som signerade. Använd ditt riktiga namn eller tjänsteställning — t.ex. "Furir AQ".</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="form-group">
                             <label>Mitt namn</label>
                             <div class="sig-name-input-row">
@@ -645,7 +633,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Skriv namnet och tryck <strong>Spara</strong>.</p>
+                    <p class="ui-mock-caption">Skriv namnet och tryck <strong>Spara</strong>.</p>
                 </li>
 
                 <!-- Instruktör steg 3 -->
@@ -653,7 +641,7 @@
                     <h3><span class="step-num">3</span>Dela din publika nyckel med soldaterna</h3>
                     <p class="step-why"><strong>Varför:</strong> soldaterna behöver din publika nyckel för att kunna verifiera dina signaturer. Visa QR-koden så de kan scanna direkt på plats — eller exportera filen och skicka via Signal, AirDrop eller USB.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 Min nyckel (efter generering)</span>
+                        <span class="ui-mock-label">Min nyckel (efter generering)</span>
                         <div class="sig-self-card">
                             <div class="sig-self-name">Furir AQ</div>
                             <div class="sig-fingerprint">7c39 0f1a 9b4d 2e88<br>3a51 c0d2 4e9b 88f4</div>
@@ -664,7 +652,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Välj <strong>Visa QR</strong> om soldaten är på plats — annars <strong>Exportera fil</strong> och skicka via en kanal soldaten litar på.</p>
+                    <p class="ui-mock-caption">Välj <strong>Visa QR</strong> om soldaten är på plats — annars <strong>Exportera fil</strong> och skicka via en kanal soldaten litar på.</p>
                 </li>
 
                 <!-- Instruktör steg 4 -->
@@ -672,14 +660,14 @@
                     <h3><span class="step-num">4</span>Verifiera fingerprintet via separat kanal</h3>
                     <p class="step-why"><strong>Varför:</strong> en kapad e-post kan byta ut både nyckeln och fingerprintet i samma mejl. Verifiera därför fingerprintet i en separat kanal — telefonsamtal, fysiskt möte eller Signal — så soldaten vet att nyckeln verkligen är din.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">📞 Telefon, möte eller Signal</span>
+                        <span class="ui-mock-label">Telefon, möte eller Signal</span>
                         <div class="channel-mock">
                             <div class="channel-mock-label">Läs upp för soldaten:</div>
                             <div class="fp-sample">7c39 0f1a 9b4d 2e88<br>3a51 c0d2 4e9b 88f4</div>
                             <div class="channel-mock-quote">"Stämmer det med fingerprintet du ser i appen?"</div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Soldaten bekräftar muntligt — sedan litar deras app på din nyckel framöver. Görs en gång per soldat.</p>
+                    <p class="ui-mock-caption">Soldaten bekräftar muntligt — sedan litar deras app på din nyckel framöver. Görs en gång per soldat.</p>
                 </li>
 
                 <!-- Instruktör steg 5 -->
@@ -687,13 +675,13 @@
                     <h3><span class="step-num">5</span>Signera mottagna begäran</h3>
                     <p class="step-why"><strong>Varför:</strong> när en soldat skickar en begäran-fil eller QR-kod öppnar du den i appen, granskar pass-data och signerar med din privata nyckel.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 <a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
+                        <span class="ui-mock-label"><a href="skyttebok.html#signatur">Inställningar → Instruktörssignatur</a></span>
                         <div class="sig-actions-row">
                             <button type="button" class="btn btn-primary btn-sm ui-mock-target">Signera mottagen begäran</button>
                             <button type="button" class="btn btn-secondary btn-sm">Scanna QR-begäran</button>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Välj <strong>Signera mottagen begäran</strong> och peka ut filen — eller <strong>Scanna QR-begäran</strong>. Granska pass innan du bekräftar signeringen.</p>
+                    <p class="ui-mock-caption">Välj <strong>Signera mottagen begäran</strong> och peka ut filen — eller <strong>Scanna QR-begäran</strong>. Granska pass innan du bekräftar signeringen.</p>
                 </li>
 
                 <!-- Instruktör steg 6 -->
@@ -701,7 +689,7 @@
                     <h3><span class="step-num">6</span>Skicka tillbaka signatur-svaret</h3>
                     <p class="step-why"><strong>Varför:</strong> efter signering genererar appen ett svar som soldaten ska importera. Visa QR-koden om soldaten är på plats — eller spara svarsfilen och skicka tillbaka.</p>
                     <div class="ui-mock-frame">
-                        <span class="ui-mock-label">💻 Signatur-svar (efter signering)</span>
+                        <span class="ui-mock-label">Signatur-svar (efter signering)</span>
                         <div class="sig-self-card">
                             <div class="sig-self-name">Signatur klar — 3 pass + 1 säkerhetsprov</div>
                             <div class="sig-meta">FÖR SOLDAT 1234</div>
@@ -711,7 +699,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="ui-mock-caption">👆 Soldaten importerar svaret — då blir deras badges <strong>gröna</strong>. Klart!</p>
+                    <p class="ui-mock-caption">Soldaten importerar svaret — då blir deras badges <strong>gröna</strong>. Klart!</p>
                 </li>
 
             </ol>
@@ -855,8 +843,8 @@
 
                     <svg class="info-figure" viewBox="0 0 720 360" role="img" aria-label="Cross-device-flöde: soldat exporterar begäran, instruktör signerar, soldat importerar svaret">
                         <!-- Aktör-rubriker -->
-                        <text class="fig-actor" x="120" y="28">SOLDAT 📱</text>
-                        <text class="fig-actor" x="600" y="28">INSTRUKTÖR 💻</text>
+                        <text class="fig-actor" x="120" y="28">Soldat</text>
+                        <text class="fig-actor" x="600" y="28">Instruktör</text>
 
                         <!-- Vertikala "swimlane"-ramar -->
                         <rect x="20" y="40" width="200" height="300" rx="8" class="fig-box-fill" opacity="0.5"/>
@@ -874,7 +862,7 @@
                         <!-- Pil 1 → 2 (höger) -->
                         <path d="M 200 90 L 510 90" class="fig-arrow"/>
                         <polygon points="510,90 502,85 502,95" class="fig-arrow-head"/>
-                        <text class="fig-sub" x="355" y="80">📨 fil eller 🔳 QR-kod</text>
+                        <text class="fig-sub" x="355" y="80">fil eller QR-kod</text>
 
                         <!-- Steg 2: Instruktör signerar -->
                         <rect x="520" y="60" width="160" height="100" rx="6" class="fig-box-fill"/>
@@ -895,7 +883,7 @@
                         <!-- Pil 3 → 4 (vänster) -->
                         <path d="M 520 270 L 210 270" class="fig-arrow"/>
                         <polygon points="210,270 218,265 218,275" class="fig-arrow-head"/>
-                        <text class="fig-sub" x="365" y="260">📨 fil eller 🔳 QR-kod</text>
+                        <text class="fig-sub" x="365" y="260">fil eller QR-kod</text>
 
                         <!-- Steg 4: Soldat importerar -->
                         <rect x="40" y="240" width="160" height="80" rx="6" class="fig-box-fill"/>
@@ -955,16 +943,16 @@
 
                 <!-- 6. Officiellt godkänd -->
                 <section class="info-card">
-                    <h2><span class="num">6</span>OFFICIELLT GODKÄND vs vanligt GODKÄND</h2>
+                    <h2><span class="num">6</span>Officiellt godkänd eller godkänd</h2>
                     <p>Säkerhetsprov BAS visar två tillstånd:</p>
 
                     <ul>
-                        <li><strong>GODKÄND</strong> — du har själv loggat resultatet i appen. Det räknas inom enheten men har inget kryptografiskt skydd.</li>
-                        <li><strong>OFFICIELLT GODKÄND</strong> — en betrodd instruktörs signatur är fäst på provet, signaturen verifieras lokalt och nyckeln är importerad eller del av en roster.</li>
+                        <li><strong>Godkänd</strong> — du har själv loggat resultatet i appen. Det räknas inom enheten men har inget kryptografiskt skydd.</li>
+                        <li><strong>Officiellt godkänd</strong> — en betrodd instruktörs signatur är fäst på provet, signaturen verifieras lokalt och nyckeln är importerad eller del av en roster.</li>
                     </ul>
 
                     <div class="note">
-                        <strong>Praktisk skillnad:</strong> ett OFFICIELLT GODKÄND prov är beviset på att instruktören sett resultatet och signerat under det. Det går inte att backdata eller manipulera utan att signaturen blir röd (trasig).
+                        <strong>Praktisk skillnad:</strong> ett officiellt godkänt prov är beviset på att instruktören sett resultatet och signerat under det. Det går inte att backdata eller manipulera utan att signaturen blir röd (trasig).
                     </div>
                 </section>
 

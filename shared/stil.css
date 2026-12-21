@@ -71,6 +71,47 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .chip:active { transform: scale(0.98); }
 .chip-group, .symbol-format-group { gap: 8px; }
 
+/* ── Gemensamma rubriker och delar på rapportsidorna ── */
+.section-title, .result-header, .map-modal-title { font-size: 1rem; line-height: 1.35; font-weight: 600; color: var(--text-primary); }
+.result-header { font-size: 1.0625rem; }
+.sub-label { font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--text-secondary); }
+.field-clear { font-size: 0.8125rem; font-weight: 500; }
+.btn-copy { background: var(--accent); color: var(--on-accent); }
+.btn-copy:hover { background: var(--accent-hover); }
+.btn-tak { color: var(--text-primary); border-color: var(--border); }
+.btn-danger { background: none; color: var(--danger-text); border: 1px solid var(--border); }
+.btn-danger:hover { background: var(--accent-dim); border-color: var(--danger-text); }
+
+.section-subtitle { font-size: 0.8125rem; line-height: 1.4; margin-top: 2px; color: var(--text-muted); }
+/* Kryssrutor med text i <label>: hela raden går att trycka på. */
+label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0; font-weight: 500; }
+label:has(> input[type="checkbox"]) + br { display: none; }
+input[type="checkbox"] { accent-color: var(--accent); }
+/* Grön text på grön platta behöver den ljusare gröna för 4,5:1 i mörkt läge. */
+.btn-add { background: var(--accent-dim); }
+html:not([data-theme="light"]) { --btn-fg-active: var(--accent-hover); --suit-4: #ff7b73; }
+html:not([data-theme="light"]) :is(.section-letter, .step-letter, .btn-add, .xfer-strikt, .tab-btn.active, .btn-ghost, .steg-nav button.aktiv, .beta, .wiz-pill.is-current, .ui-mock-frame .mock-sig-badge, .ui-mock-frame .pass-status, .ui-mock-frame .chip.godkand) { color: var(--accent-hover); }
+html[data-theme="light"] .march-letter { color: #fff; }
+html[data-theme="light"] .prog-avvik { color: #9a5c00; }
+.v-larm { color: var(--danger-text); }
+.lyr-count, .op-tabell th { color: var(--text-secondary); }
+.sk-tut-next, .sk-tut-finish, .ui-mock-frame .btn-primary, .quickstart-step h3 .step-num { color: var(--on-accent); }
+
+/* Tillbakalänk ovanför rubriken: fri från menyknappen, rubriken vänsterställd. */
+header > .back-link { margin-left: 48px; }
+header:has(> .back-link) :is(h1, p) { padding: 0; text-wrap: wrap; }
+.btn-accent { color: var(--on-accent); }
+
+/* ── Kort, prov och uppslag (FG, APP-6, Ra 763 m.fl.) ── */
+.mode-btn { font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); }
+.mode-btn.active { color: var(--text-primary); }
+.start-card h2 { font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); }
+.start-card p { font-size: 0.875rem; color: var(--text-secondary); }
+.fc-done-head { color: var(--text-primary); font-weight: 600; }
+.fc-prog-cat { color: var(--text-secondary); font-weight: 500; }
+.fc-btn, .start-btn { font-weight: 600; }
+.ref-cat { color: var(--text-primary); font-size: 0.875rem; border-left: 0; border-radius: var(--radius-sm); }
+
 /* ── Fokus ── synlig ring för tangentbord, aldrig bara en kantfärg. */
 :is(a, button, input, textarea, select, summary, [tabindex="0"]):focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;

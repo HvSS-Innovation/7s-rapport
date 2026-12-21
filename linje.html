@@ -36,12 +36,12 @@
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; }
   .container { max-width:760px; margin:0 auto; }
   header { text-align:center; padding:20px 0 16px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--text-muted); margin-top:6px; opacity:0.85; line-height:1.5; max-width:460px; margin:6px auto 0; }
 
   .tab-nav { display:flex; gap:4px; margin-bottom:4px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; }
+  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; }
   .tab-link:hover { background:var(--bg-card); color:var(--text-secondary); }
   .tab-link.active { background:var(--accent-dim); color:var(--accent); }
   .tab-nav-sub { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; margin-bottom:16px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
@@ -52,8 +52,8 @@
 
   /* Sektioner & rubriker */
   .section { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; }
-  .section h2 { font-size:0.9rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
-  .section h2 .lead { font-size:0.7rem; color:var(--text-muted); letter-spacing:0.04em; text-transform:none; font-weight:500; opacity:0.85; }
+  .section h2 { font-size:0.9rem; color:var(--text-primary); font-weight:700; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+  .section h2 .lead { font-size:0.7rem; color:var(--text-muted); text-transform:none; font-weight:500; opacity:0.85; }
 
   /* Avstånd-lista */
   .kv-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
@@ -65,7 +65,7 @@
   /* Tabeller */
   .table-wrap { background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; margin-top:8px; }
   table { width:100%; border-collapse:collapse; font-size:0.86rem; }
-  thead th { background:var(--bg-secondary); padding:8px 10px; text-align:left; font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700; }
+  thead th { background:var(--bg-secondary); padding:8px 10px; text-align:left; font-size:0.8125rem; color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700; }
   thead th.num { text-align:right; }
   tbody td { padding:8px 10px; vertical-align:top; border-bottom:1px solid var(--border); color:var(--text-primary); line-height:1.5; }
   tbody td.num { text-align:right; color:var(--accent); font-weight:700; font-family:ui-monospace,monospace; white-space:nowrap; }
@@ -97,7 +97,7 @@
 
   /* Utrustnings-checklist */
   .progress-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .progress-label { font-size:0.78rem; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; font-weight:600; }
+  .progress-label { font-size:0.8125rem; color:var(--text-muted); font-weight:600; }
   .progress-num { font-size:0.78rem; color:var(--text-secondary); font-family:ui-monospace,monospace; }
   .progress-bar { background:var(--bg-secondary); border:1px solid var(--border); border-radius:20px; height:8px; overflow:hidden; margin-bottom:14px; }
   .progress-fill { background:var(--accent); height:100%; transition:width 0.2s; }
@@ -108,12 +108,12 @@
   .item.done .checkbox { background:var(--accent); border-color:var(--accent); }
   .checkbox::after { content:''; width:6px; height:11px; border-right:2.5px solid #0d1f0d; border-bottom:2.5px solid #0d1f0d; transform:rotate(45deg) translate(-1px,-1px); opacity:0; transition:opacity 0.15s; }
   .item.done .checkbox::after { opacity:1; }
-  .item-title { flex:1; min-width:0; font-size:0.92rem; color:var(--text-primary); letter-spacing:0.02em; }
+  .item-title { flex:1; min-width:0; font-size:0.92rem; color:var(--text-primary); }
   .item.done .item-title { text-decoration:line-through; text-decoration-color:var(--text-muted); }
   .item-qty { font-size:0.78rem; color:var(--text-muted); font-family:ui-monospace,monospace; flex-shrink:0; }
 
   .actions { display:flex; gap:8px; margin-top:10px; }
-  .btn { flex:1; padding:12px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.88rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; min-height:44px; }
+  .btn { flex:1; padding:12px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.88rem; font-weight:600; cursor:pointer; min-height:44px; }
   .btn:hover { background:var(--bg-secondary); border-color:var(--border-focus); }
   .btn-danger { color:var(--danger); }
   .btn-danger:hover { border-color:var(--danger); }
@@ -123,7 +123,7 @@
   .dumpil-row { display:flex; gap:12px; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); align-items:flex-start; }
   .dumpil-letter { color:var(--accent); font-weight:700; font-size:1.2rem; min-width:30px; flex-shrink:0; font-family:ui-monospace,monospace; }
   .dumpil-body { flex:1; min-width:0; }
-  .dumpil-name { font-weight:700; color:var(--text-primary); font-size:0.92rem; letter-spacing:0.04em; text-transform:uppercase; }
+  .dumpil-name { font-weight:700; color:var(--text-primary); font-size:0.92rem; }
   .dumpil-desc { color:var(--text-secondary); font-size:0.85rem; line-height:1.5; margin-top:3px; }
   .dumpil-desc ul { margin-top:6px; padding-left:18px; }
   .dumpil-desc li { margin-bottom:2px; }
@@ -132,6 +132,7 @@
 
   /* Print */
   @media print {
+    html:root { --text-primary:#000; --text-secondary:#333; --text-muted:#555; }
     body { background:#fff; color:#000; padding:0; font-size:10pt; }
     .tab-nav, .tab-nav-sub, .back-link, .actions, header .disclaimer, .hint { display:none; }
     .section { background:#fff; border:1px solid #000; break-inside:avoid; }
@@ -142,6 +143,7 @@
   }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px;text-align:center">JavaScript krävs.</div></noscript>
@@ -166,7 +168,7 @@
       <div class="kv-row"><span class="k">Max nedhäng mellan stödpunkter</span><span class="v">1 m</span></div>
     </div>
 
-    <div style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin-top:14px;margin-bottom:6px">Linje parallellt med</div>
+    <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;margin-top:16px;margin-bottom:6px">Linje parallellt med</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -180,7 +182,7 @@
       </table>
     </div>
 
-    <div style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin-top:14px;margin-bottom:6px">Linje korsar / går till</div>
+    <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;margin-top:16px;margin-bottom:6px">Linje korsar / går till</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -195,7 +197,7 @@
       </table>
     </div>
 
-    <div style="font-size:0.78rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin-top:14px;margin-bottom:6px">Linjebyggnadspatrull — 2–4 soldater</div>
+    <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;margin-top:16px;margin-bottom:6px">Linjebyggnadspatrull — 2–4 soldater</div>
     <div class="role-list">
       <div class="role-item"><span class="role-num">1.</span><div class="role-body"><div class="role-name">Patrullchef</div><div class="role-desc">Rekognoserar och leder linjebyggnad. Provar och skarvar förbindelsen.</div></div></div>
       <div class="role-item"><span class="role-num">2.</span><div class="role-body"><div class="role-name">Utrullare</div><div class="role-desc">Bär kabelmesen och rullar ut kabeln. Kan kombineras med patrullchef.</div></div></div>

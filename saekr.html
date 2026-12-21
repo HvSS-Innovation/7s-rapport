@@ -35,11 +35,11 @@
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; }
   .container { max-width:680px; margin:0 auto; }
   header { text-align:center; padding:20px 0 16px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--text-muted); margin-top:6px; opacity:0.85; line-height:1.5; max-width:420px; margin:6px auto 0; }
   .tab-nav { display:flex; gap:4px; margin-bottom:4px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; }
+  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; }
   .tab-link:hover { background:var(--bg-card); color:var(--text-secondary); }
   .tab-link.active { background:var(--accent-dim); color:var(--accent); }
   .tab-nav-sub { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; margin-bottom:16px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
@@ -50,7 +50,7 @@
   .progress-bar { background:var(--bg-secondary); border:1px solid var(--border); border-radius:20px; height:8px; overflow:hidden; margin-bottom:14px; }
   .progress-fill { background:var(--accent); height:100%; transition:width 0.2s; }
   .progress-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .progress-label { font-size:0.78rem; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; font-weight:600; }
+  .progress-label { font-size:0.8125rem; color:var(--text-muted); font-weight:600; }
   .progress-num { font-size:0.78rem; color:var(--text-secondary); font-family:ui-monospace,monospace; }
 
   .item { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:8px; transition:opacity 0.15s,border-color 0.15s; cursor:pointer; user-select:none; }
@@ -61,32 +61,33 @@
   .checkbox::after { content:''; width:6px; height:11px; border-right:2.5px solid #0d1f0d; border-bottom:2.5px solid #0d1f0d; transform:rotate(45deg) translate(-1px,-1px); opacity:0; transition:opacity 0.15s; }
   .item.done .checkbox::after { opacity:1; }
   .item-body { flex:1; min-width:0; }
-  .item-title { font-size:0.95rem; font-weight:700; color:var(--text-primary); letter-spacing:0.03em; margin-bottom:4px; }
+  .item-title { font-size:0.95rem; font-weight:700; color:var(--text-primary); margin-bottom:4px; }
   .item.done .item-title { text-decoration:line-through; text-decoration-color:var(--text-muted); }
   .item-desc { font-size:0.83rem; color:var(--text-secondary); line-height:1.55; }
   .item.done .item-desc { color:var(--text-muted); }
 
   .done-banner { background:var(--accent-dim); border:1px solid var(--accent); border-radius:var(--radius); padding:18px 16px; margin-bottom:14px; text-align:center; }
-  .done-banner-title { font-size:1.05rem; font-weight:700; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px; }
+  .done-banner-title { font-size:1.05rem; font-weight:700; color:var(--text-primary); margin-bottom:6px; }
   .done-banner-time { font-size:0.9rem; color:var(--text-secondary); font-family:ui-monospace,monospace; }
 
   .actions { display:flex; gap:8px; margin-top:14px; }
-  .btn { flex:1; padding:13px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.9rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; min-height:48px; }
+  .btn { flex:1; padding:13px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; min-height:48px; }
   .btn:hover { background:var(--bg-secondary); border-color:var(--border-focus); }
   .btn-danger { color:var(--danger); }
   .btn-danger:hover { border-color:var(--danger); }
   .btn-primary { background:var(--accent); color:#0d1f0d; border-color:var(--accent); }
 
-  .intro { background:var(--bg-card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0; padding:14px 16px; margin-bottom:12px; font-size:0.85rem; line-height:1.55; color:var(--text-secondary); }
+  .intro { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; font-size:0.85rem; line-height:1.55; color:var(--text-secondary); }
   .intro strong { color:var(--text-primary); }
 
   .emergency { background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-top:14px; }
-  .emergency h2 { font-size:0.78rem; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; font-weight:600; }
+  .emergency h2 { font-size:0.8125rem; color:var(--text-muted); margin-bottom:10px; font-weight:600; }
   .emergency-row { display:flex; gap:10px; padding:6px 0; align-items:baseline; font-size:0.86rem; line-height:1.5; }
   .emergency-row + .emergency-row { border-top:1px solid var(--border); padding-top:8px; margin-top:4px; }
   .emergency-letter { color:var(--accent); font-weight:700; min-width:60px; flex-shrink:0; }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px;text-align:center">JavaScript krävs.</div></noscript>

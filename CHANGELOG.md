@@ -3,6 +3,16 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.45 — 2026-12-21 — Lugnare utseende på hela sajten
+
+- **Ny gemensam stil i `shared/stil.css`**, som laddas sist på alla publika sidor. Den gäller bara skärm, så utskrifterna följer sidornas egna regler. Rubriker och etiketter står i vanlig skrift i stället för gröna spärrade versaler, varje vy har en grön huvudknapp och resten är neutrala, och "Nollställ" har röd text i stället för röd platta. Förkortningar som FORS och PEDARS är kvar i versaler.
+- **Rättat: Minkarta och Ramsor saknade sina färger i mörkt läge** sedan 2026-05-22 (`53b6da1`), då menybytet tog bort dem ur `:root`. Sidorna visades vita med svag text.
+- **Läsbarhet:** dämpad text, varningar och knappar klarar kontrasten 4,5:1 i mörkt och ljust läge. Inga sidor är bredare än skärmen på 320 px (Översikt, Patientliggare, Ramsor och Skytteboksinfo var det).
+- **Emojier borttagna** ur gränssnittet på Översikt, Skyttebok, Skytteboksinfo, MÅTT, OBO, RASSOIKA och Övningspass, utom i Skytteboksinfons förklarande figurer.
+- **Skytteboken säger "Godkänd"** och "Officiellt godkänd" i vanlig skrift, och infosidan följer med.
+- **Utskrift:** texten i de sju sidornas utskriftslägen är svart eller mörkgrå. Förut skrevs dämpad text ut i ljusgrönt.
+- **Provat** i Chromium på 320 och 390 px, mörkt och ljust: alla sidor utan sidfel, och rapport genererad på alla elva rapportsidorna. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/tak/run.js`, `verktyg/test-skyttebok-sig.js`, `verktyg/test-ovningspass.js` och egress-gaten är gröna. Inte provat på en riktig telefon.
+
 ## v0.3.44 — 2026-12-21 — Härdat-testet går att hitta
 
 - **Om-panelens ruta "I skarpt läge" länkar till Härdat-testet.** Sidan var tidigare inte länkad någonstans på sajten.

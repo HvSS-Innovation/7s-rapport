@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         verHtml = APP_VERSION;
     }
     // Opsec-länk är samma origin; ingen extern fetch.
-    const opsecHtml = ' &middot; <a href="opsec.html" style="color:var(--version-ink,#4a7c4a);text-decoration:underline" title="Rensa all lokal data fran enheten" aria-label="Glom enheten — rensa all lokal data fran denna enhet">Glom enheten</a>';
+    const opsecHtml = ' &middot; <a href="opsec.html" style="color:var(--version-ink,#4a7c4a);text-decoration:underline" title="Rensa all lokal data från enheten" aria-label="Glöm enheten — rensa all lokal data från denna enhet">Glöm enheten</a>';
     el.innerHTML = verHtml + opsecHtml;
     // OPSEC: commit-länken går till GitHub och lämnar enheten. Kontrollen sker
     // vid klicket, inte vid renderingen — härdat kan slås på efter sidladdning.
@@ -60,7 +60,7 @@ function buildSiteMap() {
             '.hv-sitemap{max-width:560px;margin:0 auto 28px;padding:10px 4px 0;' +
             'border-top:1px solid var(--border,#1f331f);font-size:0.7rem;line-height:1.6}' +
             '.hv-sitemap>summary{list-style:none;cursor:pointer;text-align:center;' +
-            'padding:6px 0;letter-spacing:0.1em;text-transform:uppercase;font-size:0.64rem;' +
+            'padding:6px 0;font-size:0.75rem;' +
             'color:var(--text-muted,#5a7a5a);user-select:none}' +
             '.hv-sitemap>summary::-webkit-details-marker{display:none}' +
             '.hv-sitemap[open]>summary{color:var(--text-secondary,#8aaa8a)}' +
@@ -98,7 +98,7 @@ function buildSiteMapGroup(label, links, activeFile) {
 
     const h = document.createElement('div');
     h.textContent = label;
-    h.style.cssText = 'font-size:0.58rem;font-weight:700;letter-spacing:0.12em;color:var(--text-muted,#5a7a5a);opacity:0.7;text-align:center;margin-bottom:4px';
+    h.style.cssText = 'font-size:0.75rem;font-weight:600;color:var(--text-muted,#5a7a5a);text-align:center;margin-bottom:4px';
     sec.appendChild(h);
 
     const row = document.createElement('div');

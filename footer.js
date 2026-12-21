@@ -126,12 +126,12 @@
         aboutBox.style.cssText = 'display:none;text-align:left;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-top:14px;font-size:0.78rem;color:var(--text-secondary);line-height:1.7';
         aboutBox.innerHTML = `
 <div style="background:#2a1a0a;border:1px solid #c8a24e;border-radius:6px;padding:12px 14px;margin-bottom:14px;text-align:center">
-<p style="margin:0 0 2px;font-size:0.85rem;font-weight:800;letter-spacing:0.08em;color:#c8a24e;text-transform:uppercase">LITA ALDRIG BLINT PÅ INNEHÅLLET PÅ 7SRAPPORT.COM</p>
-<p style="margin:0 0 6px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;color:#c8a24e">ELLER PÅ INFORMATIONEN NEDAN</p>
+<p style="margin:0 0 2px;font-size:0.9375rem;font-weight:600;color:#c8a24e">Lita aldrig blint på innehållet på 7srapport.com</p>
+<p style="margin:0 0 6px;font-size:0.8125rem;font-weight:500;color:#c8a24e">eller på informationen nedan</p>
 <p style="margin:0;font-size:0.72rem;color:#a08050">Kör alltid din egen granskade kopia. <a href="https://7srapport.com/#egenKopia" style="color:#c8a24e;font-weight:600" onclick="document.getElementById('egenKopia').scrollIntoView({behavior:'smooth'});return false">Läs hur ↓</a></p>
 </div>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:0 0 10px;letter-spacing:0.06em">OM 7S RAPPORT</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:0 0 10px">Om 7S Rapport</h3>
 <p style="margin:0 0 10px"><strong>Privatutvecklat utbildnings- och minneshjälpverktyg riktat till hemvärnssoldater.</strong> Inte kopplat till eller fastställt av Försvarsmakten. <strong>13 rapport-formulär</strong> plus två kart-verktyg (<a href="minkarta.html" style="color:var(--accent)">MINKARTA</a> för minläggning, <a href="sensorskiss.html" style="color:var(--accent)">SENSORSKISS</a> för bevakningsobjekt) — paketerade som en PWA (Progressive Web App) som fungerar <strong>100% offline</strong> direkt i mobilen.</p>
 
 <p style="margin:0 0 10px"><strong>Funktioner i urval:</strong></p>
@@ -142,11 +142,11 @@
 <li>Ingen data skickas utanför din enhet – allt stannar lokalt i webbläsaren</li>
 </ul>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">MINA DATA & SÄKERHETSKOPIA</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Mina data & säkerhetskopia</h3>
 <p style="margin:0 0 10px">All data ligger på din enhet — aldrig hos oss eller på GitHub. Du kan exportera alla utkast och sparade objekt som en JSON-fil och importera tillbaka senare.</p>
 <p style="margin:0 0 10px"><a href="data.html" style="color:var(--accent)">Mina data & säkerhetskopia →</a> &nbsp;·&nbsp; <a href="opsec.html" style="color:var(--accent)">Glöm allt på enheten →</a></p>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">INTEGRITET & NÄTVERKSANROP</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Integritet & nätverksanrop</h3>
 <p style="margin:0 0 10px">Verktyget skickar <strong>aldrig</strong> dina rapporter, koordinater eller annan data till någon server. All information stannar på din enhet i webbläsarens lokala lagring. Formulären genererar ren text som du själv kopierar och klistrar in där du vill.</p>
 
 <p style="margin:12px 0 6px"><strong style="color:var(--accent)">✅ Offline</strong> – inga externa anrop:</p>
@@ -178,7 +178,7 @@
 <p style="margin:10px 0 0;font-size:0.74rem;color:#c8a24e;line-height:1.5"><strong>Vad Härdat läge INTE kan garantera:</strong> spärren täcker appens egna nätverksanrop. Webbläsaren kontrollerar däremot själv om appen har en ny version, och den kontrollen kan en webbapp inte stänga av inifrån — den passerar utanför appens spärr. En observatör kan därför se att enheten öppnat verktyget, även i Härdat läge. Vill du ha garanterad radiotystnad: <strong>flygplansläge</strong> är det enda som håller.</p>
 </div>
 
-<h3 id="egenKopia" style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">KÖR DIN EGEN KOPIA</h3>
+<h3 id="egenKopia" style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Kör din egen kopia</h3>
 <p style="margin:0 0 10px">Med en egen kopia har du full kontroll över koden och är inte beroende av att 7srapport.com finns kvar. Klona alltid den senaste versionen – den innehåller sannolikt fler funktioner och säkerhetsfixar.</p>
 
 <p style="margin:0 0 6px"><strong>Tre steg – fork, granska, publicera:</strong></p>
@@ -198,7 +198,7 @@
 </ol>
 <p style="margin:0 0 10px;font-size:0.72rem;color:var(--text-muted)">Du kan också ladda ner filerna som ZIP och öppna <code style="background:var(--bg-input);padding:2px 5px;border-radius:3px;font-size:0.72rem">index.html</code> lokalt, men då saknas HTTPS (krävs för GPS/PWA).</p>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">INFÖR ÖVNING</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Inför övning</h3>
 <p style="margin:0 0 10px">Behöver ni en ny funktion inför en övning? Hör av er i god tid – helst några veckor innan. Då hinner vi köra hela kedjan:</p>
 <ol style="margin:0 0 10px;padding-left:18px">
 <li>Ni beskriver vad ni behöver</li>
@@ -210,11 +210,11 @@
 </ol>
 <p style="margin:0 0 10px;font-size:0.72rem;color:var(--text-muted)">Använd aldrig en ogranskad klon i skarpt läge eller på övning. Gå alltid igenom koden innan.</p>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">ROADMAP & ÖNSKEMÅL</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Roadmap & önskemål</h3>
 <p style="margin:0 0 10px">Se vad som är på gång och vad som finns på önskelistan — och lämna gärna ett eget önskemål.</p>
 <p style="margin:0 0 10px"><a href="roadmap.html" style="color:var(--accent)">Roadmap & önskemål →</a></p>
 
-<h3 style="color:var(--accent);font-size:0.85rem;margin:16px 0 10px;letter-spacing:0.06em">LICENS & KÄLLKOD</h3>
+<h3 style="color:var(--text-primary,#e8f0e8);font-size:0.9375rem;font-weight:600;margin:16px 0 10px">Licens & källkod</h3>
 <p style="margin:0 0 4px">Licensierat under <strong>CC BY-NC-SA 4.0</strong> – fritt att använda och anpassa för icke-kommersiellt bruk.</p>
 <p style="margin:0"><a href="https://github.com/HvSS-Innovation/7s-rapport" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Källkod på GitHub →</a></p>
 `;

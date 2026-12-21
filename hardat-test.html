@@ -37,21 +37,21 @@
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; line-height:1.5; }
   .container { max-width:680px; margin:0 auto; }
   header { text-align:center; padding:20px 0 12px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
 
   .intro { background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px; }
   .intro strong { color:var(--text-primary); }
   .hur { background:var(--bg-secondary); border:1px solid var(--border-focus); border-radius:var(--radius); padding:12px 16px; font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px; }
   .hur b { color:var(--text-primary); }
   .flyg { background:var(--warn-dim); border:1px solid var(--warn); border-radius:var(--radius); padding:12px 16px; margin-bottom:16px; font-size:0.82rem; color:var(--warn); }
-  .flyg b { display:block; font-size:0.9rem; margin-bottom:4px; letter-spacing:0.05em; text-transform:uppercase; }
+  .flyg b { display:block; font-size:0.9rem; margin-bottom:4px; }
 
   .live { position:sticky; top:0; z-index:25; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:11px 13px; margin-bottom:10px; }
-  .live-rubrik { font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .live-rubrik { font-size:0.8125rem; color:var(--text-muted); margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .live-rutor { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .ruta { border:1px solid var(--border); border-radius:var(--radius-sm); padding:7px 9px; background:var(--bg-input); }
-  .ruta-namn { font-size:0.63rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
+  .ruta-namn { font-size:0.8125rem; color:var(--text-muted); }
   .ruta-varde { font-size:0.86rem; font-weight:700; margin-top:1px; }
   .v-ok { color:var(--accent); } .v-av { color:var(--text-secondary); } .v-larm { color:#ff6b6b; }
   .larmruta { grid-column:1 / -1; border-color:#ff6b6b; background:#3a1414; }
@@ -62,16 +62,16 @@
   .logg-rad.larm { color:#ff9b9b; font-weight:600; }
   .logg-tom { color:var(--text-muted); font-style:italic; padding:6px 0; }
 
-  .auto-etikett { display:inline-block; font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; background:var(--accent); color:#0d1f0d; border-radius:10px; padding:2px 7px; margin-left:7px; vertical-align:middle; font-weight:700; }
+  .auto-etikett { display:inline-block; font-size:0.8125rem; background:var(--accent); color:#0d1f0d; border-radius:10px; padding:2px 7px; margin-left:7px; vertical-align:middle; font-weight:700; }
 
   .prog { position:sticky; top:0; z-index:20; background:var(--bg-primary); padding:10px 0 12px; margin-bottom:4px; }
-  .prog-row { display:flex; justify-content:space-between; align-items:baseline; font-size:0.72rem; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:6px; gap:10px; }
+  .prog-row { display:flex; justify-content:space-between; align-items:baseline; font-size:0.8125rem; color:var(--text-muted); margin-bottom:6px; gap:10px; }
   .prog-num { font-family:ui-monospace,monospace; color:var(--accent); font-weight:700; font-size:0.95rem; white-space:nowrap; }
   .prog-avvik { font-family:ui-monospace,monospace; color:var(--warn); font-weight:700; font-size:0.95rem; white-space:nowrap; }
   .prog-bar { height:6px; background:var(--bg-card); border-radius:3px; overflow:hidden; }
   .prog-fill { height:100%; background:var(--accent); width:0%; transition:width .25s; }
 
-  .grupp-titel { font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:22px 0 2px; }
+  .grupp-titel { font-size:0.8125rem; font-weight:700; color:var(--text-primary); margin:22px 0 2px; }
   .grupp-desc { font-size:0.74rem; color:var(--text-muted); margin-bottom:10px; }
 
   .item { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:8px; overflow:hidden; }
@@ -86,7 +86,7 @@
   .item.avvek .checkbox { background:var(--warn); border-color:var(--warn); }
   .checkbox::after { content:''; position:absolute; left:8px; top:3px; width:6px; height:12px; border-right:2.5px solid #0d1f0d; border-bottom:2.5px solid #0d1f0d; transform:rotate(45deg); opacity:0; }
   .item.ok .checkbox::after { opacity:1; }
-  .item.avvek .checkbox::after { content:'!'; left:0; top:0; width:100%; height:100%; border:none; transform:none; opacity:1; display:flex; align-items:center; justify-content:center; color:#0d1f0d; font-weight:800; font-size:1rem; }
+  .item.avvek .checkbox::after { content:'!'; left:0; top:0; width:100%; height:100%; border:none; transform:none; opacity:1; display:flex; align-items:center; justify-content:center; color:#0d1f0d; font-weight:700; font-size:1rem; }
   .txt { flex:1; min-width:0; }
   .titel { font-size:0.93rem; font-weight:600; }
   .steglank { display:inline-block; padding:6px 12px 10px; font-size:0.78rem; color:var(--accent); }
@@ -97,12 +97,12 @@
   .item.avvek .titel { color:#f2e7d2; }
   .item.avvek .vantat { color:#c2a97c; }
 
-  .avvek-knapp { flex-shrink:0; min-width:64px; min-height:56px; border:none; border-left:1px solid var(--border); background:none; color:var(--text-muted); font-family:inherit; font-size:0.7rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; padding:6px; }
+  .avvek-knapp { flex-shrink:0; min-width:64px; min-height:56px; border:none; border-left:1px solid var(--border); background:none; color:var(--text-muted); font-family:inherit; font-size:0.8125rem; font-weight:700; cursor:pointer; padding:6px; }
   .avvek-knapp:active { background:var(--warn-dim); }
   .item.avvek .avvek-knapp { color:var(--warn); border-left-color:var(--warn); }
 
   .panel { border-top:1px solid var(--warn); padding:13px 15px 15px; }
-  .panel-rubrik { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--warn); margin-bottom:8px; font-weight:700; }
+  .panel-rubrik { font-size:0.8125rem; color:var(--warn); margin-bottom:8px; font-weight:700; }
   .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }
   .chip { min-height:40px; padding:8px 13px; border-radius:20px; border:1px solid var(--border-focus); background:var(--bg-input); color:var(--text-secondary); font-family:inherit; font-size:0.79rem; cursor:pointer; text-align:left; }
   .chip.vald { background:var(--warn); border-color:var(--warn); color:#241705; font-weight:600; }
@@ -116,13 +116,14 @@
 
   .klar { border-radius:var(--radius); padding:16px; text-align:center; margin:16px 0; border:1px solid var(--accent); background:var(--accent-dim); }
   .klar.medavvik { border-color:var(--warn); background:var(--warn-dim); }
-  .klar-titel { font-size:1.05rem; font-weight:700; color:var(--accent); letter-spacing:0.06em; text-transform:uppercase; }
+  .klar-titel { font-size:1.05rem; font-weight:700; color:var(--text-primary); }
   .klar.medavvik .klar-titel { color:var(--warn); }
   .klar-txt { font-size:0.83rem; color:var(--text-secondary); margin-top:5px; }
 
   .miljo { font-size:0.7rem; color:var(--text-muted); font-family:ui-monospace,monospace; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; margin-top:14px; word-break:break-word; }
-  .miljo b { color:var(--text-secondary); font-family:'Inter',sans-serif; display:block; margin-bottom:4px; letter-spacing:0.06em; text-transform:uppercase; font-size:0.68rem; }
+  .miljo b { color:var(--text-secondary); font-family:'Inter',sans-serif; display:block; margin-bottom:4px; font-size:0.8125rem; }
 </style>
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px;text-align:center">JavaScript krävs för checklistan.</div></noscript>

@@ -37,11 +37,11 @@
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; }
   .container { max-width:920px; margin:0 auto; }
   header { text-align:center; padding:20px 0 16px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--text-muted); margin-top:6px; opacity:0.85; line-height:1.5; max-width:420px; margin:6px auto 0; }
   .tab-nav { display:flex; gap:4px; margin-bottom:4px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; }
+  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; }
   .tab-link:hover { background:var(--bg-card); color:var(--text-secondary); }
   .tab-link.active { background:var(--accent-dim); color:var(--accent); }
   .tab-nav-sub { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; margin-bottom:16px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
@@ -53,13 +53,13 @@
   .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:520px) { .meta-grid { grid-template-columns:1fr; } }
   .field { display:flex; flex-direction:column; gap:4px; }
-  .field label { font-size:0.7rem; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; font-weight:600; }
+  .field label { font-size:0.8125rem; color:var(--text-muted); font-weight:600; }
   .field input { background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); font-family:inherit; font-size:0.95rem; padding:9px 11px; outline:none; }
   .field input:focus { border-color:var(--border-focus); }
 
   .table-wrap { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:12px; }
   table { width:100%; border-collapse:collapse; font-size:0.84rem; }
-  thead th { background:var(--bg-secondary); padding:9px 8px; text-align:left; font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700; }
+  thead th { background:var(--bg-secondary); padding:9px 8px; text-align:left; font-size:0.8125rem; color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700; }
   tbody td { padding:4px; vertical-align:top; border-bottom:1px solid var(--border); }
   tbody tr:last-child td { border-bottom:none; }
   tbody input, tbody select { width:100%; background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); font-family:inherit; font-size:0.84rem; padding:7px 8px; outline:none; min-height:36px; }
@@ -77,7 +77,7 @@
   .row-btn:hover { color:var(--danger); background:var(--bg-secondary); }
 
   .actions { display:flex; gap:8px; }
-  .btn { flex:1; padding:13px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.9rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; min-height:48px; }
+  .btn { flex:1; padding:13px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text-primary); font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; min-height:48px; }
   .btn:hover { background:var(--bg-secondary); border-color:var(--border-focus); }
   .btn-primary { background:var(--accent); color:#0d1f0d; border-color:var(--accent); }
   .btn-primary:hover { background:var(--accent-hover); }
@@ -88,6 +88,7 @@
 
   /* Print-stilar */
   @media print {
+    html:root { --text-primary:#000; --text-secondary:#333; --text-muted:#555; }
     body { background:#fff; color:#000; padding:0; font-size:10pt; }
     .tab-nav, .tab-nav-sub, .back-link, .actions, .row-btn, header .disclaimer, .hint, header p { display:none; }
     .meta-panel, .table-wrap { background:#fff; border:1px solid #000; }
@@ -99,6 +100,7 @@
   }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px;text-align:center">JavaScript krävs.</div></noscript>

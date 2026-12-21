@@ -50,15 +50,15 @@
   .container { max-width:680px; margin:0 auto; }
 
   header { text-align:center; padding:20px 0 16px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
 
   .tab-nav { display:flex; gap:4px; margin-bottom:4px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; transition:background 0.15s,color 0.15s; -webkit-tap-highlight-color:transparent; }
+  .tab-link { flex:1; text-align:center; padding:9px 2px; border-radius:var(--radius-sm); color:var(--text-muted); text-decoration:none; font-size:0.75rem; font-weight:700; transition:background 0.15s,color 0.15s; -webkit-tap-highlight-color:transparent; }
   .tab-link:hover { background:var(--bg-card); color:var(--text-secondary); }
   .tab-link.active { background:var(--accent-dim); color:var(--accent); }
   .tab-nav-sub { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; margin-bottom:16px; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius); padding:4px; }
-  .tab-nav-sub .tab-link { font-size:0.75rem; padding:9px 2px; letter-spacing:0.05em; }
+  .tab-nav-sub .tab-link { font-size:0.75rem; padding:9px 2px; }
 
   .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:0.88rem; font-weight:600; padding:10px 0; min-height:44px; }
   .back-link::before { content:'←'; font-size:1.1rem; }
@@ -70,8 +70,7 @@
     margin-bottom:14px;
   }
   .hub-hero h2 {
-    color:var(--accent); font-size:1rem; font-weight:700;
-    letter-spacing:0.05em; text-transform:uppercase; margin-bottom:6px;
+    color:var(--text-primary); font-size:1rem; font-weight:700; margin-bottom:6px;
   }
   .hub-hero p { color:var(--text-secondary); font-size:0.9rem; line-height:1.55; margin-top:4px; }
   .hub-hero p strong { color:var(--text-primary); }
@@ -90,7 +89,7 @@
   }
   .track-card:hover { background:var(--accent-dim); }
   .track-card:active { transform:translateY(1px); }
-  .track-card .tc-title { color:var(--accent); font-weight:700; font-size:0.95rem; letter-spacing:0.04em; text-transform:uppercase; }
+  .track-card .tc-title { color:var(--text-primary); font-weight:700; font-size:0.95rem; }
   .track-card .tc-sub { color:var(--text-secondary); font-size:0.84rem; line-height:1.45; }
   .track-card .tc-arrow { align-self:flex-end; color:var(--accent); font-size:1.05rem; font-weight:700; }
 
@@ -100,7 +99,7 @@
     flex:1; min-width:60px;
     background:var(--bg-secondary); border:1px solid var(--border);
     border-radius:999px; padding:6px 4px; min-height:34px;
-    font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase;
+    font-size:0.8125rem;
     color:var(--text-muted); text-align:center; cursor:default;
     font-family:inherit; -webkit-tap-highlight-color:transparent;
     display:flex; align-items:center; justify-content:center; gap:4px;
@@ -126,8 +125,8 @@
   }
 
   /* ═══ Steg-kort ═══ */
-  .wiz-card { background:var(--bg-card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--radius); padding:18px 18px 22px; margin-bottom:14px; }
-  .wiz-card h2 { color:var(--accent); font-size:1.05rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px; }
+  .wiz-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 18px 22px; margin-bottom:14px; }
+  .wiz-card h2 { color:var(--text-primary); font-size:1.05rem; font-weight:700; margin-bottom:10px; }
   .wiz-card p { color:var(--text-secondary); font-size:0.92rem; line-height:1.55; margin-bottom:10px; }
   .wiz-card p strong { color:var(--text-primary); }
   .wiz-card .lede { color:var(--text-primary); font-size:1rem; line-height:1.5; }
@@ -136,7 +135,7 @@
   .wiz-step.active { display:block; }
 
   /* ═══ Inputs ═══ */
-  label { font-weight:600; font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-secondary); display:block; margin-bottom:6px; }
+  label { font-weight:600; font-size:0.82rem; color:var(--text-secondary); display:block; margin-bottom:6px; }
   input[type="number"], input[type="text"] {
     width:100%; background:var(--bg-input); border:1px solid var(--border);
     border-radius:var(--radius-sm); color:var(--text-primary);
@@ -182,8 +181,7 @@
   .btn {
     flex:1; min-height:56px; padding:14px 18px;
     border:none; border-radius:var(--radius-sm);
-    font-family:inherit; font-size:1rem; font-weight:700;
-    letter-spacing:0.04em; cursor:pointer;
+    font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer;
     transition:background 0.12s, transform 0.06s;
     -webkit-tap-highlight-color:transparent;
   }
@@ -220,7 +218,7 @@
     background:var(--bg-card); border:1px solid var(--border);
     border-radius:var(--radius); padding:16px 18px 18px; margin-bottom:14px;
   }
-  .result-summary h2 { color:var(--accent); font-size:1.05rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px; }
+  .result-summary h2 { color:var(--text-primary); font-size:1.05rem; font-weight:700; margin-bottom:10px; }
 
   /* PII-block — extra varning */
   .pii-block {
@@ -277,7 +275,7 @@
   .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
   @media (prefers-reduced-motion: reduce) { .toast { transition:none; } }
 
-  .section-title { font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-secondary); margin:18px 0 8px; }
+  .section-title { font-size:0.8125rem; font-weight:700; color:var(--text-primary); margin:18px 0 8px; }
   details.howto { margin-top:10px; background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0; }
   details.howto > summary {
     cursor:pointer; padding:12px 14px; min-height:44px;
@@ -294,6 +292,7 @@
 
   /* ═══ Print-CSS — A4-blankett-layout ═══ */
   @media print {
+    html:root { --text-primary:#000; --text-secondary:#333; --text-muted:#555; }
     body { background:#fff; color:#000; padding:0; font-family:'Inter',sans-serif; }
     .container { max-width:none; padding:0 14mm; }
     .tab-nav, .tab-nav-sub, .back-link, .wiz-pills, .btn-row, .btn,
@@ -330,6 +329,7 @@
   footer a:hover { text-decoration:underline; }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px 18px;border-bottom:2px solid #e05050;font-family:ui-sans-serif,system-ui,sans-serif;text-align:center;font-size:0.9rem;line-height:1.5"><strong>JavaScript är avstängt.</strong> Måttformuläret kräver JavaScript. Aktivera och ladda om sidan.</div></noscript>
@@ -349,12 +349,12 @@
     <p>Två verktyg under MÅTT. <strong>Hjälmstorlek</strong> ger dig snabbt rekommenderad storlek S–XXL för Stridshjälm 24. <strong>Ange dina mått</strong> samlar alla 19 mått som behövs vid utrustnings­utlämning.</p>
     <div class="track-cards">
       <a href="hjalm24.html" class="track-card" aria-label="Gå till hjälmstorlek-rekommendation">
-        <span class="tc-title">🪖 Hjälmstorlek</span>
+        <span class="tc-title">Hjälmstorlek</span>
         <span class="tc-sub">Wizard: mät huvudet → få S/M/L/XL/XXL för Stridshjälm 24.</span>
         <span class="tc-arrow">→</span>
       </a>
       <button type="button" class="track-card" id="trackUni" aria-label="Starta 19-måttsformuläret nedan">
-        <span class="tc-title">🎽 Ange dina mått</span>
+        <span class="tc-title">Ange dina mått</span>
         <span class="tc-sub">19 mått för uniform/utrustning enligt FM-blanketten. Skriv ut + skicka in.</span>
         <span class="tc-arrow">↓</span>
       </button>

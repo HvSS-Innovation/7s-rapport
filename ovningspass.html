@@ -35,9 +35,9 @@
   body { font-family:'Inter',system-ui,sans-serif; background:var(--bg-primary); color:var(--text-primary); min-height:100vh; padding:16px; }
   .container { max-width:860px; margin:0 auto; }
   header { text-align:center; padding:20px 0 10px; }
-  header h1 { font-size:1.4rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
-  header h1 .beta { font-size:0.6rem; vertical-align:super; background:var(--accent-dim); color:var(--accent); border:1px solid var(--border-focus); border-radius:999px; padding:2px 8px; letter-spacing:0.1em; margin-left:6px; }
-  header p { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.06em; margin-top:2px; }
+  header h1 { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  header h1 .beta { font-size:0.6rem; vertical-align:super; background:var(--accent-dim); color:var(--accent); border:1px solid var(--border-focus); border-radius:999px; padding:2px 8px; margin-left:6px; }
+  header p { font-size:0.72rem; color:var(--text-muted); margin-top:2px; }
   header .disclaimer { font-size:0.65rem; color:var(--text-muted); margin-top:6px; opacity:0.85; line-height:1.5; max-width:480px; margin:6px auto 0; }
   .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; font-size:0.88rem; font-weight:600; padding:10px 0; min-height:44px; }
   .back-link::before { content:'←'; font-size:1.1rem; }
@@ -48,7 +48,7 @@
   .steg-nav button.aktiv { background:var(--accent-dim); border-color:var(--border-focus); color:var(--accent); }
   .slide { display:none; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
   .slide.aktiv { display:block; }
-  .slide h2 { font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .slide h2 { font-size:0.8125rem; color:var(--text-primary); margin-bottom:8px; }
   .slide .ingress { font-size:0.78rem; color:var(--text-secondary); line-height:1.6; margin-bottom:12px; }
   .slide .not { font-size:0.7rem; color:var(--text-muted); line-height:1.55; margin-top:10px; }
   .slide-knappar { display:flex; justify-content:space-between; gap:8px; margin:0 0 14px; }
@@ -56,7 +56,7 @@
   .slide-knappar button:disabled { opacity:0.35; cursor:default; }
 
   .field { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
-  .field label { font-size:0.68rem; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; font-weight:600; }
+  .field label { font-size:0.8125rem; color:var(--text-muted); font-weight:600; }
   .field input, .field textarea, .field select {
     background:var(--bg-input); border:1px solid var(--border); border-radius:var(--radius-sm);
     color:var(--text-primary); font-family:inherit; font-size:0.95rem; padding:9px 11px; outline:none; min-height:44px; width:100%;
@@ -101,12 +101,12 @@
   .risk-sammanf { font-size:0.82rem; color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-focus); border-radius:var(--radius-sm); padding:10px 12px; margin-top:8px; line-height:1.6; }
 
   /* ── Live-tabellen ── */
-  .plan-zon h2 { font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin:18px 0 8px; }
+  .plan-zon h2 { font-size:0.8125rem; color:var(--text-primary); margin:18px 0 8px; }
   .op-tabell { width:100%; border-collapse:collapse; background:var(--bg-card); font-size:0.82rem; }
-  .op-tabell caption { caption-side:top; text-align:center; font-weight:700; letter-spacing:0.15em; padding:8px; color:var(--accent); border:1px solid var(--border); border-bottom:none; }
+  .op-tabell caption { caption-side:top; text-align:center; font-weight:700; padding:8px; color:var(--accent); border:1px solid var(--border); border-bottom:none; }
   .op-tabell .op-edithint { font-weight:400; letter-spacing:0; font-size:0.68rem; color:var(--text-muted); text-transform:none; }
   .op-tabell th, .op-tabell td { border:1px solid var(--border); padding:7px 9px; text-align:left; vertical-align:top; }
-  .op-tabell th { width:26%; background:var(--bg-secondary); font-size:0.7rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); }
+  .op-tabell th { width:26%; background:var(--bg-secondary); font-size:0.8125rem; color:var(--text-muted); }
   .op-momhead th { background:var(--accent-dim); color:var(--accent); width:auto; }
   .op-tid { white-space:nowrap; font-weight:700; width:1%; }
   .op-vad { font-weight:700; }
@@ -122,13 +122,14 @@
 
   .actions { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 8px; }
   .actions button { flex:1; min-width:150px; min-height:48px; }
-  .knapp-danger { background:var(--bg-input); color:var(--danger); border:1px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+  .knapp-danger { background:var(--bg-input); color:var(--danger-text, var(--danger)); border:1px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
   .knapp-danger:hover { border-color:var(--danger); }
   .hint-foot { font-size:0.72rem; color:var(--text-muted); line-height:1.55; margin-bottom:6px; }
 
   /* ── Print: enbart planen ── */
   #printRoot { display:none; }
   @media print {
+    html:root { --text-primary:#000; --text-secondary:#333; --text-muted:#555; }
     body { background:#fff; color:#000; padding:0; font-size:11pt; }
     .container, .hv-nav-burger { display:none !important; }
     #printRoot { display:block; }
@@ -145,6 +146,7 @@
   }
 </style>
     <link rel="stylesheet" href="lib/nav.css">
+    <link rel="stylesheet" href="shared/stil.css" media="screen">
 </head>
 <body>
 <noscript><div style="background:#3a1818;color:#ffd1d1;padding:14px;text-align:center">JavaScript krävs.</div></noscript>
@@ -160,7 +162,7 @@
   <a href="start.html" class="back-link">Tillbaka</a>
 
   <div class="klar-banner">
-    <span style="flex:1;min-width:200px">✅ <strong>En färdig 45-minutersplan ligger längre ner</strong> — skriv ut den direkt, ändra i tabellen, eller förfina med stegen.</span>
+    <span style="flex:1;min-width:200px"><strong>En färdig 45-minutersplan ligger längre ner</strong> — skriv ut den direkt, ändra i tabellen, eller förfina med stegen.</span>
     <button type="button" id="tillPlanen">Visa planen ↓</button>
   </div>
 
