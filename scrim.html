@@ -400,21 +400,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const raw = (e.clipboardData || window.clipboardData).getData('text');
         const coord = extractCoord(raw);
         if (coord) { e.preventDefault(); field.value = coord; field.style.outline = '2px solid var(--accent)'; setTimeout(() => field.style.outline = '', 800); showVerifyBtn(coord); }
+        // En koordinat som inte går att lita på ersätter också platsen som redan står
+        // där. Annars hade den gamla stått kvar först, och det är den första som gäller.
+        else if (window.mgrsUrText(raw) !== null && window.parseStalleToLatLon(field.value)) { e.preventDefault(); field.value = raw.replace(/\s+/g, ' ').trim(); }
     });
 });
+// opsec.js skriver över den här. Är filen kvar från en äldre version säger tolken nej,
+// och då ersätter det som klistras in hela fältet i stället för att hamna efter det.
+window.mgrsUrText = window.mgrsUrText || (() => false);
 function extractCoord(text) {
-    const mgrs = text.match(/\d{1,2}\s?[C-X]\s?[A-Z]{2}\s?\d{3,5}\s?\d{3,5}/i);
-    if (mgrs) {
-        const digits = mgrs[0].replace(/\s+/g, '');
-        const m = digits.match(/^(\d{1,2})([C-X])([A-Z]{2})(\d+)$/i);
-        if (m) {
-            const nums = m[4];
-            const half = Math.floor(nums.length / 2);
-            const east = nums.slice(0, half).padEnd(5, '0').slice(0, 5);
-            const north = nums.slice(half).padEnd(5, '0').slice(0, 5);
-            return `${m[1]}${m[2].toUpperCase()}${m[3].toUpperCase()} ${east} ${north}`;
-        }
-    }
+    // MGRS tolkas av mgrsUrText i opsec.js. Går siffrorna inte att lita på lämnas
+    // texten som den är.
+    const m = window.mgrsUrText(text);
+    if (m && m.e.length > 2) return `${m.ruta} ${m.e.padEnd(5, '0')} ${m.n.padEnd(5, '0')}`;
+    if (m !== null) return null;
     const ll = text.match(/(-?\d{1,3}\.\d{2,})\s*[,/;\s]\s*(-?\d{1,3}\.\d{2,})/);
     if (ll) {
         const a = parseFloat(ll[1]), b = parseFloat(ll[2]);
@@ -430,7 +429,11 @@ function extractCoord(text) {
 function showVerifyBtn(mgrsStr) {
     let btn = document.getElementById('verifyMapBtn');
     if (!btn) { btn = document.createElement('button'); btn.id = 'verifyMapBtn'; btn.className = 'btn btn-sm btn-time'; btn.tabIndex = -1; btn.textContent = 'Visa på karta'; btn.style.cssText = 'margin-top:8px;width:100%;padding:14px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer'; const row = (document.getElementById('stalle') || document.getElementById('plats')).closest('.input-row'); row.parentNode.insertBefore(btn, row.nextSibling); }
-    btn.style.display = ''; btn.onclick = () => { const ll = MGRS.inverse(mgrsStr); if (!ll) return; openMapModal(); const wait = setInterval(() => { if (typeof mapInstance !== 'undefined' && mapInstance) { clearInterval(wait); mapInstance.setView(ll, 14); if (typeof mapMarker !== 'undefined' && mapMarker) mapInstance.removeLayer(mapMarker); mapMarker = L.marker(ll).addTo(mapInstance); mapSelectedMgrs = mgrsStr; const disp = document.getElementById('mapMgrsDisplay'); if (disp) disp.textContent = mgrsStr + ' — '; reverseGeocode(ll[0], ll[1]); } }, 100); };
+    btn.style.display = ''; btn.onclick = () => {
+        // Fältet kan ha ändrats sedan knappen kom fram.
+        mgrsStr = extractCoord(document.getElementById('stalle').value);
+        if (!mgrsStr) { btn.style.display = 'none'; return; }
+        const ll = MGRS.inverse(mgrsStr); if (!ll) return; openMapModal(); const wait = setInterval(() => { if (typeof mapInstance !== 'undefined' && mapInstance) { clearInterval(wait); mapInstance.setView(ll, 14); if (typeof mapMarker !== 'undefined' && mapMarker) mapInstance.removeLayer(mapMarker); mapMarker = L.marker(ll).addTo(mapInstance); mapSelectedMgrs = mgrsStr; const disp = document.getElementById('mapMgrsDisplay'); if (disp) disp.textContent = mgrsStr + ' — '; reverseGeocode(ll[0], ll[1]); } }, 100); };
 }
 
 let lastFotoFilename = '';
@@ -711,7 +714,17 @@ let mapSelectedAddress = '';
 let mapConfirmed = false;
 let mapViewportRestore = null;
 
+// Adressen hör till en bestämd punkt. Väljs en ny innan svaren har kommit får
+// svaren för den förra inte skrivas in.
+let mapAddressPoint = '';
+function setMapAddress(lat, lon, parts) {
+    if (mapAddressPoint !== lat + ',' + lon) return;
+    mapSelectedAddress = parts.filter(Boolean).join(', ') || mapSelectedAddress;
+    updateMapDisplay();
+}
+
 function reverseGeocode(lat, lon) {
+    mapAddressPoint = lat + ',' + lon;
     mapSelectedAddress = '';
     if (!navigator.onLine || isHardened()) { lmLookup(lat, lon, []); return; }
     fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=sv&zoom=19`)
@@ -730,7 +743,7 @@ function reverseGeocode(lat, lon) {
                 overpassLookup(lat, lon, mainRoad, houseNum, area);
             }
         })
-        .catch(() => { const sp = document.getElementById('geoSpinner'); if (sp) sp.classList.add('hidden'); });
+        .catch(() => setMapAddress(lat, lon, []));
 }
 
 function overpassLookup(lat, lon, mainRoad, houseNum, area) {
@@ -748,8 +761,7 @@ function overpassLookup(lat, lon, mainRoad, houseNum, area) {
             if (lake && !mainRoad) {
                 resolveFeaturePosition(lat, lon, lake.tags.name, 'lake', addressParts);
             } else if (addressParts.length) {
-                mapSelectedAddress = addressParts.join(', ');
-                updateMapDisplay();
+                setMapAddress(lat, lon, addressParts);
             } else {
                 lmLookup(lat, lon, addressParts);
             }
@@ -757,7 +769,7 @@ function overpassLookup(lat, lon, mainRoad, houseNum, area) {
         .catch(() => {
             const street = mainRoad ? (mainRoad + (houseNum ? ' ' + houseNum : '')) : '';
             const parts = [street, area].filter(Boolean);
-            if (parts.length) { mapSelectedAddress = parts.join(', '); updateMapDisplay(); }
+            if (parts.length) setMapAddress(lat, lon, parts);
             else lmLookup(lat, lon, parts);
         });
 }
@@ -776,7 +788,7 @@ function buildAddress(els, mainRoad, houseNum, area) {
 
 let _lmData = null;
 function lmLookup(lat, lon, addressParts) {
-    const done = () => { if (addressParts.length) { mapSelectedAddress = addressParts.join(', '); updateMapDisplay(); } };
+    const done = () => setMapAddress(lat, lon, addressParts);
     const search = (data) => {
         _lmData = data;
         let best = null, bestDist = Infinity;
@@ -797,8 +809,7 @@ function lmLookup(lat, lon, addressParts) {
 function isHardened() { try { const s = JSON.parse(localStorage.getItem("pmtiles.hardening") || "{}"); return s.active === true && !!s.url; } catch (e) { return false; } }
 function resolveFeaturePosition(lat, lon, name, type, addressParts) {
     if (!navigator.onLine || isHardened()) {
-        mapSelectedAddress = [name, ...addressParts].filter(Boolean).join(', ');
-        updateMapDisplay();
+        setMapAddress(lat, lon, [name, ...addressParts]);
         return;
     }
     fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(name)}&format=json&limit=1`)
@@ -816,14 +827,9 @@ function resolveFeaturePosition(lat, lon, name, type, addressParts) {
                     prefix = dir + ' ' + name;
                 }
             }
-            const allParts = [prefix, ...addressParts].filter(Boolean);
-            mapSelectedAddress = allParts.join(', ');
-            updateMapDisplay();
+            setMapAddress(lat, lon, [prefix, ...addressParts]);
         })
-        .catch(() => {
-            mapSelectedAddress = [name, ...addressParts].filter(Boolean).join(', ');
-            updateMapDisplay();
-        });
+        .catch(() => setMapAddress(lat, lon, [name, ...addressParts]));
 }
 
 function computeDirection(ns, ew, t) {

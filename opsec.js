@@ -148,6 +148,94 @@ window.cotTider = function (stund) {
   };
 };
 
+// MGRS ur fri text. En enda tolk för STÄLLE, inklistring, länkar och kartsök.
+// Inklistringen hade förut en egen, som delade siffrorna på mitten: klistrade
+// man in "33V WF 1234 678" stod det en plats 21 km bort i fältet.
+//   { ruta: '33VWF', e: '1234', n: '6789', lat, lon }
+//   false = där står en MGRS, men den går inte att lita på
+//   null  = ingen MGRS att gå på
+// I ett fältverktyg är ett tyst fel värde farligare än ett avvisat. Därför avgör
+// den första rutan kring Sverige. Går den inte att lita på är nästa en annan plats.
+window.mgrsUrText = function (text) {
+  if (typeof MGRS === 'undefined') return null;
+  var s = String(text || ''), m;
+
+  // Zonen avgör vilka kolumner som finns och bandet vilka rader: 33VCJ och 33VWS
+  // finns inte. MGRS.inverse ger en punkt ändå, hundratals km fel, och på
+  // kartsidorna ibland utanför jorden. En grads marginal släpper igenom rutor som
+  // skärs av bandets gräns.
+  function punkt(ruta, e, n) {
+    var r = ruta.match(/^(\d+)([C-HJ-NP-X])(.)([A-HJ-NP-V])$/);
+    if (!r || +r[1] < 1 || +r[1] > 60) return null;
+    if (['STUVWXYZ', 'ABCDEFGH', 'JKLMNPQR'][r[1] % 3].indexOf(r[3]) < 0) return null;
+    var c = MGRS.inverse(ruta + e + n), syd = 8 * 'CDEFGHJKLMNPQRSTUVWX'.indexOf(r[2]) - 80;
+    if (!c || !(c[0] > syd - 1 && c[0] < syd + (r[2] === 'X' ? 13 : 9))) return null;
+    if (!(Math.abs(c[1] - 6 * r[1] + 183) < 15)) return null;
+    return { ruta: ruta, e: e, n: n, lat: c[0], lon: c[1] };
+  }
+
+  // Kan talet efter siffrorna vara resten av koordinaten, som har högst tio siffror?
+  // Ja, om det är det sista på raden eller följs av ett komma: "1234 6789 12". Fem
+  // siffror efter sex är alltid en siffra för mycket, "123345 67890 vid bron". Efter
+  // ihopskrivna siffror räcker en lös grupp, "123467 89 vid bron" eller "123467.89",
+  // men inte ett klockslag med kolon, ett datum eller ett antal. En tabb börjar nästa
+  // kolumn i en tabell.
+  function hangande(t, efter) {
+    if (/^ *\t/.test(efter)) return false;
+    var sex = t.replace(/\D/g, '').length === 6;
+    if ((sex ? /^(?:\s+\d+)+\s*(?:,(?!\d)|$)|^\s+\d{5}(?!\d)/ : /^\s+\d\d?\s*(?:,(?!\d)|$)/).test(efter)) return true;
+    var tal = !/\s/.test(t) && efter.match(new RegExp('^(?:\\s+|[-–.,:/])(\\d+)(?![\\dA-ZÅÄÖ%°]|[-–.,:/]\\d|\\s+(?:' +
+      '(?:man|st|min)\\b|sold|pers|fordon|strid|fiend|civil|bil|last|drönar|grader|' +
+      'jan|feb|mars|apr|maj|jun|jul|aug|sep|okt|nov|dec))', 'i'));
+    return !!tal && (tal[1].length === 2 || sex && tal[1].length > 3);
+  }
+
+  // Siffrorna efter rutan: [e, n, i två grupper?], eller null när de kan vara
+  // avhuggna eller fel uppdelade.
+  function siffror(rest) {
+    // 5+5 är fullständigt, vad som än följer.
+    var t = rest.match(/^\d{5}\s*\d{5}(?!\d)/);
+    if (!t) {
+      // Ett avstånd eller en höjd på samma rad hör inte till koordinaten: "6789 500 m
+      // norr" är hel, men "1267 1200 m norr" är inte 1267/1200. I "1234 6789 mil fordon"
+      // är mil ett ord. "1267 1430/1500" kan vara en kilometerruta och ett klockslag.
+      var rad = rest.match(/^.*/)[0].replace(
+        /(?:\s+|,)(?:\d\d?[.,]|\d\s(?=\d{3}\s*m))?(?:\d+\s*(?:k?m|meter|m[oö]h|streck)|\d\d?\s*(?:mil|mm))(?![A-ZÅÄÖ\d]|\/\d|\.?\s*(?:fl|m)\b).*/i, '');
+      t = rad.match(/^(?:\d{8}|\d{6}|(?:\d{4}\s+\d{4}(?!\/(?:\d{4}(?!\d)|\d\d?\/\d))|\d{3}\s+\d{3})(?![-–.:]\d))(?![\dA-Z])/i);
+      if (t && hangande(t[0], rad.slice(t[0].length))) t = null;
+    }
+    // 2+2 eller 1+1 bara när inget mer kan höra dit, som i "1234 O789" och "1234 N 6789".
+    t = t || rest.match(/^(?:\d{4}|\d\d\s+\d\d|\d\d(?!\W*[A-ZÅÄÖ]\W*\d))(?![A-Z]|[^\dA-ZÅÄÖ]*(?:\d|[A-UW-ZÅÄÖ][^\dA-ZÅÄÖ]*\d{3}))/i);
+    if (!t) return null;
+    var g = t[0].split(/\s+/), halva = t[0].length / 2;
+    return g[1] ? [g[0], g[1], true] : [t[0].slice(0, halva), t[0].slice(halva), false];
+  }
+
+  var re = /(?:\b|[A-ZÅÄÖ_])(\d{1,2}\s*[C-X]\s*[A-Z]\s*[A-Z])\s*(?=\d\d)/gi;
+  while ((m = re.exec(s))) {
+    var skriven = m[1].toUpperCase(), ruta = skriven.replace(/\s+/g, ''), zon = /^\d+[A-Z]/.test(skriven);
+    // Går siffrorna inte att läsa med allt som följer: bara fram till nästa koordinat,
+    // "33VWF1267 - 33VWF1467". I "1267 35 vid 1430" kan 35 vara resten av siffrorna.
+    var rest = s.substr(re.lastIndex, 200),
+      t = siffror(rest) || siffror(rest.split(/\b3[2-6][U-X]\s*[A-Z]\s*[A-Z]\s*\d\d\s*\d/i)[0]);
+    var träff = t && punkt(ruta, t[0], t[1]), mitt = punkt(ruta, '50000', '50000');
+    // Långt från Sverige krävs 5+5 siffror, i två grupper eller ihop med rutan. Annars
+    // blir "7S av 221430", "34 UAV 221430", "27 jan 2026" och "4 tel 0701234567" platser
+    // i fel del av världen. "3VWF" är "33VWF" utan sin första siffra.
+    if (!/^3[2-6][U-X]/.test(ruta) || mitt && mitt.lat < 54) {
+      if (träff && zon && t[0].length === 5 && (t[2] || skriven === ruta) && !/^[2-6][U-X]/.test(ruta)) return träff;
+      continue;
+    }
+    // Står zonen för sig måste en kilometerruta stå ensam: "Väg 32 V kl 1430" är ord
+    // och tal. Text utan siffror får följa efter ett komma.
+    if (träff && (zon || t[0].length > 2 ||
+      s.replace(/,\D*$/, '').replace(/\s+/g, '').toUpperCase() === ruta + t[0] + t[1])) return träff;
+    // "33VWS 1234 6789" är en felskriven ruta, men "33 vid 1430" är ingen alls.
+    if (zon || mitt) return false;
+  }
+  return null;
+};
+
 // STÄLLE-fältet → {lat, lon} eller null. Fältet tillåter uttryckligen
 // "MGRS-koordinater, platsnamn eller beskrivning", och kartväljaren skriver
 // dessutom "MGRS, adress" när reverse-geokodningen hittat en gata. Tidigare
@@ -161,56 +249,15 @@ window.parseStalleToLatLon = function (str) {
   var s = String(str).trim();
   if (!s || s === '-') return null;
 
-  function mgrs(kandidat) {
-    if (!kandidat || typeof MGRS === 'undefined' || !MGRS.inverse) return null;
-    var ren = kandidat.replace(/\s+/g, '').toUpperCase();
-    // Giltig MGRS har ett JÄMNT antal siffror efter rutbokstäverna (easting och
-    // northing lika långa). Biblioteket accepterar udda antal och returnerar en
-    // koordinat ändå — en avhuggen inmatning som "33VWF999" blev då en
-    // trovärdig men felaktig position. I ett fältverktyg är ett tyst fel värde
-    // farligare än ett avvisat.
-    var m = ren.match(/^(\d{1,2}[C-X])([A-HJ-NP-Z]{2})(\d*)$/);
-    if (m && m[3].length % 2 !== 0) return null;
-    // Av samma skäl: siffror med mellanslag ska stå i två lika långa grupper.
-    // "12345 678" lästes förut som 1234/5678.
-    var g = (kandidat.match(/\d[\d\s]*$/) || [''])[0].trim().split(/\s+/);
-    if (g.length > 2 || (g.length === 2 && g[0].length !== g[1].length)) return null;
-    try {
-      var c = MGRS.inverse(ren);
-      if (c && isFinite(c[0]) && isFinite(c[1])) return { lat: c[0], lon: c[1] };
-    } catch (e) {}
-    return null;
-  }
+  // 1) MGRS. Går den inte att lita på (false) prövas inte decimalgrader.
+  var m = window.mgrsUrText(s);
+  // Text och siffror ihop med den sista siffran, "67890WF 9876 5432", är oftast en ny
+  // plats som klistrats in efter en gammal.
+  if (m && /\d{5}\s*\d{5}[A-ZÅÄÖ]\D*\d\d/i.test(s)) return null;
+  if (m) return { lat: m.lat, lon: m.lon };
+  if (m === false) return null;
 
-  // 1) Hela strängen som MGRS.
-  var träff = mgrs(s);
-  if (träff) return träff;
-
-  // 2) Delen före första kommat — "33VWF1234567890, Storgatan 4". Följer siffror
-  //    på kommat kan de höra till koordinaten, och då avgör steg 3.
-  var före = s.match(/^([^,]+),(?!\s*\d)/);
-  if (före) {
-    träff = mgrs(före[1]);
-    if (träff) return träff;
-  }
-
-  // 3) MGRS med text före eller efter. Förut lästes bara den första gruppen
-  //    siffror: "33V WF 1234 6789 vid bron" blev 33VWF1234, 34 km fel utan
-  //    varning. Siffror som inte går att tyda ger null, hellre ingen punkt än fel.
-  var m = s.match(/\b(\d{1,2}[C-X]\s*[A-HJ-NP-Z]{2})\s*(\d{2}[\s\S]*)/i);
-  if (m) {
-    var sif =
-      // 5+5 siffror är fullständigt, vad som än följer.
-      m[2].match(/^(\d{10}|\d{5}\s+\d{5})(?![\dA-Z])/i) ||
-      // 4+4 eller 3+3. "500 m norr" får följa, men inte en lös siffergrupp, och
-      // i "1267 1200 m norr" är den andra gruppen ett avstånd.
-      m[2].match(/^(\d{8}|\d{6}|(?:\d{4}\s+\d{4}|\d{3}\s+\d{3})(?!\s*(?:k?m|meter)(?![A-ZÅÄÖ])))(?![\dA-Z]|\s+\d+\s*(?:,|$))/i) ||
-      // 2+2 eller 1+1. Följer fler siffror kan koordinaten vara avhuggen.
-      m[2].match(/^(\d{4}|\d\d\s+\d\d|\d\d)(?![A-Z]|[^\dA-ZÅÄÖ]*\d)/i);
-    return sif ? mgrs(m[1] + sif[1]) : null;
-  }
-
-  // 4) Decimalgrader: "59.3293 18.0686" / "59.32, 18.07" / "59.32 N 18.07 E".
+  // 2) Decimalgrader: "59.3293 18.0686" / "59.32, 18.07" / "59.32 N 18.07 E".
   var dd = s.match(/(-?\d+[.,]\d+)\s*[°\s,NS]*\s*(-?\d+[.,]\d+)/i);
   if (dd) {
     var la = parseFloat(dd[1].replace(',', '.'));

@@ -12,10 +12,18 @@
 //   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
 //   - STÄLLE som är tomt eller fritext ger en varning och ingen fil, även när en
 //     punkt nyss valts på kartan (7S skickade den gamla punkten)
-//   - MGRS med mellanslag och text omkring ger rätt punkt, och en avhuggen
-//     koordinat ingen punkt alls (bara den första siffergruppen lästes)
+//   - MGRS med mellanslag och text omkring ger rätt punkt. En avhuggen koordinat,
+//     en ruta som inte finns och text som bara liknar MGRS ger ingen punkt alls
+//   - inklistring och kartsök läser likadant på alla åtta sidorna med karta: en
+//     avhuggen koordinat skrevs om till en annan plats, upp till 90 km fel
+//   - en inklistrad koordinat ersätter platsen eller sökningen som redan står där,
+//     även när opsec.js är kvar från förra versionen
+//   - "Visa på karta" visar koordinaten som står i fältet, inte den förra
+//   - grader → MGRS → grader stämmer över hela Sverige på samma åtta sidor (OBSLÖSA
+//     räknade varje koordinat till en punkt 600 mil söderut)
 //   - ett adressvar som kommer sent skriver inte över det användaren skrivit i
-//     STÄLLE efter kartvalet (även OBSLÖSA, som saknar TAK men har samma kartkod)
+//     STÄLLE efter kartvalet, och hamnar inte på en punkt som valts efteråt
+//     (även OBSLÖSA, som saknar TAK men har samma kartkod)
 //   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
 //   - 7S med foto: det rensade fotot ligger i paketet som bilaga till markören
 //     (en Content med markörens uid) och har ingen EXIF eller kommentar kvar
@@ -272,22 +280,134 @@ function lasZip(buf) {
             ['Vid bron 33V WF 1234 6789', '33VWF12346789'],
             ['33V WF 1234 6789 500 m norr om bron', '33VWF12346789'],
             ['33V WF 1234 6789 mörk dunge', '33VWF12346789'],  // inte "6789 m"
+            ['33V WF 1234 6789 mil fordon', '33VWF12346789'],
+            ['33V WF 1234 6789,500 m norr om bron', '33VWF12346789'],
+            ['33V WF 1234 6789 m.m.', '33VWF12346789'],
+            ['33V WF 1234 6789 1 500 m norr om bron', '33VWF12346789'],
+            ['33VWF12346789 12 mil norr', '33VWF12346789'],
+            ['33V WF 1267 12 mil norr', null],
+            ['33V WF 1267 1 500 m norr om bron', null],
             ['MGRS: 33VWF 12345 67890 (bron)', '33VWF1234567890'],
             ['33VWF 12345 67890, Storgatan 4', '33VWF1234567890'],
             ['33VWF1234567890, 4 fordon', '33VWF1234567890'],
             ['33V WF 123 678 vid bron', '33VWF123678'],
             ['33V WF 1234 vid bron', '33VWF1234'],
             ['33V WF 12 67 vid bron', '33VWF1267'],
+            ['33 V WF 1234 6789 vid bron', '33VWF12346789'],
+            ['33 VWF 1234 6789', '33VWF12346789'],
+            ['33 VWF 123 678', '33VWF123678'],
+            ['33 V WF 123678 vid bron', '33VWF123678'],
+            ['33 VWF 1267', '33VWF1267'],
+            ['33 VWF 12 67, vid bron', '33VWF1267'],
+            ['33V WF 12 34 vid 2 tält', '33VWF1234'],
+            ['33V WF 1234 6789/46.850 QL10', '33VWF12346789'],
+            ['33V WF 1234 6789/221430', '33VWF12346789'],
+            ['33V WF 123 678/1430', '33VWF123678'],
+            ['33VWF12346789 10 stridsvagnar', '33VWF12346789'],
+            ['33VWF12346789 45 moh', '33VWF12346789'],
+            ['33VWF12346789 45°', '33VWF12346789'],
+            ['221430\t33VWF12346789\t12', '33VWF12346789'],           // rad ur en tabell
+            ['MGRS33VWF1234567890m', '33VWF1234567890'],
+            ['33V WF 1234 6789 12 man', '33VWF12346789'],      // text och tal efteråt
+            ['33V WF 1234 6789 221430 mörk bil', '33VWF12346789'],
+            ['33V WF 1234 6789 1430', '33VWF12346789'],
+            ['33V WF 1234 6789 M90 uniform', '33VWF12346789'],
+            ['33V WF 1234 6789 m fl', '33VWF12346789'],
+            ['33V WF 1234 6789 m/90', '33VWF12346789'],
+            ['33V WF 1234 6789 12 tält', '33VWF12346789'],
+            ['33VWF12346789 12 man, 3 fordon', '33VWF12346789'],
+            ['33VWF12346789 1430 vid bron', '33VWF12346789'],
+            ['33VWF12346789 12.30', '33VWF12346789'],
+            ['33VWF12346789 12st', '33VWF12346789'],
+            ['33VWF12346789 22 dec', '33VWF12346789'],
+            ['33VWF12346789, 12 man', '33VWF12346789'],
+            ['33VWF12346789,50 m norr om bron', '33VWF12346789'],
+            ['33VWF12346789 1,5 m djupt', '33VWF12346789'],
+            ['33VWF1267 väg 268', '33VWF1267'],
+            ['33VWF1267 v 268', '33VWF1267'],
+            ['33VWF1267 - 33VWF1467', '33VWF1267'],            // två koordinater: den första
+            ['33V WF 1234 6789-34V CL 332 803', '33VWF12346789'],
+            ['1 33VWF12346789 2 33VWF98765432', '33VWF12346789'],
+            ['50m SV 33VWF12346789', '33VWF12346789'],         // text och tal före
+            ['OP 2 TNR 221430 33VWF12346789', '33VWF12346789'],
+            ['7S av 221430 33VWF12346789', '33VWF12346789'],
+            ['Väg 40 S ca 50 m från bron, 33VWF12346789', '33VWF12346789'],
+            ['4pbv 90 vid 33VWF1234567890', '33VWF1234567890'],
+            ['Grp 34 UAV 221430, 33VWF12346789', '33VWF12346789'],
+            ['Väg 31 vad 1430, 33VWF12346789', '33VWF12346789'],
+            ['33 vid 1430, 33VWF12346789', '33VWF12346789'],
+            ['33 vid 1430-1500, 33VWF12346789', '33VWF12346789'],
+            ['33VWC0006', '33VWC0006'],                        // skärs av bandets gräns
+            ['4QFJ1234567890', '4QFJ1234567890'],              // långt bort, men fullständig
             ['33V WF 1234 678', null],            // en siffra saknas
             ['33V WF 1234 678 vid bron', null],
             ['33V WF 12345 678', null],
             ['33V WF 1234 67, Storgatan 4', null],
-            ['33VWF123467 89', null],             // mellanslag på fel ställe
+            ['33VWF12345678901', null],
+            ['33VWF123467 89', null],             // mellanslag eller tecken på fel ställe
+            ['33VWF123467 89 vid bron', null],
+            ['33VWF123467 89. Vid bron', null],
+            ['33VWF123467 89, vid bron', null],
+            ['33VWF123467 8901 vid bron', null],
+            ['33VWF123467.89', null],
+            ['33VWF12345678 90 vid bron', null],
+            ['33V WF 1234 6789 12', null],
+            ['33V WF 1234 6789 12, vid bron', null],
+            ['33V WF 123 467 89 01', null],
+            ['33V WF 123 467 89, vid bron', null],
+            ['33V WF 123456 678901 vid bron', null],
+            ['33V WF 123345 67890 fordon', null],
+            ['33V WF 123 467 8 50 m norr om bron', null],
             ['33V WF 1234-6789', null],
             ['33V WF 1234, 6789', null],
+            ['33V WF 1234 N 6789', null],
+            ['33V WF 1234 O789', null],
+            ['33VWF1234O78', null],
+            ['33V WF 12 O7', null],
             ['33V WF 12 34 67 89 vid bron', null],
             ['33V WF 12.345 67.890', null],       // inte decimalgrader
+            ['33 VWF 12.345 67.890', null],
+            ['33V WF 1267 1200 m norr om bron', null],
+            ['33V WF 1267 1200 meter norr om bron', null],
+            ['33V WF 1267 2026-12-22', null],
+            ['33V WF 1267 1430:15', null],
+            ['33V WF 1267 1430/1500', null],
+            ['33V WF 1267 2026/12/22', null],
+            ['33V WF 1267 35 vid 1430', null],
+            ['33VWF1267 34UAV 12 st', null],
+            ['33VWF1234 678, vi 33VWF98765432', null],         // den andra är en annan plats
+            ['33VWS 1234 6789, vi 33VWF98765432', null],
+            ['33VCJ 1234 6789', null],            // rutor som inte finns
+            ['33VWS 1234 6789', null],
+            ['33VWO 1234 6789', null],
+            ['33VWQ 1234 6789', null],
+            ['33WWO 1234 6789', null],
+            ['35VWF 1234 6789', null],
+            ['99VWF 1234 6789', null],
+            ['99VWF1234567890', null],
+            ['133VWF 1234 6789', null],
+            ['50m NV 1234 6789', null],           // liknar MGRS
+            ['27 jan 2026', null],
+            ['5 man 1430', null],
+            ['2 grp 12345 67890', null],
+            ['7S av 0701234567', null],
+            ['Storgatan 34 tel 0701234567', null],
+            ['Storgatan 4 tel 07012 34567', null],
+            ['Väg 40 S ca 50 m från bron', null],
+            ['Väg 35 V kl 1430', null],
+            ['Grp 34 UAV 221430', null],
+            ['33 VWF 1267, vi 33VWF98765432', null],
+            ['33VWF12345678 34 vid 2 tält', null],
             ['12 soldater vid 3 tält', null],
+            ['3VWF1234567890', null],                  // en siffra saknas i zonen
+            ['33VWF123467O90', null],
+            ['33VWF123467,89', null],
+            ['33VWF123467 1200 str', null],
+            ['33VWF 12345 67890WF 9876 5432', null],   // inklistrat efter en gammal plats
+            ['33VWF 12345 67890N 59.3293 E 18.0686', null],
+            ['33VWF 12345 67890Plats: WF 9876 5432', null],
+            ['33VWF1234678933VWF9876543210', null],
+            ['33VWF1234567890vid bron', '33VWF1234567890'],
         ];
         for (const sida of new Set(SIDOR.map(s => s.sida))) {
             const p = await context.newPage();
@@ -304,41 +424,229 @@ function lasZip(buf) {
         }
         console.log('[tak] MGRS med mellanslag och text — ' + TEXTER.length + ' texter på varje sida');
 
-        // Adressen hämtas i bakgrunden efter kartvalet. Svaret hålls inne tills
-        // fältet har skrivits om, så ordningen är densamma varje gång. Utan service
-        // worker: den tar över sidan efter första varvet och hämtar förbi svaret här.
-        const utanSw = await browser.newContext({ serviceWorkers: 'block' });
-        let svar;
-        await utanSw.route('**/*', async route => {
-            const url = route.request().url();
-            if (url.startsWith(BASE)) return route.continue();
-            if (!url.startsWith('https://nominatim.openstreetmap.org/reverse')) return route.abort();
-            await svar;
-            return route.fulfill({ json: { address: { road: 'Provgatan', town: 'Provstad' } },
-                headers: { 'Access-Control-Allow-Origin': '*' } });
-        });
-        for (const sida of new Set([...SIDOR.map(s => s.sida), 'obslosa.html'])) {
-            const p = await utanSw.newPage();
-            const falt = sida === 'obslosa.html' ? '#plats' : '#stalle';
+        // Samma tolk på alla sidor med karta. Först punkter över hela Sverige fram och
+        // tillbaka, också med grannbandets bokstav vid 64°, där båda är rätt. Sedan
+        // inklistring: koordinaten skrivs om till ruta och 5+5 siffror, men bara när
+        // siffrorna går att lita på. null = texten lämnas som den är och kartan står still.
+        // Den fjärde är kartsökets svar när det skiljer sig: en kilometerruta skrivs inte om.
+        const KLISTRAT = [
+            ['33V WF 1234 6789 vid bron', '33VWF 12340 67890'],
+            ['Vid bron 33VWF1234567890', '33VWF 12345 67890'],
+            ['33 V WF 12345 67890', '33VWF 12345 67890'],
+            ['50m SV 33VWF123678', '33VWF 12300 67800'],
+            ['33VWF1234567890kl 1430', '33VWF 12345 67890'],
+            ['4pbv 90 vid 33VWF1234567890', '33VWF 12345 67890'],
+            ['7S\n221430\n33VWF12346789\n12\nRör sig mot N', '33VWF 12340 67890'],
+            ['33VWF1267 vid bron', null, null, '33VWF 12000 67000'],
+            ['59.3293, 18.0686', null, [59.3293, 18.0686]],
+            ['3 rum 59.3293, 18.0686', null, [59.3293, 18.0686]],
+            ['50m NV 59.3293, 18.0686', null, [59.3293, 18.0686]],
+            ['33V WF 1234 678', null],
+            ['33V WF 12345 678', null],
+            ['33VWF1234678', null],
+            ['33VWF1234, 6789', null],
+            ['33V WF 12.345 67.890', null],
+            ['33VCJ 1234 6789', null],
+            ['33VCJ 12.345 67.890', null],
+            ['33VWF1234 678, vi 33VWF98765432', null],
+            ['33TSU1234567890', null],            // gav longitud -2344 på kartsidorna
+            ['50m NV 1234 6789', null],
+            ['Vid bron', null],
+        ];
+        const MED_KARTA = [...new Set(SIDOR.map(s => s.sida)), 'obslosa.html', 'minkarta.html', 'sensorskiss.html'];
+        for (const sida of MED_KARTA) {
+            const p = await context.newPage();
             await p.goto(BASE + sida, { waitUntil: 'load' });
-            for (const text of ['Vid bron', '', null]) { // null = fältet lämnas orört
-                let svara;
-                svar = new Promise(r => { svara = r; });
-                await p.evaluate(() => openMapModal());
-                await p.waitForTimeout(300);
-                await Promise.all([p.waitForRequest(/nominatim.*reverse/), p.click('#mapContainer')]);
-                await p.click('#mapConfirmBtn');
-                const kartval = await p.inputValue(falt);
-                if (text !== null) await p.fill(falt, text);
-                svara();
-                await p.waitForFunction(() => /Provgatan/.test(document.getElementById('mapMgrsDisplay').textContent));
-                const efter = await p.inputValue(falt);
-                const vantad = text === null ? kartval + ', Provgatan, Provstad' : text;
-                krav(kartval && efter === vantad, sida + ': sent adressvar gjorde fältet till "' + efter + '", väntade "' + vantad + '"');
+            const avvik = await p.evaluate(KLISTRAT => {
+                const ut = [], nara = (a, b) => !!a && Math.abs(a[0] - b[0]) < 2e-5 && Math.abs(a[1] - b[1]) < 6e-5;
+                const las = m => { const x = parseStalleToLatLon(m); return x && [x.lat, x.lon]; };
+                for (let lat = 55.2; lat < 69.1; lat += 0.4) for (let lon = 10.9; lon < 24.2; lon += 0.4) {
+                    const m = MGRS.forward(lat, lon);
+                    if (!nara(MGRS.inverse(m), [lat, lon]) || !nara(las(m), [lat, lon])) ut.push('punkt ' + lat.toFixed(1) + ', ' + lon.toFixed(1) + ' blev ' + las(m));
+                }
+                for (const [lat, fel, ratt] of [[63.99, 'W', 'V'], [64.01, 'V', 'W']]) {
+                    const m = MGRS.forward(lat, 15.5).replace(ratt, fel);
+                    if (!nara(las(m), [lat, 15.5])) ut.push(m.slice(0, 5) + ' vid 64° nekas');
+                }
+                const falt = document.getElementById('stalle') || document.getElementById('plats');
+                const rad = falt || document.getElementById('mgrsSearch');
+                const klistra = (redan, text) => {
+                    const urklipp = new DataTransfer();
+                    urklipp.setData('text/plain', text);
+                    rad.value = redan;
+                    const orord = rad.dispatchEvent(new ClipboardEvent('paste', { clipboardData: urklipp, bubbles: true, cancelable: true }));
+                    return orord ? null : rad.value;
+                };
+                for (const [text, blir, grader, karta] of KLISTRAT) {
+                    let fick, vantad;
+                    if (falt) {
+                        fick = klistra('', text);
+                        vantad = grader ? MGRS.forward(...grader) : blir;
+                    } else {
+                        map.setView([10, 10], 5, { animate: false });
+                        handleSearch(text);
+                        const c = map.getCenter(), mal = grader || ((karta || blir) && MGRS.inverse(karta || blir));
+                        fick = Math.abs(c.lat - 10) < 0.01 ? null : mal && nara([c.lat, c.lng], mal) ? 'rätt plats' : 'fel plats: ' + c;
+                        vantad = mal ? 'rätt plats' : null;
+                    }
+                    if (fick !== vantad) ut.push('inklistrat "' + text + '" gav ' + fick + ', väntade ' + vantad);
+                }
+                // Står där redan en plats får den inte ligga kvar först i fältet.
+                if (falt) for (const [text, vantad] of [['33V WF 6789 123', '33V WF 6789 123'], ['33VWF6712\nvid bron', '33VWF6712 vid bron'], [', Storgatan 4', null]]) {
+                    const fick = klistra('33VWF 12345 67890, vid bron', text);
+                    if (fick !== vantad) ut.push('"' + text + '" inklistrat över en plats gav ' + fick + ', väntade ' + vantad);
+                }
+                // Text utan plats skrivs aldrig över av en koordinat som nekas.
+                if (falt && klistra('Vid bron', '33V WF 1234 678') !== null) ut.push('en nekad koordinat skrev över texten i fältet');
+                // Samma sak i sökraden: den förra sökningen får inte avgöra vart kartan går.
+                if (!falt) for (const [text, mal] of [['Pos 33V WF 6789 1234', '33VWF67891234'], ['vid 33V WF 6789 123', null]]) {
+                    map.setView([10, 10], 5, { animate: false });
+                    klistra('33VWF 12345 67890', text);
+                    handleSearch(rad.value);
+                    const c = map.getCenter();
+                    if (mal ? !nara([c.lat, c.lng], MGRS.inverse(mal)) : Math.abs(c.lat - 10) > 0.01) ut.push('"' + text + '" inklistrat efter en sökning flyttade kartan till ' + c);
+                }
+                return ut;
+            }, KLISTRAT);
+            krav(!avvik.length, sida + ': ' + avvik.length + ' avvikelser, bland annat ' + avvik.slice(0, 4).join(' · '));
+            // "Visa på karta" läser fältet när man trycker. Knappen mindes koordinaten som
+            // klistrades in, och visade den fast en ny inklistring hade nekats.
+            if (await p.evaluate(() => typeof showVerifyBtn === 'function')) {
+                const falt = sida === 'obslosa.html' ? '#plats' : '#stalle';
+                await p.evaluate(() => showVerifyBtn('33VWF 12345 67890'));
+                for (const [text, vantad] of [['33V WF 67890 12345, Storgatan 4', '33VWF 67890 12345'], ['33V WF 1234 678', null]]) {
+                    await p.fill(falt, text);
+                    await p.click('#verifyMapBtn');
+                    // Kartan ställs in strax efter att rutan öppnats.
+                    if (vantad) await p.waitForFunction(v => mapSelectedMgrs === v, vantad, { timeout: 5000 }).catch(() => {});
+                    else await p.waitForTimeout(400);
+                    const visar = await p.evaluate(() => {
+                        const oppen = document.getElementById('mapModal').classList.contains('open');
+                        closeMapModal();
+                        if (!oppen) return null;
+                        const c = mapInstance.getCenter(), mal = MGRS.inverse(mapSelectedMgrs);
+                        return Math.abs(c.lat - mal[0]) < 0.01 && Math.abs(c.lng - mal[1]) < 0.01 ? mapSelectedMgrs
+                            : mapSelectedMgrs + ' men kartan står på ' + MGRS.forward(c.lat, c.lng);
+                    });
+                    krav(visar === vantad, sida + ': "Visa på karta" med "' + text + '" i fältet visade ' + visar + ', väntade ' + vantad);
+                }
+                krav(await p.isHidden('#verifyMapBtn'), sida + ': "Visa på karta" står kvar fast fältet saknar koordinat');
             }
             await p.close();
         }
-        console.log('[tak] sent adressvar — tre fall på varje sida och på obslosa.html');
+        console.log('[tak] rutor över hela Sverige och ' + KLISTRAT.length + ' texter — inklistrade på sex sidor, sökta på två');
+
+        // Adressen hämtas i bakgrunden efter kartvalet. Svaret hålls inne tills provet
+        // släpper det, så ordningen är densamma varje gång. Utan service worker: den tar
+        // över sidan efter första varvet och hämtar förbi svaret här.
+        const utanSw = await browser.newContext({ serviceWorkers: 'block' });
+        let svar, overpassSvarar = false;
+        await utanSw.route('**/*', async route => {
+            const url = route.request().url(), headers = { 'Access-Control-Allow-Origin': '*' };
+            if (url.startsWith(BASE)) return route.continue();
+            if (overpassSvarar && /overpass|\/search/.test(url)) return route.fulfill({ json: /overpass/.test(url) ? { elements: [] } : [], headers });
+            if (!url.startsWith('https://nominatim.openstreetmap.org/reverse')) return route.abort();
+            const lat = new URL(url).searchParams.get('lat');
+            const adress = await svar;
+            if (adress === 'nekas') return route.abort();
+            return route.fulfill({ json: { address: adress === 'ö' ? { island: 'Ö ' + lat } : adress && { road: 'Gata ' + lat, town: 'Provstad' } }, headers });
+        });
+        await utanSw.route('**/ortnamn.json', route => route.fulfill({ json: [] }));
+
+        // Strax efter en publicering kan en ny sida få opsec.js ur den förra versionen. Den
+        // saknar tolken men läser fältet själv, här förenklat till att där alltid står en
+        // plats. En inklistrad koordinat ska ändå ersätta den.
+        for (const sida of MED_KARTA) {
+            const p = await utanSw.newPage();
+            await p.route('**/opsec.js', async route => {
+                const gammal = fs.readFileSync(path.join(__dirname, '../../opsec.js'), 'utf8').replace('window.mgrsUrText = function', 'window.finnsInte = function');
+                await route.fulfill({ body: gammal + '\nwindow.parseStalleToLatLon = () => ({ lat: 59, lon: 15 });', contentType: 'application/javascript' });
+            });
+            const sidfel = [];
+            p.on('pageerror', e => sidfel.push(e.message));
+            await p.goto(BASE + sida + '?mgrs=33VWF1234567890', { waitUntil: 'load' });
+            const blev = await p.evaluate(() => {
+                const rad = document.getElementById('stalle') || document.getElementById('plats') || document.getElementById('mgrsSearch');
+                const urklipp = new DataTransfer();
+                urklipp.setData('text/plain', '33V WF 67890 12345');
+                rad.value = '33VWF 12345 67890, Storgatan 4';
+                rad.dispatchEvent(new ClipboardEvent('paste', { clipboardData: urklipp, bubbles: true, cancelable: true }));
+                return rad.value;
+            });
+            krav(blev === '33V WF 67890 12345' && !sidfel.length, sida + ': med gammal opsec.js blev fältet "' + blev + '" ' + sidfel.slice(0, 2).join(' · '));
+            await p.close();
+        }
+        for (const sida of MED_KARTA.slice(0, 6)) {
+            const p = await utanSw.newPage();
+            const falt = sida === 'obslosa.html' ? '#plats' : '#stalle';
+            await p.goto(BASE + sida, { waitUntil: 'load' });
+            const oppna = async () => { await p.evaluate(() => openMapModal()); await p.waitForTimeout(300); };
+            // Ett tryck på kartan. Svaret bär gatan "Gata <latitud>", så det syns vems det är.
+            const tryck = async position => {
+                let slapp;
+                svar = new Promise(r => { slapp = r; });
+                const [fraga] = await Promise.all([p.waitForRequest(/nominatim.*reverse/), p.click('#mapContainer', { position })]);
+                return {
+                    adress: ', Gata ' + new URL(fraga.url()).searchParams.get('lat') + ', Provstad',
+                    // Efter adressen frågar sidan Overpass, eller söker på namnet om det är
+                    // en ö. Först då skrivs adressen in.
+                    svara: async (adress = true) => {
+                        const sist = adress === 'nekas' ? /nominatim/ : adress === 'ö' ? /\/search/ : /overpass/;
+                        await Promise.all([p.waitForEvent(overpassSvarar ? 'requestfinished' : 'requestfailed', r => sist.test(r.url())), slapp(adress)]);
+                        await p.waitForTimeout(80);
+                    },
+                };
+            };
+            for (const text of ['Vid bron', '', null]) { // null = fältet lämnas orört
+                await oppna();
+                const t = await tryck();
+                await p.click('#mapConfirmBtn');
+                const kartval = await p.inputValue(falt);
+                if (text !== null) await p.fill(falt, text);
+                await t.svara();
+                const efter = await p.inputValue(falt);
+                const vantad = text === null ? kartval + t.adress : text;
+                krav(kartval && efter === vantad, sida + ': sent adressvar gjorde fältet till "' + efter + '", väntade "' + vantad + '"');
+            }
+            // Två tryck i snabb följd: den sista punkten ska få sin egen adress.
+            for (const fall of ['bekräftat före svaren', 'första svaret sist', 'första svaret sist och Overpass svarar', 'en ö svarar sist', 'en ö svarar sist och namnsökningen svarar']) {
+                overpassSvarar = / och (Overpass|namnsökningen) svarar$/.test(fall);
+                await oppna();
+                const a = await tryck({ x: 120, y: 120 }), b = await tryck({ x: 320, y: 220 });
+                const mgrs = await p.evaluate(() => mapSelectedMgrs);
+                if (fall === 'bekräftat före svaren') { await p.click('#mapConfirmBtn'); await a.svara(); await b.svara(); }
+                else { await b.svara(); await a.svara(/^en ö/.test(fall) ? 'ö' : true); await p.click('#mapConfirmBtn'); }
+                const efter = await p.inputValue(falt);
+                krav(efter === mgrs + b.adress, sida + ': två tryck, ' + fall + ', gav "' + efter + '", väntade "' + mgrs + b.adress + '"');
+            }
+            overpassSvarar = false;
+            // Samma punkt två gånger, och det andra uppslaget nekas: adressen står kvar.
+            await oppna();
+            const forsta = await tryck(), andra = await tryck();
+            await forsta.svara();
+            await andra.svara('nekas');
+            await p.click('#mapConfirmBtn');
+            const dubbel = await p.inputValue(falt);
+            krav(forsta.adress === andra.adress && dubbel.endsWith(forsta.adress), sida + ': samma punkt två gånger gav "' + dubbel + '", väntade slutet "' + forsta.adress + '"');
+            // En plats utan adress, eller ett nekat uppslag: det snurrande hjulet ska släckas ändå.
+            for (const [adress, nar] of [[false, 'platsen saknar adress'], ['nekas', 'uppslaget nekas']]) {
+                await oppna();
+                await (await tryck()).svara(adress);
+                krav(await p.waitForSelector('#geoSpinner', { state: 'hidden', timeout: 5000 }).then(() => true, () => false), sida + ': hjulet snurrar vidare när ' + nar);
+            }
+            // I härdat läge skrivs namnet ur den egna ortnamnslistan, också det bara på sin egen punkt.
+            const hardat = await p.evaluate(() => {
+                localStorage.setItem('pmtiles.hardening', '{"active":true,"url":"x"}');
+                mapAddressPoint = '1,1';
+                mapSelectedAddress = '';
+                resolveFeaturePosition(2, 2, 'Sjön', 'lake', []);
+                localStorage.removeItem('pmtiles.hardening');
+                return mapSelectedAddress;
+            });
+            krav(hardat === '', sida + ': härdat läge skrev "' + hardat + '" på en annan punkt');
+            await p.close();
+        }
+        console.log('[tak] sena adressvar — tolv fall på varje sida och på obslosa.html');
 
         // Kort TNR (utan zonbokstav) = enhetens lokala tid, och utan månad eller år
         // den senaste tidpunkt som passar. Klockan fryses: felet med månadsskiftet
@@ -407,6 +715,8 @@ function lasZip(buf) {
         krav(await fuzz.evaluate(() => typeof allOk !== 'undefined' && allOk === true),
             'audit/tnr-fuzz.html är röd — öppna sidan och läs vilka fall som faller');
         console.log('[tak] kort TNR (' + KORTA.length + ' fall med fryst klocka) + tnr-fuzz kontrollerade');
+    } catch (e) {
+        fel.push('provet avbröts: ' + e.message.split('\n')[0]);
     } finally {
         if (browser) await browser.close();
         server.kill();

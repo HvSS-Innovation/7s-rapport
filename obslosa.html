@@ -488,7 +488,21 @@ const MGRS = (() => {
     }
     function gridSquare(E,Ns,zn){const s=(zn-1)%6,col=Math.floor(E/100000)-1,row=Math.floor(Ns/100000)%20;return COL_LETTERS[s][col]+ROW_LETTERS[s%2][row];}
     function forward(lat,lon){const utm=toUTM(lat,lon),sq=gridSquare(utm.E,utm.N,utm.zn),e=String(Math.floor(utm.E%100000)).padStart(5,'0'),n=String(Math.floor(utm.N%100000)).padStart(5,'0');return`${utm.zn}${utm.zl}${sq} ${e} ${n}`;}
-    function inverse(mgrsStr){var s=mgrsStr.replace(/\s+/g,'');var m=s.match(/^(\d{1,2})([C-X])([A-Z])([A-Z])(\d+)$/i);if(!m)return null;var zn=parseInt(m[1]),band=m[2].toUpperCase(),col=m[3].toUpperCase(),row=m[4].toUpperCase(),nums=m[5],half=nums.length/2;var easting=parseInt(nums.slice(0,half))*Math.pow(10,5-half);var northing=parseInt(nums.slice(half))*Math.pow(10,5-half);var e100k='ABCDEFGHJKLMNPQRSTUVWXYZ',n100k='ABCDEFGHJKLMNPQRSTUV';var colIdx=e100k.indexOf(col);if(colIdx<0)return null;var setNum=((zn-1)%6);var baseCol=(setNum%3)*8;easting+=(colIdx-baseCol+24)%24*1e5+1e5;var rowIdx=n100k.indexOf(row);if(rowIdx<0)return null;var baseRow=(setNum%2===0)?0:5;northing+=(rowIdx-baseRow+20)%20*1e5;var latBand='CDEFGHJKLMNPQRSTUVWX',bi=latBand.indexOf(band);if(bi<0)return null;var minNorth=(bi*8-80)*Math.PI/180;var a=6378137,f=1/298.257223563,e2=2*f-f*f;var ep2=e2/(1-e2);var lonOrigin=((zn-1)*6-180+3)*Math.PI/180;var M=northing;var mu=M/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256));var e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));var lat1=mu+((3*e1/2-27*e1*e1*e1/32)*Math.sin(2*mu))+((21*e1*e1/16-55*e1*e1*e1*e1/32)*Math.sin(4*mu))+((151*e1*e1*e1/96)*Math.sin(6*mu));var N1=a/Math.sqrt(1-e2*Math.sin(lat1)*Math.sin(lat1));var T1=Math.tan(lat1)*Math.tan(lat1);var C1=ep2*Math.cos(lat1)*Math.cos(lat1);var R1=a*(1-e2)/Math.pow(1-e2*Math.sin(lat1)*Math.sin(lat1),1.5);var D=(easting-500000)/(N1*0.9996);var lat2=lat1-((N1*Math.tan(lat1)/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*D*D*D*D/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*D*D*D*D*D*D/720));var lon2=lonOrigin+(D-(1+2*T1+C1)*D*D*D/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*D*D*D*D*D/120)/Math.cos(lat1);return[lat2*180/Math.PI,lon2*180/Math.PI];}
+    function inverse(mgrsStr) {
+        const s = mgrsStr.replace(/\s+/g, ''); const m = s.match(/^(\d{1,2})([C-X])([A-Z])([A-Z])(\d+)$/i); if (!m) return null;
+        const zn = parseInt(m[1]), band = m[2].toUpperCase(), col = m[3].toUpperCase(), row = m[4].toUpperCase();
+        const nums = m[5], half = nums.length / 2, easting = parseInt(nums.slice(0, half)) * Math.pow(10, 5 - half), northing = parseInt(nums.slice(half)) * Math.pow(10, 5 - half);
+        const setIdx = (zn-1)%6, colIdx = COL_LETTERS[setIdx].indexOf(col)+1, rowIdx = ROW_LETTERS[setIdx%2].indexOf(row), E2 = colIdx*100000+easting;
+        const bandIdx = 'CDEFGHJKLMNPQRSTUVWX'.indexOf(band), bandLat = -80+bandIdx*8+4, refN = toUTM(bandLat,(zn-1)*6-180+3).N;
+        let Ni = Math.floor(refN/2000000)*2000000+rowIdx*100000+northing; if(Ni<refN-1000000)Ni+=2000000; if(Ni>refN+1000000)Ni-=2000000;
+        const ai=6378137,fi=1/298.257223563,bi=ai*(1-fi),e2i=(ai*ai-bi*bi)/(ai*ai),ep2i=e2i/(1-e2i),k0i=0.9996;
+        const mu=(Ni/k0i)/(ai*(1-e2i/4-3*e2i*e2i/64-5*e2i*e2i*e2i/256)),e1=(1-Math.sqrt(1-e2i))/(1+Math.sqrt(1-e2i));
+        const phi1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu);
+        const N1=ai/Math.sqrt(1-e2i*Math.sin(phi1)**2),T1=Math.tan(phi1)**2,C1=ep2i*Math.cos(phi1)**2,R1=ai*(1-e2i)/Math.pow(1-e2i*Math.sin(phi1)**2,1.5),D=(E2-500000)/(N1*k0i);
+        const lat2=phi1-(N1*Math.tan(phi1)/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2i)*D**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep2i-3*C1*C1)*D**6/720);
+        const lon2=((zn-1)*6-180+3)*Math.PI/180+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep2i+24*T1*T1)*D**5/120)/Math.cos(phi1);
+        return [lat2*180/Math.PI,lon2*180/Math.PI];
+    }
     return{forward,inverse};
 })();
 
@@ -500,21 +514,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const raw = (e.clipboardData || window.clipboardData).getData('text');
         const coord = extractCoord(raw);
         if (coord) { e.preventDefault(); field.value = coord; field.style.outline = '2px solid var(--accent)'; setTimeout(() => field.style.outline = '', 800); showVerifyBtn(coord); }
+        // En koordinat som inte går att lita på ersätter också platsen som redan står
+        // där. Annars hade den gamla stått kvar först, och det är den första som gäller.
+        else if (window.mgrsUrText(raw) !== null && window.parseStalleToLatLon(field.value)) { e.preventDefault(); field.value = raw.replace(/\s+/g, ' ').trim(); }
     });
 });
+// opsec.js skriver över den här. Är filen kvar från en äldre version säger tolken nej,
+// och då ersätter det som klistras in hela fältet i stället för att hamna efter det.
+window.mgrsUrText = window.mgrsUrText || (() => false);
 function extractCoord(text) {
-    const mgrs = text.match(/\d{1,2}\s?[C-X]\s?[A-Z]{2}\s?\d{3,5}\s?\d{3,5}/i);
-    if (mgrs) {
-        const digits = mgrs[0].replace(/\s+/g, '');
-        const m = digits.match(/^(\d{1,2})([C-X])([A-Z]{2})(\d+)$/i);
-        if (m) {
-            const nums = m[4];
-            const half = Math.floor(nums.length / 2);
-            const east = nums.slice(0, half).padEnd(5, '0').slice(0, 5);
-            const north = nums.slice(half).padEnd(5, '0').slice(0, 5);
-            return `${m[1]}${m[2].toUpperCase()}${m[3].toUpperCase()} ${east} ${north}`;
-        }
-    }
+    // MGRS tolkas av mgrsUrText i opsec.js. Går siffrorna inte att lita på lämnas
+    // texten som den är.
+    const m = window.mgrsUrText(text);
+    if (m && m.e.length > 2) return `${m.ruta} ${m.e.padEnd(5, '0')} ${m.n.padEnd(5, '0')}`;
+    if (m !== null) return null;
     const ll = text.match(/(-?\d{1,3}\.\d{2,})\s*[,/;\s]\s*(-?\d{1,3}\.\d{2,})/);
     if (ll) {
         const a = parseFloat(ll[1]), b = parseFloat(ll[2]);
@@ -539,6 +552,9 @@ function showVerifyBtn(mgrsStr) {
         row.parentNode.insertBefore(btn, row.nextSibling);
     }
     btn.style.display = ''; btn.onclick = function() {
+        // Fältet kan ha ändrats sedan knappen kom fram.
+        mgrsStr = extractCoord(document.getElementById('plats').value);
+        if (!mgrsStr) { btn.style.display = 'none'; return; }
         var ll = MGRS.inverse(mgrsStr); if (!ll) return;
         openMapModal();
         var wait = setInterval(function() {
@@ -731,7 +747,17 @@ let mapSelectedAddress = '';
 let mapConfirmed = false;
 let mapViewportRestore = null;
 
+// Adressen hör till en bestämd punkt. Väljs en ny innan svaren har kommit får
+// svaren för den förra inte skrivas in.
+let mapAddressPoint = '';
+function setMapAddress(lat, lon, parts) {
+    if (mapAddressPoint !== lat + ',' + lon) return;
+    mapSelectedAddress = parts.filter(Boolean).join(', ') || mapSelectedAddress;
+    updateMapDisplay();
+}
+
 function reverseGeocode(lat, lon) {
+    mapAddressPoint = lat + ',' + lon;
     mapSelectedAddress = '';
     if (!navigator.onLine || isHardened()) { lmLookup(lat, lon, []); return; }
     fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=sv&zoom=19`)
@@ -750,7 +776,7 @@ function reverseGeocode(lat, lon) {
                 overpassLookup(lat, lon, mainRoad, houseNum, area);
             }
         })
-        .catch(() => { const sp = document.getElementById('geoSpinner'); if (sp) sp.classList.add('hidden'); });
+        .catch(() => setMapAddress(lat, lon, []));
 }
 
 function overpassLookup(lat, lon, mainRoad, houseNum, area) {
@@ -768,8 +794,7 @@ function overpassLookup(lat, lon, mainRoad, houseNum, area) {
             if (lake && !mainRoad) {
                 resolveFeaturePosition(lat, lon, lake.tags.name, 'lake', addressParts);
             } else if (addressParts.length) {
-                mapSelectedAddress = addressParts.join(', ');
-                updateMapDisplay();
+                setMapAddress(lat, lon, addressParts);
             } else {
                 lmLookup(lat, lon, addressParts);
             }
@@ -777,7 +802,7 @@ function overpassLookup(lat, lon, mainRoad, houseNum, area) {
         .catch(() => {
             const street = mainRoad ? (mainRoad + (houseNum ? ' ' + houseNum : '')) : '';
             const parts = [street, area].filter(Boolean);
-            if (parts.length) { mapSelectedAddress = parts.join(', '); updateMapDisplay(); }
+            if (parts.length) setMapAddress(lat, lon, parts);
             else lmLookup(lat, lon, parts);
         });
 }
@@ -796,7 +821,7 @@ function buildAddress(els, mainRoad, houseNum, area) {
 
 let _lmData = null;
 function lmLookup(lat, lon, addressParts) {
-    const done = () => { if (addressParts.length) { mapSelectedAddress = addressParts.join(', '); updateMapDisplay(); } };
+    const done = () => setMapAddress(lat, lon, addressParts);
     const search = (data) => {
         _lmData = data;
         let best = null, bestDist = Infinity;
@@ -817,8 +842,7 @@ function lmLookup(lat, lon, addressParts) {
 function isHardened() { try { const s = JSON.parse(localStorage.getItem("pmtiles.hardening") || "{}"); return s.active === true && !!s.url; } catch (e) { return false; } }
 function resolveFeaturePosition(lat, lon, name, type, addressParts) {
     if (!navigator.onLine || isHardened()) {
-        mapSelectedAddress = [name, ...addressParts].filter(Boolean).join(', ');
-        updateMapDisplay();
+        setMapAddress(lat, lon, [name, ...addressParts]);
         return;
     }
     fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(name)}&format=json&limit=1`)
@@ -836,14 +860,9 @@ function resolveFeaturePosition(lat, lon, name, type, addressParts) {
                     prefix = dir + ' ' + name;
                 }
             }
-            const allParts = [prefix, ...addressParts].filter(Boolean);
-            mapSelectedAddress = allParts.join(', ');
-            updateMapDisplay();
+            setMapAddress(lat, lon, [prefix, ...addressParts]);
         })
-        .catch(() => {
-            mapSelectedAddress = [name, ...addressParts].filter(Boolean).join(', ');
-            updateMapDisplay();
-        });
+        .catch(() => setMapAddress(lat, lon, [name, ...addressParts]));
 }
 
 function computeDirection(ns, ew, t) {

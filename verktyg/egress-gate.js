@@ -135,7 +135,9 @@ const REQUIRED_MARKERS = {
     'sensorskiss-export.js': ['isHardened()', 'renderHardenedStatic'],
     'topo-overlay.js': ['isHardened()'],
     'pmtiles-layer.js': ['isPrefetched', 'HVHardened', 'renderHardenedStatic'],
-    'service-worker.js': ['swHardened(', 'hardenedMiss(', 'HARDENED_SET', 'jobUrlAllowed('],
+    // no-cache: annars tar installationen gamla filer ur webbläsarens cache, och de blir
+    // kvar utan nät och i härdat läge.
+    'service-worker.js': ['swHardened(', 'hardenedMiss(', 'HARDENED_SET', 'jobUrlAllowed(', "cache: 'no-cache'"],
     'shared/hardened-guard.js': ['HARDENED_SET', 'window.fetch', 'XMLHttpRequest.prototype.open', 'sendBeacon'],
     'shared/map-hardat-modal.js': ['checkPrefetched']
 };
