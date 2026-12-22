@@ -72,6 +72,13 @@ window.tnrZonBokstav = function (datum) {
 // Månaden prövas före zonen, så "151200NOV2026" är november utan zon och inte
 // zon N + okänd månad. Allt annat — okänd månad ("MAJ"), skräp på slutet —
 // är ogiltigt; tidigare föll det tyst tillbaka på innevarande månad.
+//
+// Saknas månad eller år är stämpeln den senaste tidpunkt som passar, räknat
+// från nu. Tidigare antogs alltid innevarande månad: "302350" exporterad den
+// 1 december kl 00:05 blev 30 december, alltså en månad fram i tiden. Upp till
+// ett dygn framåt godtas (fel dag eller fel zon) så att en sådan stämpel inte
+// kastas en hel månad bakåt; cotTider kapar den till nu.
+var TNR_FRAM_MAX = 24 * 3600000;
 var TNR_MAN = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 var TNR_RE = /^(\d{2})(\d{2})(\d{2})\s*([A-Z])?(?:\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s*(\d{4})?)?$/;
 window.parseTnrStrict = function (tnr) {
@@ -81,30 +88,52 @@ window.parseTnrStrict = function (tnr) {
   var now = new Date();
   var dd = parseInt(m[1], 10), hh = parseInt(m[2], 10), mm = parseInt(m[3], 10);
   var zon = m[4] ? tnrZonTimmar(m[4]) : null;
-  var month = m[5] ? TNR_MAN.indexOf(m[5]) : now.getMonth();
-  var year = m[6] ? parseInt(m[6], 10) : now.getFullYear();
   if (hh > 23 || mm > 59 || dd < 1 || dd > 31) return null;
-  var d = new Date(Date.UTC(year, month, dd, hh, mm, 0));
-  if (isNaN(d.getTime())) return null;
-  // Round-trip: normaliserade Date.UTC bort ett omöjligt datum? Då är stämpeln
-  // ogiltig, inte "tolkad".
-  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month ||
-      d.getUTCDate() !== dd || d.getUTCHours() !== hh || d.getUTCMinutes() !== mm) {
-    return null;
+  // Senaste först: nästa, innevarande, förra (månad, eller år om månaden står
+  // utskriven). Fullständig stämpel prövas bara som den står. "Nästa" behövs
+  // när zonbokstaven ligger på andra sidan ett månadsskifte från enhetens zon.
+  var steg = m[6] ? [0] : [1, 0, -1];
+  for (var i = 0; i < steg.length; i++) {
+    var month = m[5] ? TNR_MAN.indexOf(m[5]) : now.getMonth() + steg[i];
+    var year = m[6] ? parseInt(m[6], 10) : now.getFullYear() + (m[5] ? steg[i] : 0);
+    if (month < 0) { month = 11; year--; }
+    if (month > 11) { month = 0; year++; }
+    var d = new Date(Date.UTC(year, month, dd, hh, mm, 0));
+    // Round-trip: normaliserade Date.UTC bort ett omöjligt datum? Då finns
+    // inte datumet den månaden — det ska inte "tolkas" till ett annat.
+    if (isNaN(d.getTime()) || d.getUTCFullYear() !== year || d.getUTCMonth() !== month ||
+        d.getUTCDate() !== dd || d.getUTCHours() !== hh || d.getUTCMinutes() !== mm) continue;
+    // Väggklockan är giltig — räkna nu om den till UTC.
+    var lokal = new Date(year, month, dd, hh, mm, 0);
+    // Timmen som går två gånger när sommartiden slutar: det senare varvet, om
+    // det redan har inträffat.
+    var igen = new Date(lokal.getTime() + 3600000);
+    if (igen <= now && igen.getHours() === hh && igen.getMinutes() === mm) lokal = igen;
+    var t = zon !== null ? d.getTime() - zon * 3600000 : lokal.getTime();
+    if (!m[6] && t > now.getTime() + TNR_FRAM_MAX) continue;
+    // Klockslag som inte finns lokalt (timmen som hoppas över vid sommartid)
+    // flyttas av Date en timme framåt. Det är en ogiltig stämpel, inte 03:30.
+    if (zon === null && (lokal.getHours() !== hh || lokal.getMinutes() !== mm)) return null;
+    return new Date(t).toISOString();
   }
-  // Väggklockan är giltig — räkna nu om den till UTC.
-  if (zon !== null) return new Date(d.getTime() - zon * 3600000).toISOString();
-  var lokal = new Date(year, month, dd, hh, mm, 0);
-  // Klockslag som inte finns lokalt (timmen som hoppas över vid sommartid)
-  // flyttas av Date en timme framåt. Det är en ogiltig stämpel, inte 03:30.
-  if (lokal.getHours() !== hh || lokal.getMinutes() !== mm) return null;
-  return lokal.toISOString();
+  return null;
+};
+
+// Kort stämpel → lång, för omkopplaren Kort/Lång på CoT-sidorna. Månad, år och
+// zonbokstav tas ur tidpunkten stämpeln betyder. Tidigare togs de ur dagens
+// datum: "302350" omkopplad strax efter midnatt den 1 december blev
+// 302350ADEC2026, både i rapporttexten och i TAK-filen. Ogiltig stämpel → null.
+window.tnrKortTillLang = function (kort) {
+  var iso = window.parseTnrStrict(kort);
+  if (!iso) return null;
+  var d = new Date(iso);
+  return kort + window.tnrZonBokstav(d) + TNR_MAN[d.getMonth()] + d.getFullYear();
 };
 
 // ── CoT-tider ───────────────────────────────────────────────────────────────
 // En sanning för index/ah/scrim/what/weft:
 //   time  = när händelsen SKAPADES (nu)
-//   start = observationstiden (Stund); tom eller ogiltig Stund → nu
+//   start = observationstiden (Stund); tom, ogiltig eller framtida Stund → nu
 //   stale = nu + COT_STALE_TIMMAR
 // Tidigare sattes time = start = Stund och stale = Stund + 30 min, så en
 // observation äldre än en halvtimme bar en redan passerad utgångstid.
@@ -114,7 +143,7 @@ window.cotTider = function (stund) {
   var obs = (stund && stund !== '-') ? window.parseTnrStrict(stund) : null;
   return {
     time: nu.toISOString(),
-    start: obs || nu.toISOString(),
+    start: obs && new Date(obs) <= nu ? obs : nu.toISOString(),
     stale: new Date(nu.getTime() + window.COT_STALE_TIMMAR * 3600000).toISOString()
   };
 };

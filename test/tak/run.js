@@ -6,6 +6,8 @@
 //   - manifestet ligger i MANIFEST/manifest.xml (ATAK läser det bara därifrån)
 //   - CoT-typen har ett tecken per led (a-h-A-M-F-Q, inte a-h-A-MFQ)
 //   - start = observationstiden i UTC, zonbokstaven avräknad
+//   - kort TNR vid månads- och årsskifte hamnar bakåt i tiden, inte en månad fram,
+//     även när omkopplaren Kort/Lång har skrivit ut månaden
 //   - time = nu, stale = nu + 24 h (inte utgången redan vid skapandet)
 //   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
 //   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
@@ -228,20 +230,73 @@ function lasZip(buf) {
             await page.close();
         }
 
-        // Kort TNR (utan zonbokstav) = enhetens lokala tid.
+        // Kort TNR (utan zonbokstav) = enhetens lokala tid, och utan månad eller år
+        // den senaste tidpunkt som passar. Klockan fryses: felet med månadsskiftet
+        // syntes bara den 1:a, så ett test mot dagens datum hade nästan alltid
+        // varit grönt.
         const page = await context.newPage();
         await page.goto(BASE + 'index.html', { waitUntil: 'load' });
-        const kort = await page.evaluate(() => {
-            if (typeof cotTider !== 'function') return 'cotTider saknas';
-            const d = new Date(cotTider('151200').start);
-            return d.getDate() + ' ' + d.getHours() + ':' + d.getMinutes();
-        });
-        krav(kort === '15 12:0', 'kort TNR 151200 blev lokalt "' + kort + '", väntade dag 15 kl 12:00');
+        const KORTA = [
+            // nu, stund, väntad start ('nu' = ogiltig eller framtida stund)
+            ['2026-12-22T11:00:00.000Z', '151200', '2026-12-15T11:00:00.000Z', 'lokal tid samma månad'],
+            ['2026-11-30T23:05:00.000Z', '302350', '2026-11-30T22:50:00.000Z', '1 december, gårdagens observation'],
+            ['2026-10-31T23:05:00.000Z', '312350', '2026-10-31T22:50:00.000Z', '1 november, dag 31 finns inte i november'],
+            ['2026-12-31T23:05:00.000Z', '312350', '2026-12-31T22:50:00.000Z', 'nyår, utan månad'],
+            ['2026-12-31T23:05:00.000Z', '312350ADEC', '2026-12-31T22:50:00.000Z', 'nyår, månad utan år'],
+            ['2026-12-31T22:30:00.000Z', '312330A', '2026-12-31T22:30:00.000Z', 'nyårsafton, zonbokstav'],
+            ['2026-11-30T23:30:00.000Z', '302330Z', '2026-11-30T23:30:00.000Z', 'Zulu ligger kvar i november, enheten i december'],
+            ['2026-12-31T23:30:00.000Z', '010030A', '2026-12-31T23:30:00.000Z', 'nyårsnatten, zonbokstav'],
+            ['2026-11-30T22:30:00.000Z', '010030B', '2026-11-30T22:30:00.000Z', 'zonen är redan i december, enheten i november'],
+            ['2026-12-22T11:00:00.000Z', '221700', 'nu', 'några timmar fram i tiden'],
+            ['2026-12-22T11:00:00.000Z', '241200ZDEC2026', 'nu', 'fullständig stämpel i framtiden'],
+            ['2027-03-01T11:00:00.000Z', '302350', 'nu', 'dag 30 har inte inträffat, februari saknar den'],
+            ['2027-03-28T10:00:00.000Z', '280230', 'nu', 'timmen som hoppas över vid sommartid'],
+        ];
+        for (const [nu, stund, vantad, vad] of KORTA) {
+            await page.clock.setFixedTime(new Date(nu));
+            const start = await page.evaluate(s => typeof cotTider === 'function' ? cotTider(s).start : 'cotTider saknas', stund);
+            krav(start === (vantad === 'nu' ? nu : vantad),
+                'stund ' + stund + ' (' + vad + '), nu ' + nu + ': start ' + start + ', väntade ' + vantad);
+        }
+        await page.close();
 
-        await page.goto(BASE + 'audit/tnr-fuzz.html', { waitUntil: 'load' });
-        krav(await page.evaluate(() => typeof allOk !== 'undefined' && allOk === true),
+        // Omkopplaren Kort/Lång skriver ut månad, år och zon. De ska komma ur
+        // tidpunkten stämpeln betyder, annars bär både rapporttexten och TAK-filen
+        // fel månad.
+        const OMKOPPLADE = [
+            ['2026-11-30T23:05:00.000Z', '302350', '302350ANOV2026', '2026-11-30T22:50:00.000Z', '1 december, gårdagens observation'],
+            ['2026-12-31T23:05:00.000Z', '312350', '312350ADEC2026', '2026-12-31T22:50:00.000Z', 'nyår'],
+            ['2027-03-28T06:00:00.000Z', '272200', '272200AMAR2027', '2027-03-27T21:00:00.000Z', 'natten då sommartiden börjar'],
+            ['2027-07-10T10:00:00.000Z', '101145', '101145BJUL2027', '2027-07-10T09:45:00.000Z', 'sommartid'],
+            ['2027-10-31T01:30:00.000Z', '310230', '310230AOCT2027', '2027-10-31T01:30:00.000Z', 'andra varvet i timmen när sommartiden slutar'],
+            ['2026-12-22T11:00:00.000Z', '321200', '321200', '2026-12-22T11:00:00.000Z', 'ogiltig dag lämnas orörd'],
+        ];
+        for (const sida of new Set(SIDOR.map(s => s.sida))) {
+            const p = await context.newPage();
+            await p.goto(BASE + sida, { waitUntil: 'load' });
+            for (const [nu, kort, lang, start, vad] of OMKOPPLADE) {
+                await p.clock.setFixedTime(new Date(nu));
+                const x = await p.evaluate(k => {
+                    const falt = document.getElementById('stund');
+                    falt.value = k;
+                    toggleTnrFormat();
+                    const lang = falt.value, start = cotTider(lang).start;
+                    toggleTnrFormat();
+                    return { lang, start, tillbaka: falt.value };
+                }, kort);
+                krav(x.lang === lang, sida + ': ' + kort + ' omkopplad (' + vad + ') blev ' + x.lang + ', väntade ' + lang);
+                krav(x.start === start, sida + ': ' + kort + ' omkopplad (' + vad + ') gav start ' + x.start + ', väntade ' + start);
+                krav(x.tillbaka === kort, sida + ': ' + kort + ' fram och tillbaka blev ' + x.tillbaka);
+            }
+            await p.close();
+        }
+        console.log('[tak] omkopplaren Kort/Lång — ' + OMKOPPLADE.length + ' fall på varje sida');
+
+        const fuzz = await context.newPage();
+        await fuzz.goto(BASE + 'audit/tnr-fuzz.html', { waitUntil: 'load' });
+        krav(await fuzz.evaluate(() => typeof allOk !== 'undefined' && allOk === true),
             'audit/tnr-fuzz.html är röd — öppna sidan och läs vilka fall som faller');
-        console.log('[tak] kort TNR + tnr-fuzz kontrollerade');
+        console.log('[tak] kort TNR (' + KORTA.length + ' fall med fryst klocka) + tnr-fuzz kontrollerade');
     } finally {
         if (browser) await browser.close();
         server.kill();
