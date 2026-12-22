@@ -20,21 +20,24 @@ jobs:
         with:
           issue-number: ${{ github.event.issue.number }}
           body: |
-            Tack for din feedback! Vi har tagit emot ditt arende och tittar pa det sa snart vi kan.
+            Tack för din feedback! Vi har tagit emot ditt ärende och tittar på det så snart vi kan.
 
             / 7srapport.com
 
   notify-resolved:
     runs-on: ubuntu-latest
-    if: github.event.action == 'closed'
+    # Bara ärenden som stängs som klara. Utan villkoret skulle även frågor och
+    # avslagna förslag få beskedet att en ändring finns live. De stängs som
+    # "not planned", eftersom vanlig stängning räknas som klar.
+    if: github.event.action == 'closed' && github.event.issue.state_reason == 'completed'
     steps:
       - name: Losningsmeddelande
         uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
         with:
           issue-number: ${{ github.event.issue.number }}
           body: |
-            Detta arende ar nu atgardat! Andringen finns live pa [7srapport.com](https://7srapport.com).
+            Detta ärende är nu åtgärdat! Ändringen finns live på [7srapport.com](https://7srapport.com).
 
-            Tack for att du hjalper oss forbattra verktygen!
+            Tack för att du hjälper oss att förbättra verktygen!
 
             / 7srapport.com
