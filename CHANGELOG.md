@@ -3,6 +3,21 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.46 — 2026-12-22 — Småfel rättade
+
+- **Rättat: TAK-tiden kunde hamna en månad fel vid månadsskifte.** En kort tidsangivelse utan månad fick alltid innevarande månad, så `302350` som exporterades strax efter midnatt den 1 december blev den 30 december. Nu läses den som den senaste gången den dagen och tiden inföll, längst en månad bakåt, och samma sak gäller året när bara månaden är utskriven. Pekar tiden högst ett dygn framåt sätts den till nu. Omkopplaren Kort/Lång skriver ut samma månad, så att rapporttexten och TAK-filen säger samma sak. Gäller 7S, A–H, SCRIM, WEFT och WHAT.
+- **Rättat: "Glöm enheten" missade Härdat lägets databas** i webbläsare som inte kan lista sina databaser. Där låg läget och spärrloggen kvar.
+- **DRÖNDRIFT fungerar utan nät.** Sidan var den enda i menyn som saknades i service workerns förcache.
+- **Linjebyggnad (ärende 77):** stegen är borttagen ur utrustningslistan, en rad förklarar när det behövs två tfnapp M/37, och texterna om dragavlastning, maskering och prov är rättade.
+- **PEDARS (ärende 84):** ved kan anges i säckar. Stavfelet "feelbeskrivning" är rättat.
+- **OBO:** hjälptexten säger att tomma fält blir streck i rapporten, vilket de blir. Rubriken i rutan "Vår uppgift" klarar kontrasten 4,5:1 i mörkt läge.
+- **UPK:** MGRS-koordinater i södra delen av zonband U (mellan 48° och 49,7° nord) hamnade 2 000 km för långt norrut.
+- **Härdat-testet** säger vilka knappar man trycker på, och "Kopiera till urklipp (Signal)" och "Dela till TAK" är två steg. Testet görs i den installerade appen, eftersom iPhone sparar för sig i appen och i Safari, och listan säger hur man hittar den där. Omladdningen bockas inte längre av automatiskt. Listan sa att appen aldrig uppdateras i härdat läge, men med nätet på kan den göra det. Sparade svar från den gamla listan nollställs.
+- **Landskapsväljaren:** ett landskap som valts bort på pekskärm ser inte längre valt ut.
+- **Stavningskontroll och autokorrigering är avstängda** även i VÄDER:s redigerbara textruta och i lagernamnen i Minkarta och Sensorskiss.
+- **Feedback-boten på GitHub** ska skriva "åtgärdat, finns live" bara på ärenden som stängs som klara. Båda dess texter har fått å, ä och ö.
+- **Provat** i Chromium på 390 px bredd: varje rättning ovan utom boten, som inte går att prova förrän ett ärende stängs. `test/tak/run.js` prövar tiden med fryst klocka: tretton stämplar, och omkopplaren i sex fall på var och en av de fem sidorna. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/obo/verify.mjs`, `verktyg/test-skyttebok-sig.js`, `verktyg/test-ovningspass.js` och egress-gaten är gröna. Inte provat på en riktig telefon.
+
 ## v0.3.45 — 2026-12-21 — Lugnare utseende på hela sajten
 
 - **Ny gemensam stil i `shared/stil.css`**, som laddas sist på alla publika sidor. Den gäller bara skärm, så utskrifterna följer sidornas egna regler. Rubriker och etiketter står i vanlig skrift i stället för gröna spärrade versaler, varje vy har en grön huvudknapp och resten är neutrala, och "Nollställ" har röd text i stället för röd platta. Förkortningar som FORS och PEDARS är kvar i versaler.

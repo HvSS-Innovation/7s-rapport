@@ -212,11 +212,12 @@
 
     <div class="progress-row">
       <span class="progress-label">Packad</span>
-      <span class="progress-num" id="progNum">0 / 9</span>
+      <span class="progress-num" id="progNum">0 / 8</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
 
     <div id="utrItems"></div>
+    <p class="hint">Två tfnapp M/37 behövs för att prova förbindelsen, en i varje ände. Bygger ni från en stabsplats räcker det med en, eftersom ni då provar mot stabsplatsen.</p>
 
     <div class="actions">
       <button class="btn btn-danger" type="button" id="resetUtr">Nollställ</button>
@@ -231,7 +232,7 @@
     <div class="dumpil-list">
       <div class="dumpil-row">
         <span class="dumpil-letter">D</span>
-        <div class="dumpil-body"><div class="dumpil-name">Dragavlastad</div><div class="dumpil-desc">Skarven är dragavlastad — drag i kabeln tas upp av en knut eller fäste, inte av själva ledarna.</div></div>
+        <div class="dumpil-body"><div class="dumpil-name">Dragavlastad</div><div class="dumpil-desc">Skarven är dragavlastad — drag i kabeln tas upp av ledarna, inte av skarven.</div></div>
       </div>
       <div class="dumpil-row">
         <span class="dumpil-letter">U</span>
@@ -239,11 +240,11 @@
       </div>
       <div class="dumpil-row">
         <span class="dumpil-letter">M</span>
-        <div class="dumpil-body"><div class="dumpil-name">Maskerad</div><div class="dumpil-desc">Skarven är maskerad — döljs mot insyn och röjning från egen och fientlig sida.</div></div>
+        <div class="dumpil-body"><div class="dumpil-name">Maskerad</div><div class="dumpil-desc">Skarven är maskerad — döljs från observation från luft och mark.</div></div>
       </div>
       <div class="dumpil-row">
         <span class="dumpil-letter">P</span>
-        <div class="dumpil-body"><div class="dumpil-name">Provad</div><div class="dumpil-desc">Förbindelsen är funktionsprovad i båda riktningar och fungerar.</div></div>
+        <div class="dumpil-body"><div class="dumpil-name">Provad</div><div class="dumpil-desc">Förbindelsen är provad och fungerar.</div></div>
       </div>
       <div class="dumpil-row">
         <span class="dumpil-letter">I</span>
@@ -322,8 +323,7 @@
     { id:'tfn',    title:'Tfnapp M/37',               qty:'2 st' },
     { id:'batt',   title:'Batterier till tfnapp M/37',qty:'' },
     { id:'vaska',  title:'Linjeväskor',               qty:'2 st' },
-    { id:'skarv',  title:'Skarvutrustning + littreringsbrickor', qty:'' },
-    { id:'stege',  title:'Stege',                     qty:'7 steg' }
+    { id:'skarv',  title:'Skarvutrustning + littreringsbrickor', qty:'' }
   ];
 
   let state = loadState();

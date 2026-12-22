@@ -52,7 +52,10 @@
             '.lo-mapwrap{flex:1 1 55%;min-width:0;position:relative;background:#132613;display:flex;align-items:center;justify-content:center;padding:8px}',
             '.lo-svg{width:100%;height:100%;touch-action:manipulation}',
             '.lo-land{fill:#3a6e3a;stroke:#0d1f0d;stroke-width:1;cursor:pointer;transition:fill 0.12s}',
-            '.lo-land:hover,.lo-land.lo-hover{fill:#62b562}',
+            // Bara med mus. På pekskärm ligger :hover kvar efter trycket, och ett
+            // landskap som just tagits ur kön såg då fortfarande valt ut.
+            '.lo-land.lo-hover{fill:#62b562}',
+            '@media (hover:hover){.lo-land:hover{fill:#62b562}}',
             // Flytande etikett som följer muspekaren och visar landskapets namn.
             '.lo-tip{position:absolute;pointer-events:none;left:0;top:0;z-index:5;background:rgba(13,31,13,0.96);border:1px solid #62b562;',
                 'color:#eafaea;padding:4px 11px;border-radius:7px;font-size:0.92rem;font-weight:700;white-space:nowrap;',
@@ -70,7 +73,8 @@
             '.lo-group-h{font-size:0.78rem;color:#8aaa8a;margin:12px 4px 4px;font-weight:700}',
             '.lo-group-h:first-child{margin-top:2px}',
             '.lo-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #1e3d1e;border-radius:6px;margin-bottom:5px;cursor:pointer;background:#0f240f}',
-            '.lo-row:hover,.lo-row.lo-hover{border-color:#356b35;background:#133013}',
+            '.lo-row.lo-hover{border-color:#356b35;background:#133013}',
+            '@media (hover:hover){.lo-row:hover{border-color:#356b35;background:#133013}}',
             '.lo-row.lo-queued{border-color:#4caf50;background:#15331a}',
             '.lo-row.lo-soon{opacity:0.55;cursor:not-allowed}',
             '.lo-row-main{flex:1;min-width:0}',
@@ -569,9 +573,10 @@
             renderAll();
         }
 
+        var harMus = !global.matchMedia || global.matchMedia('(hover: hover)').matches;
         function setHover(id, on) {
-            if (pathEls[id]) pathEls[id].classList.toggle('lo-hover', on);
-            if (rowEls[id]) rowEls[id].classList.toggle('lo-hover', on);
+            if (pathEls[id]) pathEls[id].classList.toggle('lo-hover', on && harMus);
+            if (rowEls[id]) rowEls[id].classList.toggle('lo-hover', on && harMus);
             if (on) {
                 var p = presetFor(id);
                 hoverEl.textContent = p ? p.namn : '';

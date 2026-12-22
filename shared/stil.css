@@ -90,7 +90,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* Grön text på grön platta behöver den ljusare gröna för 4,5:1 i mörkt läge. */
 .btn-add { background: var(--accent-dim); }
 html:not([data-theme="light"]) { --btn-fg-active: var(--accent-hover); --suit-4: #ff7b73; }
-html:not([data-theme="light"]) :is(.section-letter, .step-letter, .btn-add, .xfer-strikt, .tab-btn.active, .btn-ghost, .steg-nav button.aktiv, .beta, .wiz-pill.is-current, .ui-mock-frame .mock-sig-badge, .ui-mock-frame .pass-status, .ui-mock-frame .chip.godkand) { color: var(--accent-hover); }
+html:not([data-theme="light"]) :is(.section-letter, .step-letter, .btn-add, .xfer-strikt, .var-uppgift-box .sub-label, .tab-btn.active, .btn-ghost, .steg-nav button.aktiv, .beta, .wiz-pill.is-current, .ui-mock-frame .mock-sig-badge, .ui-mock-frame .pass-status, .ui-mock-frame .chip.godkand) { color: var(--accent-hover); }
 html[data-theme="light"] .march-letter { color: #fff; }
 html[data-theme="light"] .prog-avvik { color: #9a5c00; }
 .v-larm { color: var(--danger-text); }

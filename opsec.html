@@ -76,7 +76,7 @@
   <ul>
     <li><b>localStorage</b> — kartcache, TNR-format, sliders, formdata, sparade offline-områden, PMTiles-inställningar</li>
     <li><b>sessionStorage</b> — tillfällig flik-data</li>
-    <li><b>IndexedDB</b> — minkarta- och sensorskiss-ritningar</li>
+    <li><b>IndexedDB</b> — minkarta- och sensorskiss-ritningar samt Härdat lägets status och spärrlogg</li>
     <li><b>Cache API</b> — Service Workerns offline-bundle (HTML, JS, fonter, ortnamn), nedladdade kart-tiles (<code>hv-offline-tiles-v1</code>) <em>och</em> ev. PMTiles-paket från <a href="minkarta.html#hardat">Härdat läge</a> — alla GB</li>
     <li><b>Service Worker</b> — avregistreras helt</li>
   </ul>
@@ -119,7 +119,7 @@
 // där. När en ny IDB-databas läggs till någonstans i koden — lägg också
 // till namnet här, annars läcker den på iOS-användares "Glöm enheten".
 // Sökmönster: `indexedDB.open(` i .html eller .js → lägg till basnamnet här.
-const KNOWN_IDB_DATABASES = ['minkarta', 'sensorskiss'];
+const KNOWN_IDB_DATABASES = ['minkarta', 'sensorskiss', 'hv-hardened'];
 
 const $ = id => document.getElementById(id);
 const log = (msg, cls) => {

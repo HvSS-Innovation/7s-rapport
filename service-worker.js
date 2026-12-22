@@ -15,6 +15,7 @@ const FILES = [
   './countries.js',
   './countries-geo.js',
   './data.html',
+  './drondrift.html',
   './eobusare.html',
   './fg-data.js',
   './fg.html',

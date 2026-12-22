@@ -348,7 +348,7 @@
   const MGRS_COL = "AJSAJS", MGRS_ROW = "AFAFAF";
   const MGRS_MINN = { C:1.1e6, D:2e6, E:2.8e6, F:3.7e6, G:4.6e6, H:5.5e6, J:6.4e6,
     K:7.3e6, L:8.2e6, M:9.1e6, N:0, P:0.8e6, Q:1.7e6, R:2.6e6, S:3.5e6, T:4.4e6,
-    U:5.5e6, V:6.2e6, W:7e6, X:7.9e6 };
+    U:5.3e6, V:6.2e6, W:7e6, X:7.9e6 };
   function mgrs100kSet(zone) { const s = zone % 6; return s === 0 ? 6 : s; }
   function mgrsEast(letter, set) {
     let c = MGRS_COL.charCodeAt(set - 1), val = 100000;
