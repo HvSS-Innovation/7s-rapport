@@ -12,6 +12,10 @@
 //   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
 //   - STÄLLE som är tomt eller fritext ger en varning och ingen fil, även när en
 //     punkt nyss valts på kartan (7S skickade den gamla punkten)
+//   - MGRS med mellanslag och text omkring ger rätt punkt, och en avhuggen
+//     koordinat ingen punkt alls (bara den första siffergruppen lästes)
+//   - ett adressvar som kommer sent skriver inte över det användaren skrivit i
+//     STÄLLE efter kartvalet (även OBSLÖSA, som saknar TAK men har samma kartkod)
 //   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
 //   - 7S med foto: det rensade fotot ligger i paketet som bilaga till markören
 //     (en Content med markörens uid) och har ingen EXIF eller kommentar kvar
@@ -258,6 +262,83 @@ function lasZip(buf) {
             await p.close();
         }
         console.log('[tak] STÄLLE utan koordinat efter kartval — kontrollerat på varje sida');
+
+        // Koordinaten så som folk skriver den. Den väntade punkten räknas av sidans
+        // egen MGRS på samma koordinat utan mellanslag. null = ingen punkt: hellre
+        // ett besked än en markör på fel plats.
+        const TEXTER = [
+            ['33V WF 1234 6789', '33VWF12346789'],
+            ['33V WF 1234 6789 vid bron', '33VWF12346789'],
+            ['Vid bron 33V WF 1234 6789', '33VWF12346789'],
+            ['33V WF 1234 6789 500 m norr om bron', '33VWF12346789'],
+            ['33V WF 1234 6789 mörk dunge', '33VWF12346789'],  // inte "6789 m"
+            ['MGRS: 33VWF 12345 67890 (bron)', '33VWF1234567890'],
+            ['33VWF 12345 67890, Storgatan 4', '33VWF1234567890'],
+            ['33VWF1234567890, 4 fordon', '33VWF1234567890'],
+            ['33V WF 123 678 vid bron', '33VWF123678'],
+            ['33V WF 1234 vid bron', '33VWF1234'],
+            ['33V WF 12 67 vid bron', '33VWF1267'],
+            ['33V WF 1234 678', null],            // en siffra saknas
+            ['33V WF 1234 678 vid bron', null],
+            ['33V WF 12345 678', null],
+            ['33V WF 1234 67, Storgatan 4', null],
+            ['33VWF123467 89', null],             // mellanslag på fel ställe
+            ['33V WF 1234-6789', null],
+            ['33V WF 1234, 6789', null],
+            ['33V WF 12 34 67 89 vid bron', null],
+            ['33V WF 12.345 67.890', null],       // inte decimalgrader
+            ['12 soldater vid 3 tält', null],
+        ];
+        for (const sida of new Set(SIDOR.map(s => s.sida))) {
+            const p = await context.newPage();
+            await p.goto(BASE + sida, { waitUntil: 'load' });
+            for (const [text, mgrs] of TEXTER) {
+                await p.fill('#stalle', text);
+                const [fick, vantad] = await p.evaluate(m => {
+                    const pt = (generateCoTXML() || '').match(/lat="([^"]+)" lon="([^"]+)"/);
+                    return [pt && pt[1] + ', ' + pt[2], m && MGRS.inverse(m).map(v => v.toFixed(6)).join(', ')];
+                }, mgrs);
+                krav(fick === vantad, sida + ': STÄLLE "' + text + '" gav punkten ' + fick + ', väntade ' + vantad);
+            }
+            await p.close();
+        }
+        console.log('[tak] MGRS med mellanslag och text — ' + TEXTER.length + ' texter på varje sida');
+
+        // Adressen hämtas i bakgrunden efter kartvalet. Svaret hålls inne tills
+        // fältet har skrivits om, så ordningen är densamma varje gång. Utan service
+        // worker: den tar över sidan efter första varvet och hämtar förbi svaret här.
+        const utanSw = await browser.newContext({ serviceWorkers: 'block' });
+        let svar;
+        await utanSw.route('**/*', async route => {
+            const url = route.request().url();
+            if (url.startsWith(BASE)) return route.continue();
+            if (!url.startsWith('https://nominatim.openstreetmap.org/reverse')) return route.abort();
+            await svar;
+            return route.fulfill({ json: { address: { road: 'Provgatan', town: 'Provstad' } },
+                headers: { 'Access-Control-Allow-Origin': '*' } });
+        });
+        for (const sida of new Set([...SIDOR.map(s => s.sida), 'obslosa.html'])) {
+            const p = await utanSw.newPage();
+            const falt = sida === 'obslosa.html' ? '#plats' : '#stalle';
+            await p.goto(BASE + sida, { waitUntil: 'load' });
+            for (const text of ['Vid bron', '', null]) { // null = fältet lämnas orört
+                let svara;
+                svar = new Promise(r => { svara = r; });
+                await p.evaluate(() => openMapModal());
+                await p.waitForTimeout(300);
+                await Promise.all([p.waitForRequest(/nominatim.*reverse/), p.click('#mapContainer')]);
+                await p.click('#mapConfirmBtn');
+                const kartval = await p.inputValue(falt);
+                if (text !== null) await p.fill(falt, text);
+                svara();
+                await p.waitForFunction(() => /Provgatan/.test(document.getElementById('mapMgrsDisplay').textContent));
+                const efter = await p.inputValue(falt);
+                const vantad = text === null ? kartval + ', Provgatan, Provstad' : text;
+                krav(kartval && efter === vantad, sida + ': sent adressvar gjorde fältet till "' + efter + '", väntade "' + vantad + '"');
+            }
+            await p.close();
+        }
+        console.log('[tak] sent adressvar — tre fall på varje sida och på obslosa.html');
 
         // Kort TNR (utan zonbokstav) = enhetens lokala tid, och utan månad eller år
         // den senaste tidpunkt som passar. Klockan fryses: felet med månadsskiftet

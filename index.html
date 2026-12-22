@@ -869,10 +869,11 @@ function updateMapDisplay() {
         disp.textContent = mapSelectedMgrs + ' — ' + mapSelectedAddress;
     }
     const sp = document.getElementById('geoSpinner'); if (sp) sp.classList.add('hidden');
-    // Om användaren redan bekräftat — uppdatera Ställe-fältet i bakgrunden
+    // Om användaren redan bekräftat — uppdatera Ställe-fältet i bakgrunden, men
+    // bara om kartvalet står kvar orört. Annars skrev svaret över ny text.
     if (mapConfirmed && mapSelectedMgrs && mapSelectedAddress) {
         const field = document.getElementById('stalle');
-        if (field) field.value = mapSelectedMgrs + ', ' + mapSelectedAddress;
+        if (field && field.value === mapSelectedMgrs) field.value = mapSelectedMgrs + ', ' + mapSelectedAddress;
         mapConfirmed = false;
     }
 }

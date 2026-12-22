@@ -171,6 +171,10 @@ window.parseStalleToLatLon = function (str) {
     // farligare än ett avvisat.
     var m = ren.match(/^(\d{1,2}[C-X])([A-HJ-NP-Z]{2})(\d*)$/);
     if (m && m[3].length % 2 !== 0) return null;
+    // Av samma skäl: siffror med mellanslag ska stå i två lika långa grupper.
+    // "12345 678" lästes förut som 1234/5678.
+    var g = (kandidat.match(/\d[\d\s]*$/) || [''])[0].trim().split(/\s+/);
+    if (g.length > 2 || (g.length === 2 && g[0].length !== g[1].length)) return null;
     try {
       var c = MGRS.inverse(ren);
       if (c && isFinite(c[0]) && isFinite(c[1])) return { lat: c[0], lon: c[1] };
@@ -182,17 +186,28 @@ window.parseStalleToLatLon = function (str) {
   var träff = mgrs(s);
   if (träff) return träff;
 
-  // 2) Delen före första kommat — "33VWF1234567890, Storgatan 4".
-  if (s.indexOf(',') > 0) {
-    träff = mgrs(s.split(',')[0]);
+  // 2) Delen före första kommat — "33VWF1234567890, Storgatan 4". Följer siffror
+  //    på kommat kan de höra till koordinaten, och då avgör steg 3.
+  var före = s.match(/^([^,]+),(?!\s*\d)/);
+  if (före) {
+    träff = mgrs(före[1]);
     if (träff) return träff;
   }
 
-  // 3) MGRS var som helst i strängen (zon + 2 bokstäver + jämnt antal siffror).
-  var m = s.match(/\b\d{1,2}[C-X]\s*[A-HJ-NP-Z]{2}\s*\d{2,10}\b/i);
+  // 3) MGRS med text före eller efter. Förut lästes bara den första gruppen
+  //    siffror: "33V WF 1234 6789 vid bron" blev 33VWF1234, 34 km fel utan
+  //    varning. Siffror som inte går att tyda ger null, hellre ingen punkt än fel.
+  var m = s.match(/\b(\d{1,2}[C-X]\s*[A-HJ-NP-Z]{2})\s*(\d{2}[\s\S]*)/i);
   if (m) {
-    träff = mgrs(m[0]);
-    if (träff) return träff;
+    var sif =
+      // 5+5 siffror är fullständigt, vad som än följer.
+      m[2].match(/^(\d{10}|\d{5}\s+\d{5})(?![\dA-Z])/i) ||
+      // 4+4 eller 3+3. "500 m norr" får följa, men inte en lös siffergrupp, och
+      // i "1267 1200 m norr" är den andra gruppen ett avstånd.
+      m[2].match(/^(\d{8}|\d{6}|(?:\d{4}\s+\d{4}|\d{3}\s+\d{3})(?!\s*(?:k?m|meter)(?![A-ZÅÄÖ])))(?![\dA-Z]|\s+\d+\s*(?:,|$))/i) ||
+      // 2+2 eller 1+1. Följer fler siffror kan koordinaten vara avhuggen.
+      m[2].match(/^(\d{4}|\d\d\s+\d\d|\d\d)(?![A-Z]|[^\dA-ZÅÄÖ]*\d)/i);
+    return sif ? mgrs(m[1] + sif[1]) : null;
   }
 
   // 4) Decimalgrader: "59.3293 18.0686" / "59.32, 18.07" / "59.32 N 18.07 E".
