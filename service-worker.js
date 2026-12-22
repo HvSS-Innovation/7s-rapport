@@ -127,7 +127,12 @@ self.addEventListener('install', e => {
   // filer rapporteras i console för felsökning.
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    const results = await Promise.allSettled(FILES.map(url => cache.add(url)));
+    // no-cache frågar servern om varje fil. Annars kan en fil ur förra versionen följa
+    // med ur webbläsarens egen cache (GitHub Pages: tio minuter) och ligga kvar offline
+    // bredvid nya sidor som inte fungerar med den. Bryts nätet är den cachen ändå
+    // bättre än ingen fil alls.
+    const results = await Promise.allSettled(FILES.map(url =>
+      cache.add(new Request(url, { cache: 'no-cache' })).catch(() => cache.add(url))));
     const failed = results
       .map((r, i) => ({ r, url: FILES[i] }))
       .filter(x => x.r.status === 'rejected');
