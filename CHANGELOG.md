@@ -3,6 +3,14 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.47 — 2026-12-22 — Gammal kartpunkt till ATAK, och besked från kartnedladdningen
+
+- **Rättat: 7S kunde skicka en gammal kartpunkt till ATAK.** När STÄLLE var tomt eller fritext användes det senaste kartvalet i stället, även efter Nollställ, och markören hamnade på fel plats utan varning. Nu skapas ingen fil och en ruta säger att STÄLLE saknar koordinat, som på de andra fyra TAK-sidorna.
+- **Rättat: kartnedladdningen sa aldrig hur det gick.** Både "misslyckades" och "Klart!" skrevs över direkt av kö-texten. Är det härdat läge som stoppar nedladdningen säger beskedet det.
+- **Stavningskontrollen är avstängd** i Patientliggare, UPK, Farligt gods och Tipsa. I Chrome och Edge kan den skicka texten till en molntjänst, om användaren har valt det. De tre första laddar nu `opsec.js` som de andra sidorna med textfält.
+- **Lagerpanelen i Minkarta och Sensorskiss:** texten på "Sammanfoga" syns i ljust läge även när muspekaren står på knappen.
+- **Provat** i Chromium: varje rättning ovan med tryck, före och efter, och nedladdningen i sju fall (klart, en och två filer, fil som saknas, utan nät, härdat läge, utan service worker). `test/tak/run.js` prövar nu också STÄLLE utan koordinat efter ett kartval på alla fem sidorna. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/obo/verify.mjs`, `verktyg/test-skyttebok-sig.js`, `verktyg/test-ovningspass.js` och egress-gaten är gröna. Inte provat på en riktig telefon.
+
 ## v0.3.46 — 2026-12-22 — Småfel rättade
 
 - **Rättat: TAK-tiden kunde hamna en månad fel vid månadsskifte.** En kort tidsangivelse utan månad fick alltid innevarande månad, så `302350` som exporterades strax efter midnatt den 1 december blev den 30 december. Nu läses den som den senaste gången den dagen och tiden inföll, längst en månad bakåt, och samma sak gäller året när bara månaden är utskriven. Pekar tiden högst ett dygn framåt sätts den till nu. Omkopplaren Kort/Lång skriver ut samma månad, så att rapporttexten och TAK-filen säger samma sak. Gäller 7S, A–H, SCRIM, WEFT och WHAT.

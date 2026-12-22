@@ -108,18 +108,18 @@
 
     <div class="form-group">
       <label for="body">Beskrivning</label>
-      <textarea id="body" name="body" maxlength="7000" required placeholder="Beskriv ditt önskemål så detaljerat du vill. Om det är en ramsa: vad står bokstäverna för och när används den?"></textarea>
+      <textarea id="body" name="body" maxlength="7000" required spellcheck="false" placeholder="Beskriv ditt önskemål så detaljerat du vill. Om det är en ramsa: vad står bokstäverna för och när används den?"></textarea>
       <div class="hint">Max 7000 tecken.</div>
     </div>
 
     <div class="form-group">
       <label for="role">Din roll <span style="font-weight:400;color:var(--dim);text-transform:none">(valfritt)</span></label>
-      <input type="text" id="role" name="role" maxlength="60" placeholder="T.ex. GrpC, Sjv, Sig, Förare" autocomplete="off">
+      <input type="text" id="role" name="role" maxlength="60" placeholder="T.ex. GrpC, Sjv, Sig, Förare" autocomplete="off" spellcheck="false">
     </div>
 
     <div class="form-group">
       <label for="name">Ditt namn eller alias <span style="font-weight:400;color:var(--dim);text-transform:none">(valfritt)</span></label>
-      <input type="text" id="name" name="name" maxlength="100" placeholder="Lämna tomt om du vill vara anonym" autocomplete="off">
+      <input type="text" id="name" name="name" maxlength="100" placeholder="Lämna tomt om du vill vara anonym" autocomplete="off" spellcheck="false">
     </div>
 
     <button type="submit" class="btn btn-primary" id="submitBtn">Skicka tipset</button>

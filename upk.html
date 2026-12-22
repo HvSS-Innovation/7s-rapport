@@ -178,14 +178,14 @@
     <div id="corridor-ui">
       <div class="field">
         <label for="from">Från</label>
-        <input id="from" list="upk-options" inputmode="text" autocomplete="off" placeholder="t.ex. A1">
+        <input id="from" list="upk-options" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="t.ex. A1">
       </div>
       <div class="field">
         <button id="swap" class="swap-btn" type="button" title="Byt Från/Till">⇅ Byt</button>
       </div>
       <div class="field">
         <label for="to">Till</label>
-        <input id="to" list="upk-options" inputmode="text" autocomplete="off" placeholder="t.ex. B7">
+        <input id="to" list="upk-options" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="t.ex. B7">
       </div>
       <datalist id="upk-options"></datalist>
 
@@ -217,7 +217,7 @@
     <p class="hint">Har du en lista? Klistra in den, en punkt per rad. Funkar även med OCR-text (foto).
       Tål extra mellanslag, kolon, MGRS med/utan mellanrum, och rättar vanliga OCR-fel (O→0, I→1, S→5 …).<br>
       Ex: <code>100 33V WE 1234 5678</code></p>
-    <textarea id="m-bulk" rows="6" placeholder="100 33V WE 1234 5678&#10;D32 33V WE 2345 6789&#10;20A 33V WE 3456 7890"></textarea>
+    <textarea id="m-bulk" rows="6" autocapitalize="characters" placeholder="100 33V WE 1234 5678&#10;D32 33V WE 2345 6789&#10;20A 33V WE 3456 7890"></textarea>
     <div class="btn-row"><button id="m-bulk-add" class="primary" type="button">Skapa punkter från listan</button></div>
     <div id="m-bulk-result"></div>
 
@@ -1084,6 +1084,7 @@
 })();
 </script>
 
+<script src="opsec.js"></script>
 <script src="pwa.js" defer></script>
 <script>window.HV_PAGE = 'UPK';</script>
 <script src="lib/nav.js"></script>

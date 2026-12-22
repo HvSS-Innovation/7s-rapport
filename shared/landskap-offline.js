@@ -696,19 +696,23 @@
                 renderAll();
             }
             busy = false;
+            updateFoot();
 
-            // Sammanfatta + erbjud "visa" för det första nedladdade.
+            // Sammanfatta sist: updateFoot() skriver i samma ruta, och när den
+            // låg efter syntes varken felet eller "Klart!".
             var firstCached = q.find(function (id) { return status[id] && status[id].state === 'cached'; });
             var failed = q.filter(function (id) { return status[id] && status[id].err; });
             if (failed.length) {
                 infoEl.innerHTML = '<span class="lo-err">' + failed.length + ' misslyckades</span> · ' +
-                    (q.length - failed.length) + ' klara. Försök igen senare.';
+                    (q.length - failed.length) + ' klara. ' +
+                    (global.HVHardened && global.HVHardened.isActive()
+                        ? 'Härdat läge stoppar nedladdning. Stäng av det och försök igen.'
+                        : 'Försök igen senare.');
             } else if (firstCached && ctrl) {
                 infoEl.innerHTML = 'Klart! Alla valda landskap finns nu offline.';
             } else {
                 infoEl.innerHTML = 'Klart! Landskapen finns nu offline.';
             }
-            updateFoot();
         }
         dlBtn.addEventListener('click', startDownloads);
 
