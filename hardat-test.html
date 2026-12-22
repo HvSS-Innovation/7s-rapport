@@ -190,44 +190,46 @@
       poster: [
         { id:'f1', titel:'Installera appen på hemskärmen', vantat:'iPhone: Dela → Lägg till på hemskärmen (måste vara Safari). Android: menyn → Installera.',
           forslag:['Hittade inget installationsval','Öppnades ändå i webbläsaren'] },
-        { id:'f2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Öppna MINKARTA i den installerade appen', vantat:'Starta från ikonen, inte från webbläsaren.',
+        { id:'f2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Öppna MINKARTA i den installerade appen', vantat:'Starta från ikonen och öppna den här listan där: längst ned på sidan, Om projektet, Härdat-testet. Gör resten av testet i appen. På iPhone sparar appen och Safari var för sig, så ett kartpaket som hämtats i Safari finns inte i appen.',
           forslag:['Kartan laddade inte','Adressfältet syntes fortfarande'] },
         { id:'f3', lank:{ href:'minkarta.html#hardat', text:'Välj landskap →' }, titel:'Ladda ner ett landskap offline', vantat:'Börja med ett litet. Vänta tills nedladdningen är helt klar.',
           forslag:['Nedladdningen avbröts','Slut på lagringsutrymme','Tog orimligt lång tid','Kom aldrig till 100 %'] },
-        { id:'f4', lank:{ href:'minkarta.html#hardat', text:'Öppna Härdat →' }, titel:'Slå på Härdat läge', vantat:'Varningsraden ovanför kartan ska bli grön.',
+        { id:'f4', lank:{ href:'minkarta.html#hardat', text:'Öppna Härdat →' }, titel:'Slå på Härdat läge: tryck Visa på landskapet', vantat:'Varningsraden ovanför kartan ska bli grön.',
           forslag:['Vägrade aktiveras','Meddelande om att paketet saknas','Raden blev inte grön'] },
         { id:'f5', titel:'Sätt telefonen i flygplansläge', vantat:'', endastAtgard:true }
       ]
     },
     {
-      titel: 'A — Fungerar verktyget alls?', desc: 'Hela kedjan från tom rapport till delad fil.',
+      titel: 'A — Fungerar verktyget alls?', desc: 'Hela kedjan från tom rapport till delad fil. Läs igenom stegen först, gör dem i ett svep och bocka av efteråt. Rapporten försvinner när du lämnar 7S.',
       poster: [
         { id:'a1', lank:{ href:'index.html', text:'Öppna 7S →' }, titel:'Fyll i en 7S-rapport', vantat:'Ska gå precis som vanligt.',
           forslag:['Fält gick inte att fylla i','Tangentbordet täckte fältet'] },
         { id:'a2', titel:'Öppna Karta och välj en position', vantat:'Kartan ritas lokalt. Varningsraden ska vara GRÖN: "Härdat läge PÅ".',
           forslag:['Kartan var tom eller grå','Raden var gul, inte grön','Kartan visade OpenTopoMap','Kartan gick inte att panorera'] },
-        { id:'a3', titel:'Bekräfta positionen', vantat:'MGRS hamnar i STÄLLE. Ingen adress ska fyllas i — adressuppslag är avstängt.',
-          forslag:['En adress fylldes i ändå','Inget hamnade i fältet','Fel koordinat'] },
-        { id:'a4', titel:'Bifoga ett foto', vantat:'Status ska säga att metadata är rensad.',
+        { id:'a3', titel:'Bekräfta positionen', vantat:'MGRS hamnar i STÄLLE. Namnet på en sjö, en ö eller ett berg i närheten kan följa med, det kommer ur appens egen lista. Ingen gatuadress ska fyllas i.',
+          forslag:['En gatuadress fylldes i ändå','Inget hamnade i fältet','Fel koordinat'] },
+        { id:'a4', titel:'Tryck Hämta tid från sparat foto och välj en bild', vantat:'Knappen ligger överst i 7S. Status ska säga att metadata är rensad.',
           forslag:['Ingen status visades','Fotot kunde inte bifogas','Sa att rensningen misslyckades'] },
-        { id:'a5', titel:'Tryck Publicera och dela', vantat:'Delningsarket öppnas med text och CoT-fil.',
-          forslag:['Delningsarket öppnades inte','Bara texten följde med, ingen fil','Signal saknades i listan'] },
-        { id:'a6', titel:'Öppna CoT-filen i ATAK', vantat:'Punkten ska hamna på RÄTT plats. Hoppa över om du saknar ATAK.',
-          forslag:['Punkten hamnade fel','Filen gick inte att öppna','ATAK avvisade formatet'] }
+        { id:'a5', titel:'Generera rapporten och tryck Kopiera till urklipp (Signal)', vantat:'Du får frågan om fotot ska bifogas. Sedan öppnas delningsmenyn med texten.',
+          forslag:['Delningsmenyn öppnades inte','Fotot följde inte med','Signal saknades i listan'] },
+        { id:'a6', titel:'Tryck Dela till TAK', vantat:'En zip-fil sparas på telefonen. På Android med ATAK öppnas dessutom ATAK:s importruta.',
+          forslag:['Ingen fil sparades','ATAK öppnades inte','Filen gick inte att hitta'] },
+        { id:'a7', titel:'Svara Yes i ATAK och öppna markören', vantat:'Punkten ska ligga på RÄTT plats och fotot finnas under gemet. Hoppa över om du saknar ATAK.',
+          forslag:['Punkten hamnade fel','Fotot saknades','ATAK avvisade filen'] }
       ]
     },
     {
       titel: 'B — De fyra sätten att säga nej',
       desc: 'Alla är avsiktliga. Känns någon för hårdhänt i fält är det den viktigaste återkopplingen från hela testet — tryck AVVEK och skriv varför.',
       poster: [
-        { id:'b1', titel:'Skriv ett platsnamn i STÄLLE och dela', vantat:'Ruta: "Kan inte skapa TAK-fil". Ingen fil skapas. Textrapporten ska ändå gå att dela.',
-          forslag:['Filen skapades ändå','Inget meddelande visades','Textrapporten gick inte heller att dela','Meddelandet var svårt att förstå'] },
-        { id:'b2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Dölj ett lager i MINKARTA och exportera PNG', vantat:'Meddelande om hur många dolda objekt som utelämnas. Bilden ska sakna dem.',
+        { id:'b1', lank:{ href:'index.html', text:'Öppna 7S →' }, titel:'Skriv ett platsnamn i STÄLLE, generera och tryck Dela till TAK', vantat:'Ruta: "Kan inte skapa TAK-fil". Ingen fil skapas. Texten ska ändå gå att kopiera till Signal.',
+          forslag:['Filen skapades ändå','Inget meddelande visades','Texten gick inte heller att kopiera','Meddelandet var svårt att förstå'] },
+        { id:'b2', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Rita i två lager i MINKARTA, dölj det ena och exportera PNG', vantat:'Ett nytt lager får du med + Nytt under Lager. Meddelande om hur många dolda objekt som utelämnas. Bilden ska sakna dem.',
           forslag:['De dolda objekten kom med i bilden','Inget meddelande visades','Exporten misslyckades helt'] },
-        { id:'b3', titel:'Tvinga omladdning av appen', vantat:'Härdat ska fortsatt vara PÅ.',
+        { id:'b3', titel:'Stäng appen helt och öppna den igen', vantat:'Härdat ska fortsatt vara PÅ.',
           forslag:['Härdat var AV efteråt','Fick besked om att spärren inte kan upprätthållas','Kartpaketet var borta'] },
-        { id:'b4', titel:'Låt appen ligga i härdat några dagar', vantat:'Ingen uppdatering sker. Nya versioner kommer först när härdat stängs av.',
-          forslag:['Kartpaketet hade försvunnit','Appen hade uppdaterat sig ändå','Härdat hade slagits av'] }
+        { id:'b4', titel:'Låt appen ligga i härdat några dagar', vantat:'Härdat ska fortsatt vara PÅ och kartpaketet finnas kvar. Med nätet på kan appen hämta en ny version under tiden.',
+          forslag:['Kartpaketet hade försvunnit','Härdat hade slagits av'] }
       ]
     },
     {
@@ -236,8 +238,8 @@
       poster: [
         { id:'c1', lank:{ href:'minkarta.html', text:'Öppna Minkarta →' }, titel:'Läs statusraden i MINKARTA', vantat:'Ska namnge din lokala karta, t.ex. "Härdat: Uppland" — INTE OpenTopoMap.',
           forslag:['Raden sa OpenTopoMap','Raden var tom','Fel landskap namngavs'] },
-        { id:'c2', titel:'Öppna appen i två flikar, slå av härdat i den ena', vantat:'Den andra ska följa med. Ingen grön garanti får ligga kvar.',
-          forslag:['Andra fliken visade fortfarande grönt','Gick inte att öppna två flikar'] },
+        { id:'c2', titel:'Öppna MINKARTA även i webbläsaren och slå av härdat där', vantat:'Appen ska följa med. Ingen grön garanti får ligga kvar. Slå på härdat igen efteråt med Visa på landskapet. Hoppa över på iPhone, där appen och Safari sparar var för sig.',
+          forslag:['Appen visade fortfarande grönt','Webbläsaren var inte i härdat läge från början'] },
         { id:'c3', titel:'Tryck feedback-länken längst ned', vantat:'Ska vägra med besked, inte öppna GitHub.',
           forslag:['GitHub öppnades','Inget hände och inget besked gavs'] },
         { id:'c4', lank:{ href:'vader.html', text:'Öppna Väder →' }, titel:'Öppna VÄDER', vantat:'Knappen avstängd, grön banner om härdat läge.',
@@ -265,11 +267,13 @@
   // frånvaro av läckage, bara närvaro av blockeringar.
   var AUTO = {
     f4: function (m) { return m.hardat; },
-    f5: function (m) { return !m.online; },
-    b3: function (m) { return m.hardat && m.laddadOm; }
+    f5: function (m) { return !m.online; }
   };
 
-  var NYCKEL = 'hardat_test_v2';
+  // Ny nyckel när stegen byter innehåll: ett gammalt svar på till exempel a5 hade
+  // annars hamnat i rapporten under ett steg som testaren aldrig gjort.
+  var NYCKEL = 'hardat_test_v3';
+  try { localStorage.removeItem('hardat_test_v2'); } catch (e) {}
   var ALLA = GRUPPER.reduce(function (n, g) { return n + g.poster.length; }, 0);
   var state = laddaState();
   var logg = [];
@@ -305,8 +309,7 @@
       online: navigator.onLine,
       sw: sw,
       blockerade: logg.filter(function (h) { return h.typ === 'blockerad'; }).length,
-      larm: logg.filter(function (h) { return h.typ === 'LARM'; }).length,
-      laddadOm: !!state.__laddadOm
+      larm: logg.filter(function (h) { return h.typ === 'LARM'; }).length
     };
   }
 
@@ -609,14 +612,6 @@
   window.addEventListener('online', rendera);
   window.addEventListener('offline', rendera);
   window.addEventListener('storage', function (ev) { if (ev.key === 'pmtiles.hardening') rendera(); });
-
-  // Post B3 kräver att appen laddats om medan härdat var på. Sidan vet att den
-  // laddats om genom att flaggan sattes i en TIDIGARE körning.
-  if (window.HVHardened && window.HVHardened.isActive()) {
-    if (state.__sett) { state.__laddadOm = true; }
-    state.__sett = true;
-    spara();
-  }
 
   document.getElementById('resetBtn').addEventListener('click', function () {
     if (!window.confirm('Nollställ hela checklistan, alla val och anteckningar?')) return;
