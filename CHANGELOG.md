@@ -3,6 +3,15 @@
 Kort milstolpslogg för utvecklingscykeln **Positionering / Ramsor / In-app roadmap**.
 Detaljerade beskrivningar finns i README-dagboken.
 
+## v0.3.48 — 2026-12-22 — MGRS med mellanslag till ATAK, och adressen skriver inte över STÄLLE
+
+- **Rättat: MGRS med mellanslag kunde hamna flera mil fel i ATAK.** Bara den första siffergruppen lästes när det stod text före eller efter, så `33V WF 1234 6789 vid bron` blev `33VWF1234`, 34 km fel utan varning. Samma sak hände utan text när en siffra saknades (`1234 678`). Nu ska siffrorna stå i ett stycke eller i två lika långa grupper. Annars skapas ingen fil, och en ruta säger att STÄLLE saknar en tolkbar koordinat. Gäller 7S, A–H, SCRIM, WEFT och WHAT.
+- **En kilometerruta följd av fler siffror** (`33V WF 1234, 5 fordon`) ger därför inte längre någon punkt. Den går inte att skilja från en koordinat där en siffra saknas.
+- **Rättat: adressen kunde skriva över STÄLLE.** Den hämtas i bakgrunden efter ett kartval, och den som under tiden skrev om eller tömde fältet fick tillbaka kartpunkten. Nu fylls adressen i bara om kartvalet står kvar orört. Gäller samma fem sidor och OBSLÖSA.
+- **Landskapsväljaren** räknar de landskap som är klara under nedladdningen. Förut stod det alltid "0 klara".
+- **Lagerpanelen i Minkarta och Sensorskiss:** texten på "Sammanfoga" klarar kontrasten 4,5:1 även i mörkt läge.
+- **Provat** i Chromium, före och efter: drygt 700 sätt att skriva STÄLLE på var och en av de fem TAK-sidorna, sena adressvar på sex sidor, räknaren i fem nedladdningar med två eller tre landskap och knappen i båda lägena. `test/tak/run.js` prövar nu 21 av texterna och de sena adressvaren, och är röd på den gamla koden. `test/opsec/run.js`, `run-sweep.js`, `run-race.js`, `test/obo/verify.mjs`, `verktyg/test-skyttebok-sig.js`, `verktyg/test-ovningspass.js` och egress-gaten är gröna. Inte provat på en riktig telefon eller i ATAK.
+
 ## v0.3.47 — 2026-12-22 — Gammal kartpunkt till ATAK, och besked från kartnedladdningen
 
 - **Rättat: 7S kunde skicka en gammal kartpunkt till ATAK.** När STÄLLE var tomt eller fritext användes det senaste kartvalet i stället, även efter Nollställ, och markören hamnade på fel plats utan varning. Nu skapas ingen fil och en ruta säger att STÄLLE saknar koordinat, som på de andra fyra TAK-sidorna.

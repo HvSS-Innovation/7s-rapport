@@ -251,6 +251,7 @@
         // state per id: { state:'soon'|'avail'|'cached', busy:false, pct:0, err:null }
         var status = {};
         var queue = [];        // ids i kö (i ordning)
+        var omgang = [];       // ids i pågående nedladdning, även klara som lämnat kön
         var busy = false;      // hela nedladdningssekvensen kör
         var cancelSignal = null;
 
@@ -548,9 +549,8 @@
             var q = queuedAvail();
             var totalBytes = q.reduce(function (s, id) { return s + (presetFor(id).pmtiles.bytes || 0); }, 0);
             if (busy) {
-                var doneCount = queue.length - q.length;
-                infoEl.innerHTML = 'Laddar ner… <b>' + (queue.filter(function (id) { return status[id] && status[id].state === 'cached'; }).length) +
-                    '</b> klara av ' + queue.length + ' i kön.';
+                var doneCount = omgang.filter(function (id) { return status[id] && status[id].state === 'cached'; }).length;
+                infoEl.innerHTML = 'Laddar ner… <b>' + doneCount + '</b> klara av ' + omgang.length + ' i kön.';
             } else if (q.length === 0) {
                 infoEl.innerHTML = 'Klicka på ett landskap i kartan — eller på ett landskap/grannland i listan — för att lägga det i kön.';
             } else {
@@ -658,6 +658,7 @@
             } catch (_) {}
 
             busy = true;
+            omgang = q;
             updateFoot();
             for (var i = 0; i < q.length; i++) {
                 var id = q[i];
