@@ -10,6 +10,8 @@
 //     även när omkopplaren Kort/Lång har skrivit ut månaden
 //   - time = nu, stale = nu + 24 h (inte utgången redan vid skapandet)
 //   - <archive/> finns, okänd höjd skrivs som 9999999.0 och inte som 0
+//   - STÄLLE som är tomt eller fritext ger en varning och ingen fil, även när en
+//     punkt nyss valts på kartan (7S skickade den gamla punkten)
 //   - audit/tnr-fuzz.html är grön (sidan fanns, men ingen maskin läste den)
 //   - 7S med foto: det rensade fotot ligger i paketet som bilaga till markören
 //     (en Content med markörens uid) och har ingen EXIF eller kommentar kvar
@@ -229,6 +231,33 @@ function lasZip(buf) {
             console.log('[tak] ' + etikett + ' — ' + post + ', ' + foto.length + ' B kontrollerad');
             await page.close();
         }
+
+        // STÄLLE som inte är en koordinat, efter ett kartval. Riktiga tryck på kartan:
+        // den gamla punkten sparades i klickhanteraren, så ett prov som bara fyller
+        // i fältet hade varit grönt.
+        for (const sida of new Set(SIDOR.map(s => s.sida))) {
+            const p = await context.newPage();
+            const rutor = [];
+            let filer = 0;
+            p.on('dialog', d => { rutor.push(d.message()); d.accept(); });
+            p.on('download', () => { filer++; });
+            await p.goto(BASE + sida, { waitUntil: 'load' });
+            await p.evaluate(() => openMapModal());
+            await p.waitForTimeout(300); // kartans vy sätts 100 ms efter att rutan öppnats
+            await p.click('#mapContainer');
+            await p.click('#mapConfirmBtn');
+            krav(await p.evaluate(() => !!generateCoTXML()), sida + ': kartvalet gav ingen CoT');
+            for (const text of ['Vid bron', '']) {
+                rutor.length = 0;
+                await p.fill('#stalle', text);
+                await p.evaluate(() => downloadCoT());
+                await p.waitForTimeout(150);
+                krav(filer === 0 && rutor.length === 1 && /STÄLLE saknar/.test(rutor[0]),
+                    sida + ': STÄLLE "' + text + '" efter kartval gav ' + filer + ' fil(er) och rutan ' + JSON.stringify(rutor[0] || null));
+            }
+            await p.close();
+        }
+        console.log('[tak] STÄLLE utan koordinat efter kartval — kontrollerat på varje sida');
 
         // Kort TNR (utan zonbokstav) = enhetens lokala tid, och utan månad eller år
         // den senaste tidpunkt som passar. Klockan fryses: felet med månadsskiftet

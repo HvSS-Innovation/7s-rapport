@@ -735,8 +735,6 @@ window.addEventListener('message', function(e) {
 let mapInstance = null;
 let mapMarker = null;
 let mapSelectedMgrs = '';
-let mapSelectedLat = null;
-let mapSelectedLon = null;
 let mapSelectedAddress = '';
 let mapConfirmed = false;
 let mapViewportRestore = null;
@@ -937,8 +935,6 @@ function openMapModal() {
 
         mapInstance.on('click', function(e) {
             const { lat, lng } = e.latlng;
-            mapSelectedLat = lat;
-            mapSelectedLon = lng;
             mapSelectedMgrs = MGRS.forward(lat, lng);
             document.getElementById('mapMgrsDisplay').textContent = mapSelectedMgrs + ' — ';
             document.getElementById('geoSpinner').classList.remove('hidden');
@@ -1221,9 +1217,9 @@ function generateCoTXML() {
     // huvudflödet: väljer man på kartan med nätet på fylls fältet med
     // "MGRS, adress" och MGRS.inverse kastar. parseStalleToLatLon (opsec.js)
     // klarar MGRS, "MGRS, adress" och decimalgrader; null → ingen CoT.
-    const coords = window.parseStalleToLatLon(stalle)
-        || (isFinite(mapSelectedLat) && mapSelectedLat !== null
-            ? { lat: mapSelectedLat, lon: mapSelectedLon } : null);
+    // Bara fältet räknas. Senaste kartvalet var förut reserv, och då gick en
+    // gammal punkt till ATAK när STÄLLE var tomt eller fritext.
+    const coords = window.parseStalleToLatLon(stalle);
     if (!coords) return null;
     const lat = coords.lat.toFixed(6);
     const lon = coords.lon.toFixed(6);
